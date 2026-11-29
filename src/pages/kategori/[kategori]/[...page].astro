@@ -7,13 +7,11 @@ import type { GetStaticPaths } from 'astro';
 
 export const getStaticPaths = (async ({ paginate }) => {
   const posts = await getPosts();
-  return KATEGORI.flatMap((cat) =>
-    paginate(posts.filter((p) => p.data.category === cat), {
-      params: { kategori: CAT_SLUG[cat] },
-      props: { cat },
-      pageSize: 12,
-    })
-  );
+  return KATEGORI.flatMap((cat) => {
+    const rows=posts.filter(p=>p.data.category===cat);
+    if(!rows.length)return [{params:{kategori:CAT_SLUG[cat],page:undefined},props:{cat,page:{data:[],currentPage:1,lastPage:1,url:{current:'/kategori/'+CAT_SLUG[cat]+'/'}}}}];
+    return paginate(rows,{params:{kategori:CAT_SLUG[cat]},props:{cat},pageSize:12});
+  });
 }) satisfies GetStaticPaths;
 
 const { page, cat } = Astro.props;
@@ -21,7 +19,7 @@ const blurb = cat === 'Cek Fakta'
   ? 'Klaim yang beredar, sudah kami periksa.'
   : `Berita ${cat} terbaru dari Faktavia.`;
 ---
-<BaseLayout title={cat} description={blurb}>
+<BaseLayout title={cat} description={blurb} noindex={!page.data.length}>
   <section>
     <div class="wrap">
       <div class="page-head"><p><a href="/">Beranda</a> / Kanal</p>
@@ -31,9 +29,9 @@ const blurb = cat === 'Cek Fakta'
       {page.data.length > 0 ? (
         <div class="channel-layout"><div><div class="channel-lead"><PostCard post={page.data[0]} /></div><h2 class="sec">Berita lainnya</h2><div class="grid">{page.data.slice(1).map(p=><PostCard post={p}/>)}</div></div><aside class="channel-ad">IKLAN · 300 × 250</aside></div>
       ) : (
-        <p class="empty">Belum ada berita di kategori ini.</p>
+        <div class="empty"><h2>Rubrik {cat} sedang disiapkan</h2><p>Belum ada artikel terbit di kanal ini. Sementara itu, jelajahi berita terbaru Faktavia.</p><a class="btn btn-navy" href="/terbaru/">Baca berita terbaru</a></div>
       )}
-      <Pager prev={page.url.prev} next={page.url.next} current={page.currentPage} last={page.lastPage} />
+      {page.lastPage>1 && <Pager prev={page.url.prev} next={page.url.next} current={page.currentPage} last={page.lastPage} />}
     </div>
   </section>
 </BaseLayout>
