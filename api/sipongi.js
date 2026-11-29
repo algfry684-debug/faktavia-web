@@ -3,7 +3,7 @@ import {send,UA} from './_lib.js';
 const BASE='https://opsroom.sipongidata.my.id/api/opsroom/indoHotspot';
 const SAT=['NASA-MODIS','NASA-SNPP','NASA-NOAA20','NASA-NOAA21','LPN-MODIS','LPN-NPP','LPN-NOAA20','LPN-LANDSAT8'];
 const label=v=>typeof v==='string'?v.trim().slice(0,120):'';
-let last=null,pending=null;
+let last=null,pending=null,retryAt=0,failureStatus='unavailable';
 async function collect(){
  const u=new URL(BASE);
  for(const [k,v] of Object.entries({wilayah:'IN',filterperiode:'false',from:'',to:'',late:'24',provinsi:'',kabkota:''}))u.searchParams.set(k,v);
@@ -31,13 +31,18 @@ export default async function handler(req,res){
  if(req.method!=='GET')return send(res,405,{error:'Method not allowed'});
  if(process.env.VERCEL_ENV!=='preview')return send(res,404,{error:'Preview only'});
  if(last&&Date.now()-last.fetchedAt<600000)return send(res,200,last,'s-maxage=600, stale-while-revalidate=600');
+ if(Date.now()<retryAt){
+  if(last)return send(res,200,{...last,stale:true,status:failureStatus},'s-maxage=600');
+  res.setHeader('Retry-After',String(Math.ceil((retryAt-Date.now())/1000)));
+  return send(res,503,{source:'SIPONGI KEMENHUT',status:failureStatus,error:'Data SiPongi belum tersedia'},'s-maxage=600');
+ }
  try{
-  if(!pending)pending=collect().then(x=>(last=x)).finally(()=>{pending=null});
+  if(!pending)pending=collect().then(x=>{retryAt=0;return last=x}).catch(e=>{failureStatus=e.status===403||e.status===429?'restricted':'unavailable';retryAt=Date.now()+(failureStatus==='restricted'?3600000:600000);throw e}).finally(()=>{pending=null});
   return send(res,200,await pending,'s-maxage=600, stale-while-revalidate=600');
  }catch(e){
   const status=e.status===403||e.status===429?'restricted':'unavailable';
   if(last)return send(res,200,{...last,stale:true,status},'s-maxage=600');
-  res.setHeader('Retry-After','600');
-  return send(res,503,{source:'SIPONGI KEMENHUT',status,error:'Data SiPongi belum tersedia'});
+  res.setHeader('Retry-After',String(Math.max(1,Math.ceil((retryAt-Date.now())/1000))));
+  return send(res,503,{source:'SIPONGI KEMENHUT',status,error:'Data SiPongi belum tersedia'},'s-maxage=600');
  }
 }
