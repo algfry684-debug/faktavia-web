@@ -21,40 +21,20 @@ const socials = [
 const verdictClass = { HOAKS: 'v-hoaks', FAKTA: 'v-fakta', MENYESATKAN: 'v-sesat' } as const;
 ---
 <BaseLayout>
-  <section class="hero" aria-labelledby="judul">
-    <div class="wrap hero-grid">
-      <div>
-        <span class="pill"><span class="dot"></span>Portal Berita Indonesia</span>
-        <h1 class="title" id="judul">Fakta dulu, <mark>baru</mark> viral.</h1>
-        <p class="lead">Faktavia.id merangkum kabar Indonesia dengan bahasa yang santai, tampilan yang rapi, dan sumber yang jelas. Buat kamu yang mau update tanpa takut salah info.</p>
-        <div class="cta">
-          <a class="btn btn-amber" href="/terbaru/">Baca Berita Terkini</a>
-          <a class="btn btn-ghost" href={catUrl('Cek Fakta')}>Lihat Cek Fakta</a>
-        </div>
-        <div class="facts">
-          <span>Update harian</span>
-          <span>Bahasa yang gampang dicerna</span>
-          <span>Sumber dicantumkan</span>
-        </div>
-      </div>
-
-      {feature ? (
-        <a class="feature" href={postUrl(feature.id)} aria-label={`Berita utama: ${feature.data.title}`}
-           style={feature.data.image ? `background-image: linear-gradient(180deg, rgba(10,38,68,.15), rgba(7,22,42,.85)), url('${feature.data.image}'); background-size: cover; background-position: center;` : undefined}>
-          <img class="mark" src="/assets/icon-white.png" alt="" />
-          <span class="tag">Berita Utama</span>
-          <h2>{feature.data.title}</h2>
-          <p>{feature.data.description}</p>
-          <div class="meta"><span>{feature.data.author}</span><span>{fmtDate(feature.data.date)}</span><span>{readMinutes(feature.body)} menit baca</span></div>
-        </a>
-      ) : (
-        <div class="feature hero-empty">
-          <img class="mark" src="/assets/icon-white.png" alt="" />
-          <h2>Berita pertama segera tayang</h2>
-          <p>Tulis berita lewat halaman admin, dan berita utamamu akan muncul di sini.</p>
-        </div>
-      )}
+  <div class="wrap"><aside class="ad-preview" aria-label="Ruang iklan">IKLAN · Leaderboard 970 × 90</aside></div>
+  <section class="editorial-hero wrap">
+    <div>
+      <h1 class="sec"><small>Membaca Indonesia</small>Berita Utama</h1>
+      {feature ? <a class="editorial-lead" href={postUrl(feature.id)}>
+        {feature.data.image && <img src={feature.data.image} alt={feature.data.imageCaption ?? feature.data.title} />}
+        <small>{feature.data.category} · {fmtDate(feature.data.date)}</small>
+        <h2>{feature.data.title}</h2><p>{feature.data.description}</p>
+      </a> : <p>Berita pertama segera tayang.</p>}
     </div>
+    <aside class="editorial-side"><h2 class="sec">Lagi Rame</h2>
+      {trending.map((p,i)=><a href={postUrl(p.id)}><b>{String(i+1).padStart(2,'0')}</b> {p.data.title}</a>)}
+      <div class="ad-preview ad-square">IKLAN · 300 × 250</div>
+    </aside>
   </section>
 
   <section aria-label="Sitrep">
@@ -67,26 +47,7 @@ const verdictClass = { HOAKS: 'v-hoaks', FAKTA: 'v-fakta', MENYESATKAN: 'v-sesat
     </div>
   </section>
 
-  {trending.length > 0 && (
-    <section aria-labelledby="rame">
-      <div class="wrap">
-        <div class="sec-head">
-          <h2 class="sec" id="rame"><small>Pilihan redaksi</small>Lagi Rame</h2>
-        </div>
-        <ol class="trend">
-          {trending.map((p, i) => (
-            <li>
-              <a href={postUrl(p.id)}>
-                <span class="num">0{i + 1}</span>
-                <h3>{p.data.title}</h3>
-                <small>{p.data.category} · {fmtDate(p.data.date)}</small>
-              </a>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </section>
-  )}
+
 
   <section id="terbaru" aria-labelledby="terbaruJudul">
     <div class="wrap">
@@ -106,6 +67,9 @@ const verdictClass = { HOAKS: 'v-hoaks', FAKTA: 'v-fakta', MENYESATKAN: 'v-sesat
     </div>
   </section>
 
+  {posts.some(p=>p.data.format==='Brief') && <section class="wrap"><h2 class="sec">Faktavia Brief</h2><div class="grid">{posts.filter(p=>p.data.format==='Brief').slice(0,3).map(p=><PostCard post={p}/>)}</div></section>}
+  <div class="wrap"><aside class="ad-preview">IKLAN · Mid page</aside></div>
+  {KATEGORI.filter(k=>k!=='Cek Fakta' && posts.some(p=>p.data.category===k)).map(k=><section class="wrap"><div class="sec-head"><h2 class="sec">{k}</h2><a href={catUrl(k)}>Lihat semua →</a></div><div class="grid">{posts.filter(p=>p.data.category===k).slice(0,3).map(p=><PostCard post={p}/>)}</div></section>)}
   {facts.length > 0 && (
     <div class="wrap">
       <section class="fact-sec" id="cek-fakta" aria-labelledby="cekJudul">
@@ -141,3 +105,7 @@ const verdictClass = { HOAKS: 'v-hoaks', FAKTA: 'v-fakta', MENYESATKAN: 'v-sesat
     </div>
   )}
 </BaseLayout>
+
+<style>
+.editorial-hero{display:grid;gap:28px;padding-block:24px}.editorial-lead{display:block}.editorial-lead img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;margin:12px 0}.editorial-lead h2{font-size:clamp(1.6rem,4vw,2.8rem);line-height:1.15;margin:8px 0}.editorial-lead small{color:var(--muted)}.editorial-side>a{display:block;padding:14px 0;border-bottom:1px solid var(--line);font-weight:700}.editorial-side b{color:var(--amber-d);margin-right:8px}.ad-preview{border:1px dashed var(--line);background:var(--surface);color:var(--muted);min-height:90px;display:grid;place-items:center;font-size:.75rem;margin:16px 0}.ad-square{min-height:250px}@media(min-width:850px){.editorial-hero{grid-template-columns:2fr 1fr}}
+</style>
