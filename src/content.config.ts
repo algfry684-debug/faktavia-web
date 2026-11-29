@@ -15,6 +15,8 @@ const berita = defineCollection({
     popular: z.boolean().default(false),
     verdict: z.enum(['HOAKS', 'FAKTA', 'MENYESATKAN']).optional(),
     format: z.enum(['Regular News', 'Brief', 'Explainer', 'Shorts', 'Visual', 'Check']).default('Regular News'),
+    whyItMatters: z.string().optional(),
+    impact: z.string().optional(),
     draft: z.boolean().default(false),
   }),
 });
