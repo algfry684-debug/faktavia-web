@@ -18,10 +18,22 @@ if(root){
  const sat:Record<string,string>={ir:'https://inderaja.bmkg.go.id/IMAGE/HIMA/H08_EH_Indonesia.png',natural:'https://inderaja.bmkg.go.id/IMAGE/HIMA/H08_NC_Indonesia.png',water:'https://inderaja.bmkg.go.id/IMAGE/HIMA/H08_WE_Indonesia.png',rain:'https://inderaja.bmkg.go.id/IMAGE/HIMA/H08_RP_Indonesia.png'};
  function loadSat(){const url=sat[product.value];if(!url)return;satStatus.textContent='Memuat citra BMKG…';img.hidden=false;img.onload=()=>{satStatus.textContent='Citra diterima · waktu observasi tercantum pada gambar'};img.onerror=()=>{img.hidden=true;satStatus.textContent='Citra tidak tersedia · buka sumber BMKG'};img.src=url+'?t='+Math.floor(Date.now()/600000);}
  el('satRefresh').onclick=loadSat;product.onchange=loadSat;
- // Official dashboards, loaded only by explicit user interaction. No cross-origin bypass.
- for(const [key,url] of [['radar','https://www.bmkg.go.id/cuaca/radar'],['air','https://www.bmkg.go.id/kualitas-udara/pm25']] as const){
- const holder=el(key+'View'),status=el(key+'Status');el(key+'Load').onclick=()=>{const f=make('iframe');f.title=key==='radar'?'Radar cuaca BMKG':'Kualitas udara BMKG';f.referrerPolicy='no-referrer';f.setAttribute('sandbox','allow-scripts allow-same-origin allow-forms allow-popups');f.onload=()=>{status.textContent='Portal dimuat · periksa tampilan; jika kosong buka BMKG'};f.src=url;holder.replaceChildren(f);status.textContent='Memuat portal resmi…';};el(key+'Stop').onclick=()=>{holder.replaceChildren();status.textContent='Portal dihentikan'};
- }
+ // Air quality is an explicitly requested development model estimate.
+ const airStatus=el('airStatus'),airRows=el('airRows'),airLoad=el<HTMLButtonElement>('airLoad');
+ const formatNumber=(x:unknown)=>typeof x==='number'&&Number.isFinite(x)?x.toLocaleString('id-ID',{maximumFractionDigits:1}):'—';
+ airLoad.onclick=async()=>{airLoad.disabled=true;airStatus.textContent='Memuat model CAMS…';
+ try{const r=await fetch('/api/environment-monitor?kind=air',{signal:AbortSignal.timeout(15000)});const j=await r.json();if(!r.ok||!Array.isArray(j.items)||!j.items.length)throw Error('unavailable');const rows=j.items.map((v:any)=>{const tr=make('tr');tr.append(make('th',v.city),make('td',formatNumber(v.pm25)),make('td',formatNumber(v.pm10)),make('td',formatNumber(v.aqi)));return tr});airRows.replaceChildren(...rows);const times=j.items.map((v:any)=>v.time).filter(Number.isFinite);airStatus.textContent='Estimasi model '+(times.length?new Date(Math.min(...times)).toLocaleString('id-ID',{timeZone:'Asia/Jakarta'})+' WIB':'')+' · '+rows.length+' kota · bukan pengukuran sensor';}catch{airStatus.textContent='Sumber belum tersedia · hasil terakhir jika ada';}finally{airLoad.disabled=false}};
+ // Radar native is disabled unless a licensed source has been explicitly enabled.
+ const radarStatus=el('radarStatus'),radarView=el('radarView'),radarTimeline=el('radarTimeline'),radarFrame=el<HTMLInputElement>('radarFrame');
+ let radarMap:any=null,radarLayer:any=null,radarSequence=0;
+ const stopRadar=()=>{radarSequence++;radarMap?.remove();radarMap=null;radarLayer=null;radarView.replaceChildren();radarView.style.height='0';radarTimeline.hidden=true;};
+ el('radarStop').onclick=()=>{stopRadar();radarStatus.textContent='Radar dihentikan'};
+ el('radarLoad').onclick=async()=>{stopRadar();const seq=radarSequence;radarStatus.textContent='Memeriksa sumber radar…';
+ try{const r=await fetch('/api/environment-monitor?kind=radar',{signal:AbortSignal.timeout(12000)});const j=await r.json();if(seq!==radarSequence)return;if(!r.ok){radarStatus.textContent=j.error||'Radar belum tersedia';return;}const {default:L}=await import('leaflet');if(seq!==radarSequence)return;
+ const frames=j.frames.filter((f:any)=>Number.isFinite(f.time)&&/^\/v2\/radar\/[A-Za-z0-9_-]+$/.test(f.path));if(!frames.length)throw Error('empty');radarView.style.height='360px';radarMap=L.map(radarView,{center:[-2.5,118],zoom:4,minZoom:3,maxZoom:7,scrollWheelZoom:false});L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'© OpenStreetMap contributors',maxZoom:7}).addTo(radarMap);
+ const drawFrame=()=>{if(!radarMap)return;const f=frames[Number(radarFrame.value)];if(!f)return;if(radarLayer)radarMap.removeLayer(radarLayer);radarLayer=L.tileLayer('https://tilecache.rainviewer.com'+f.path+'/256/{z}/{x}/{y}/2/1_1.png',{opacity:.65,maxZoom:7,attribution:'<a href="https://rainviewer.com/">RainViewer</a>'}).addTo(radarMap);radarLayer.on('tileerror',()=>{if(seq===radarSequence)radarStatus.textContent='Sebagian tile radar tidak tersedia'});el('radarTime').textContent=new Date(f.time*1000).toLocaleString('id-ID',{timeZone:'Asia/Jakarta'})+' WIB';};
+ radarFrame.max=String(frames.length-1);radarFrame.value=radarFrame.max;radarFrame.oninput=drawFrame;radarTimeline.hidden=false;radarStatus.textContent='Frame radar historis · cakupan radar berbeda antarwilayah';drawFrame();}catch{if(seq===radarSequence){stopRadar();radarStatus.textContent='Radar belum dapat dimuat'}}};
+ window.addEventListener('pagehide',stopRadar);
  // Orthographic globe, Natural Earth 1:110m borders; no synthetic incident values.
  const cv=el<HTMLCanvasElement>('globeCanvas'),ctx=cv.getContext('2d'),globeStatus=el('globeStatus');
  if(ctx){
