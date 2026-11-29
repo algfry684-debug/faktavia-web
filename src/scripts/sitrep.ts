@@ -293,13 +293,24 @@ function renderWire() {
     list.append(li);
   }
 }
+function renderTraffic(){
+ const list=$('trafficList'),stamp=$('trafficStamp'),filter=$<HTMLSelectElement>('trafficFilter');if(!list||!stamp||!filter)return;
+ const re={incident:/\b(kecelakaan|tabrakan|truk terguling|jalan amblas|jalan putus|gangguan lalu lintas)\b/i,restriction:/\b(rekayasa lalu lintas|contraflow|one way|ganjil genap|penutupan jalan|pengalihan arus|jalan ditutup)\b/i,flow:/\b(kemacetan|macet|arus lalu lintas|arus kendaraan|arus mudik|arus balik|kepadatan lalu lintas)\b/i};
+ const matched=wire.filter(x=>{const title=x.title;return Number.isFinite(x.t)&&Date.now()-Number(x.t)<48*3600000&&Object.entries(re).some(([kind,regex])=>(filter.value==='all'||filter.value===kind)&&regex.test(title))}).slice(0,25);
+ list.replaceChildren();for(const x of matched){const li=h('li');li.append(link(x.title,x.link));const meta=h('div','m');meta.append(h('span','',x.src),h('span','',x.t?fmt(x.t):'Waktu tidak tersedia'));li.append(meta);list.append(li)}
+ if(!matched.length)list.append(h('li','state','Tidak ada berita yang cocok dari feed saat ini. Bukan berarti lalu lintas lancar.'));
+ stamp.textContent=matched.length+' laporan dari News Wire · 48 jam terakhir';
+}
+$('trafficFilter')?.addEventListener('change',renderTraffic);
+$('trafficRefresh')?.addEventListener('click',()=>void loadWire());
 async function loadWire() {
   try {
     const j = await getJson('/api/wire');
     wire = j.items;
-    renderWire();
+    renderWire();renderTraffic();
     $('wireStamp').textContent = 'Diperbarui '+clock(Number(j.fetchedAt)||Date.now())+' · '+(j.sources||[]).length+' sumber aktif';
   } catch {
+    if($('trafficStamp'))$('trafficStamp').textContent='Gagal memperbarui · laporan terakhir jika tersedia';
     if(wire.length){$('wireStamp').textContent='Gagal memperbarui · data terakhir';}else errorItem($('wireList'), 'Wire berita belum bisa dimuat.', loadWire);
   }
 }
