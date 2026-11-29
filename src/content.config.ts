@@ -6,7 +6,7 @@ const berita = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
-    category: z.enum(['Nasional', 'Ekonomi', 'Teknologi', 'Gaya Hidup', 'Olahraga', 'Cek Fakta']),
+    category: z.enum(["Nasional","Politik","Hukum & Kriminal","Daerah","Internasional","Ekonomi","Finansial","Teknologi","Pendidikan","Karier","Gaya Hidup","Entertainment","Kesehatan","Olahraga","Gaming & Esports","Travel & Kuliner","Lingkungan & Sains","Cek Fakta","Explainer","Opini"]),
     date: z.coerce.date(),
     author: z.string().default('Redaksi Faktavia'),
     image: z.string().optional(),
@@ -14,6 +14,7 @@ const berita = defineCollection({
     featured: z.boolean().default(false),
     popular: z.boolean().default(false),
     verdict: z.enum(['HOAKS', 'FAKTA', 'MENYESATKAN']).optional(),
+    format: z.enum(['Regular News', 'Brief', 'Explainer', 'Shorts', 'Visual', 'Check']).default('Regular News'),
     draft: z.boolean().default(false),
   }),
 });
