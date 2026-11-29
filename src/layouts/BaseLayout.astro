@@ -10,6 +10,8 @@ interface Props {
   type?: 'website' | 'article';
   jsonLd?: object;
   noindex?: boolean;
+  publishedTime?: string;
+  articleSection?: string;
 }
 const SITE = 'Faktavia';
 const groups = [{name:'News & Current Affairs',items:KATEGORI.slice(0,5)},{name:'Business & Future',items:KATEGORI.slice(5,10)},{name:'Life & Culture',items:KATEGORI.slice(10,17)},{name:'Faktavia Original',items:KATEGORI.slice(17)}];
@@ -20,11 +22,14 @@ const {
   type = 'website',
   jsonLd,
   noindex = false,
+  publishedTime,
+  articleSection,
 } = Astro.props;
 
 const fullTitle = title ? `${title} | ${SITE}` : `${SITE} | Membaca Indonesia`;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const imgAbs = new URL(image, Astro.site).href;
+const isPreview = import.meta.env.PUBLIC_VERCEL_ENV === 'preview' || process.env.VERCEL_ENV === 'preview';
 
 const posts = await getPosts();
 const ticker = posts.slice(0, 5);
@@ -40,7 +45,7 @@ const email = situs.email || '';
   <meta name="description" content={description} />
   <meta name="theme-color" content="#0E355E" />
   <link rel="canonical" href={canonical} />
-  {(noindex || import.meta.env.PUBLIC_VERCEL_ENV === 'preview') && <meta name="robots" content="noindex" />}
+  {(noindex || isPreview) ? <meta name="robots" content="noindex, nofollow" /> : <meta name="robots" content="index, follow, max-image-preview:large" />}
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon-512.png" />
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
@@ -49,11 +54,17 @@ const email = situs.email || '';
 
   <meta property="og:type" content={type} />
   <meta property="og:site_name" content={SITE} />
+  <meta property="og:locale" content="id_ID" />
   <meta property="og:title" content={fullTitle} />
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canonical} />
   <meta property="og:image" content={imgAbs} />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={fullTitle} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={imgAbs} />
+  {publishedTime && <meta property="article:published_time" content={publishedTime} />}
+  {articleSection && <meta property="article:section" content={articleSection} />}
 
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd ?? {
     '@context': 'https://schema.org',
