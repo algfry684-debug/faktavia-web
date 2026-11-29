@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PostCard from '../../components/PostCard.astro';
+import { getPosts } from '../../lib/site';
+const formats=[{slug:'brief',format:'Brief',name:'Faktavia Brief',desc:'Ringkas, langsung ke intinya.'},{slug:'explainer',format:'Explainer',name:'Faktavia Explains',desc:'Konteks di balik peristiwa.'},{slug:'shorts',format:'Shorts',name:'Faktavia Shorts',desc:'Bacaan cepat untuk sela waktumu.'},{slug:'visual',format:'Visual',name:'Faktavia Visual',desc:'Cerita lewat visual dan data.'},{slug:'check',format:'Check',name:'Faktavia Check',desc:'Cek klaim sebelum membagikan.'}];
+export async function getStaticPaths(){
+ const posts=await getPosts();
+ const formats=[['brief','Brief','Faktavia Brief','Ringkas, langsung ke intinya.'],['explainer','Explainer','Faktavia Explains','Konteks di balik peristiwa.'],['shorts','Shorts','Faktavia Shorts','Bacaan cepat untuk sela waktumu.'],['visual','Visual','Faktavia Visual','Cerita lewat visual dan data.'],['check','Check','Faktavia Check','Cek klaim sebelum membagikan.']];
+ return formats.map(([slug,format,name,desc])=>({params:{format:slug},props:{name,desc,rows:posts.filter(p=>p.data.format===format)}}));
+}
+const {name,desc,rows}=Astro.props;
+---
+<BaseLayout title={name} description={desc} noindex={!rows.length}><section class="wrap format-page"><a href="/#format">← Faktavia Originals</a><header class="page-head"><p>FAKTAVIA ORIGINALS</p><h1>{name}</h1><p>{desc}</p></header>{rows.length?<div class="grid">{rows.map(p=><PostCard post={p}/>)}</div>:<div class="empty"><h2>Edisi perdana sedang disiapkan</h2><p>Belum ada artikel terbit dalam format ini.</p><a class="btn btn-navy" href="/terbaru/">Jelajahi berita terbaru</a></div>}<nav aria-label="Format lainnya">{formats.map(f=><a href={'/format/'+f.slug+'/'}>{f.name}</a>)}</nav></section></BaseLayout>
+<style>.format-page .page-head{margin:20px 0 28px}.format-page h1{font-size:clamp(2rem,5vw,3.5rem);letter-spacing:-.04em}.format-page nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}.format-page nav a{padding:8px 12px;border:1px solid var(--line);border-radius:100px}.format-page .empty{padding:28px;background:var(--surface);border:1px solid var(--line);border-radius:12px}</style>
