@@ -21,7 +21,9 @@ export async function osintFeed(platform,q){
  const res=await fetch(new URL(endpoint,root),{headers:{Accept:'application/json','x-sitrep-token':process.env.SITREP_OSINT_TOKEN},redirect:'error',signal:AbortSignal.timeout(12000)});
  if(!res.ok)throw Object.assign(new Error('OSINT upstream failed'),{status:res.status});
  const data=await res.json();
- if(data.ok===false||!Array.isArray(data.posts))throw new Error('OSINT snapshot unavailable');
+ if(!Array.isArray(data.posts))throw new Error('OSINT snapshot unavailable');
+ const err=typeof data.err==='string'?data.err:'';
+ const sourceStatus=/auth_token\s*\/\s*ct0 belum diisi/i.test(err)?'not_configured':data.cooldown||/rate.limit/i.test(err)?'rate_limited':data.warming&&!data.posts.length?'warming':data.ok===false&&!data.posts.length?'empty_upstream':'ok';
  const now=Date.now(),posts=[];
  for(const p of data.posts.slice(0,1500)){
    if(!p||p.protected||p.private||p.is_private||p.isPrivate||p.visibility==='private'||p.possibly_sensitive)continue;
@@ -35,5 +37,5 @@ export async function osintFeed(platform,q){
    const handle=str(p.handle||p.username,100).replace(/^@/,'');
    posts.push({platform,id:str(String(p.id||url),500),name:str(p.name||p.username||handle,150),handle,avatar:https(p.avatar)||undefined,text:body,t,url,likes:number(p.likes),reposts:number(p.reposts),replies:number(p.replies),images:[]});
  }
- return {posts:posts.sort((a,b)=>b.t-a.t).slice(0,60),mode:'osint_snapshot'};
+ return {posts:posts.sort((a,b)=>b.t-a.t).slice(0,60),mode:'osint_snapshot',status:sourceStatus};
 }
