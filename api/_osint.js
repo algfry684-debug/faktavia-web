@@ -22,8 +22,10 @@ export async function osintFeed(platform,q){
  if(!res.ok)throw Object.assign(new Error('OSINT upstream failed'),{status:res.status});
  const data=await res.json();
  if(!Array.isArray(data.posts))throw new Error('OSINT snapshot unavailable');
- const err=typeof data.err==='string'?data.err:'';
- const sourceStatus=/auth_token\s*\/\s*ct0 belum diisi/i.test(err)?'not_configured':data.cooldown||/rate.limit/i.test(err)?'rate_limited':data.warming&&!data.posts.length?'warming':data.ok===false&&!data.posts.length?'empty_upstream':'ok';
+ const errors=[typeof data.err==='string'?data.err:'',...(Array.isArray(data.errs)?data.errs.slice(0,100).map(e=>typeof e?.err==='string'?e.err:''):[])];
+ const flags={auth:errors.some(e=>/auth_token\s*\/\s*ct0 belum diisi/i.test(e)),blocked:errors.some(e=>/\b403\b|access denied|forbidden|challenge|login required|login wall/i.test(e)),limited:!!data.cooldown||errors.some(e=>/\b429\b|rate.?limit/i.test(e)),timeout:errors.some(e=>/timed?\s*out|timeout|ETIMEDOUT/i.test(e)),parse:errors.some(e=>/JSON valid|parse|no posts on the page|not found|no posts|private or have no posts/i.test(e)),worker:errors.some(e=>/python|worker|fatal|module not found|ModuleNotFoundError/i.test(e))};
+ const sourceStatus=flags.auth?'not_configured':data.posts.length?'ok':flags.limited?'rate_limited':flags.blocked?'source_blocked':flags.timeout?'source_timeout':flags.worker?'worker_error':data.warming?'warming':data.ok===false?'empty_upstream':'ok';
+ const diagnostics={upstream:'connected',received:data.posts.length,errorCount:errors.filter(Boolean).length,reason:flags.auth?'missing_x_session':flags.limited?'rate_limit':flags.blocked?'access_restricted':flags.timeout?'timeout':flags.worker?'worker_error':flags.parse?'no_parseable_public_posts':data.warming?'warming':data.posts.length?'none':'no_posts'};
  const now=Date.now(),posts=[];
  for(const p of data.posts.slice(0,1500)){
    if(!p||p.protected||p.private||p.is_private||p.isPrivate||p.visibility==='private'||p.possibly_sensitive)continue;
@@ -37,5 +39,5 @@ export async function osintFeed(platform,q){
    const handle=str(p.handle||p.username,100).replace(/^@/,'');
    posts.push({platform,id:str(String(p.id||url),500),name:str(p.name||p.username||handle,150),handle,avatar:https(p.avatar)||undefined,text:body,t,url,likes:number(p.likes),reposts:number(p.reposts),replies:number(p.replies),images:[]});
  }
- return {posts:posts.sort((a,b)=>b.t-a.t).slice(0,60),mode:'osint_snapshot',status:sourceStatus};
+ return {posts:posts.sort((a,b)=>b.t-a.t).slice(0,60),mode:'osint_snapshot',status:sourceStatus,diagnostics};
 }
