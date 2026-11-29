@@ -11,7 +11,8 @@ interface Props {
   jsonLd?: object;
   noindex?: boolean;
 }
-const SITE = 'Faktavia.id';
+const SITE = 'Faktavia';
+const groups = [{name:'News & Current Affairs',items:KATEGORI.slice(0,5)},{name:'Business & Future',items:KATEGORI.slice(5,10)},{name:'Life & Culture',items:KATEGORI.slice(10,17)},{name:'Faktavia Original',items:KATEGORI.slice(17)}];
 const {
   title,
   description = 'Faktavia.id, portal berita Indonesia yang cepat, rapi, dan mudah dicerna. Fakta dulu, baru viral.',
@@ -39,7 +40,7 @@ const email = situs.email || '';
   <meta name="description" content={description} />
   <meta name="theme-color" content="#0E355E" />
   <link rel="canonical" href={canonical} />
-  {noindex && <meta name="robots" content="noindex" />}
+  {(noindex || import.meta.env.PUBLIC_VERCEL_ENV === 'preview') && <meta name="robots" content="noindex" />}
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon-512.png" />
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
@@ -124,10 +125,8 @@ const email = situs.email || '';
       </div>
 
       <div class="mobile-nav" id="mobileNav">
-        <a href="/terbaru/">Terkini</a>
-        <a href="/sitrep/" class="nav-live"><span class="live-dot"></span>Sitrep</a>
-        {KATEGORI.map((k) => <a href={catUrl(k)}>{k}</a>)}
-        <a href="/#ikuti">Ikuti Kami</a>
+        {groups.map(g=><div class="menu-group"><h3>{g.name}</h3>{g.items.map(k=><a href={catUrl(k)}>{k}</a>)}</div>)}
+        <div class="menu-special"><a href="/terbaru/">Semua berita</a><a href="/sitrep/">Situation Room</a></div>
       </div>
     </div>
   </header>
@@ -184,6 +183,7 @@ const email = situs.email || '';
       var open = mobileNav.classList.toggle('open');
       menuBtn.setAttribute('aria-expanded', String(open));
     });
+    document.addEventListener('keydown', function(e){if(e.key==='Escape' && mobileNav.classList.contains('open')){mobileNav.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.focus();}});
     document.getElementById('themeBtn').addEventListener('click', function () {
       var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', next);
@@ -196,4 +196,5 @@ const email = situs.email || '';
 <style is:global>
 @media(min-width:980px){.menu-btn{display:grid}.follow-btn{display:none}.mobile-nav.open{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 20px}.mobile-nav{max-height:65vh;overflow:auto}nav.main a{padding:8px;font-size:.82rem}}
 @media(max-width:979px){.mobile-nav{max-height:65vh;overflow:auto}}
+.menu-group h3{font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);padding:12px 6px}.menu-group a{font-size:.9rem}.menu-special{grid-column:1/-1;display:flex;gap:20px}.menu-special a{color:var(--ink)}@media(max-width:979px){.mobile-nav.open{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
 </style>
