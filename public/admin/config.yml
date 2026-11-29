@@ -2,7 +2,7 @@
 backend:
   name: github
   repo: algfry684-debug/faktavia-web
-  branch: main
+  branch: dev/faktavia-genz
 
 site_url: https://faktavia.web.id
 display_url: https://faktavia.web.id
@@ -37,6 +37,8 @@ collections:
         widget: select
         options: ["Nasional","Politik","Hukum & Kriminal","Daerah","Internasional","Ekonomi","Finansial","Teknologi","Pendidikan","Karier","Gaya Hidup","Entertainment","Kesehatan","Olahraga","Gaming & Esports","Travel & Kuliner","Lingkungan & Sains","Cek Fakta","Explainer","Opini"]
       - { label: Format Konten, name: format, widget: select, options: [Regular News, Brief, Explainer, Shorts, Visual, Check], default: Regular News, required: false }
+      - { label: Kenapa penting, name: whyItMatters, widget: text, required: false }
+      - { label: Dampaknya buat kamu, name: impact, widget: text, required: false }
       - { label: Tanggal Terbit, name: date, widget: datetime }
       - { label: Penulis, name: author, widget: string, default: Redaksi Faktavia }
       - { label: Foto Utama, name: image, widget: image, required: false, hint: "Disarankan rasio 16:10, misalnya 1600x1000 piksel." }
