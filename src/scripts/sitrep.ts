@@ -314,106 +314,73 @@ $('wireChips').addEventListener('click', (e) => {
 $('wireSearch').addEventListener('input',renderWire);
 
 /* ================= CCTV ================= */
-let camCleanup: (() => void) | null = null;
-function ytId(u: string) {
-  if (/^[\w-]{11}$/.test(u)) return u;
-  try {
-    const x = new URL(u);
-    if (x.hostname.endsWith('youtu.be')) return x.pathname.slice(1, 12);
-    return x.searchParams.get('v') || x.pathname.split('/').filter(Boolean).pop()?.slice(0, 11) || '';
-  } catch { return ''; }
-}
-async function playCam(cam: Cam, stage: HTMLElement) {
-  camCleanup?.();
-  camCleanup = null;
-  stage.replaceChildren();
-  const url = cam.type === 'youtube' ? cam.url : safeHref(cam.url);
-  if (!url || (cam.type !== 'youtube' && !url.startsWith('https://'))) {
-    stage.append(h('p', 'state', 'Alamat kamera tidak valid atau tidak memakai https.'));
-    return;
-  }
-  if (cam.type === 'iframe' || cam.type === 'youtube') {
-    const f = document.createElement('iframe');
-    if (cam.type === 'youtube') {
-      const id = ytId(cam.url);
-      if (!id) { stage.append(h('p', 'state', 'ID video YouTube tidak valid.')); return; }
-      f.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&mute=1&rel=0`;
-    } else f.src = url;
-    f.title = cam.name;
-    f.loading = 'lazy';
-    f.referrerPolicy = 'no-referrer';
-    f.allow = 'autoplay; fullscreen; picture-in-picture';
-    f.allowFullscreen = true;
-    f.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-popups allow-forms');
-    stage.append(f);
-  } else if (cam.type === 'hls') {
-    const v = document.createElement('video');
-    v.controls = true; v.muted = true; v.autoplay = true; v.playsInline = true;
-    stage.append(v);
-    if (v.canPlayType('application/vnd.apple.mpegurl')) v.src = url;
-    else {
-      try {
-        const { default: Hls } = await import('hls.js');
-        if (Hls.isSupported()) {
-          const hls = new Hls({ lowLatencyMode: true });
-          hls.loadSource(url);
-          hls.attachMedia(v);
-          camCleanup = () => hls.destroy();
-        } else stage.replaceChildren(h('p', 'state', 'Peramban ini tidak mendukung siaran HLS.'));
-      } catch { stage.replaceChildren(h('p', 'state', 'Pemutar siaran gagal dimuat.')); }
-    }
-  } else if (cam.type === 'image') {
-    const img = document.createElement('img');
-    img.alt = cam.name;
-    const tick = () => { img.src = url + (url.includes('?') ? '&' : '?') + '_=' + Date.now(); };
-    tick();
-    const id = setInterval(tick, 10000);
-    camCleanup = () => clearInterval(id);
-    stage.append(img);
-  }
-}
 function setupCctv() {
-  const tabs = $('cctvTabs');
-  const stage = $('cctvStage');
-  const note = $('cctvNote');
-  if (!cfg.cctv.length) { stage.replaceChildren(h('p', 'state', 'Belum ada kamera. Tambahkan lewat admin: Pengaturan Sitrep.')); return; }
-  let current = -1;
-  const select = (i: number, autoplay: boolean) => {
-    current = i;
-    const cam = cfg.cctv[i];
-    tabs.querySelectorAll('button').forEach((b, k) => b.setAttribute('aria-selected', String(k === i)));
-    camCleanup?.(); camCleanup = null;
-    stage.replaceChildren();
-    const actions = h('div', 'cctv-actions');
-    const load = h('button', 'btn btn-amber', 'Tampilkan siaran di sini');
-    load.type = 'button';
-    load.addEventListener('click', () => playCam(cam, stage));
-    actions.append(load);
-    const open = safeHref(cam.openUrl || cam.url);
-    if (open) { const a = h('a', 'btn btn-ghost', 'Buka di tab baru'); a.href = open; a.target = '_blank'; a.rel = 'noopener noreferrer'; actions.append(a); }
-    stage.append(actions);
-    note.textContent = (cam.note ? cam.note + ' ' : '') + 'Jika layar kosong, situs sumber tidak mengizinkan ditampilkan di situs lain: pakai "Buka di tab baru".';
-    if (autoplay) playCam(cam, stage);
-  };
-  cfg.cctv.forEach((cam, i) => {
-    const b = h('button', '', cam.name);
-    b.type = 'button';
-    b.setAttribute('role', 'tab');
-    b.addEventListener('click', () => select(i, true));
-    tabs.append(b);
-  });
-  select(0, false);
-  // Siaran pertama dimuat otomatis saat panel CCTV terlihat di layar.
-  const panel = stage.closest('.panel') as HTMLElement;
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver((en) => {
-      if (en.some((x) => x.isIntersecting) && current === 0 && !stage.querySelector('iframe,video,img')) {
-        select(0, true);
-        io.disconnect();
+  const tabs = $('cctvTabs'), stage = $('cctvStage'), note = $('cctvNote');
+  if (!tabs || !stage || !note) return;
+  const cameras = cfg.cctv || [];
+  if (!cameras.length) { stage.replaceChildren(h('p','state','Belum ada sumber CCTV.')); return; }
+  let size = 2;
+  const selected = Array.from({length:4},(_,i)=>i<cameras.length ? String(i) : '');
+  const cleanup = new Map<number,()=>void>();
+  const btn = (label:string, fn:()=>void) => { const b=h('button','btn btn-ghost',label); b.type='button'; b.addEventListener('click',fn); return b; };
+  const stop = (i:number) => { cleanup.get(i)?.(); cleanup.delete(i); };
+  const stopAll = () => { for(const i of [...cleanup.keys()]) stop(i); };
+  function render() {
+    stopAll(); stage.replaceChildren(); tabs.replaceChildren();
+    stage.style.cssText='display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px;padding:12px;min-height:0;align-items:stretch;';
+    tabs.setAttribute('role','group'); tabs.setAttribute('aria-label','Tata letak CCTV');
+    for(const n of [1,2,4]) { const b=btn(n+' layar',()=>{size=n;render()}); b.setAttribute('aria-pressed',String(n===size));tabs.append(b); }
+    tabs.append(btn('Hentikan semua',()=>render()));
+    note.textContent='Sumber publik resmi. Layar portal tidak menjamin video aktif; jika embed dibatasi, buka sumber resmi. Tidak ada kamera yang dimuat sampai dipilih.';
+    for(let i=0;i<size;i++){
+      const tile=h('section','');tile.style.cssText='min-width:0;width:100%;display:flex;flex-direction:column;gap:8px;background:#102238;color:#e5edf7;border-radius:10px;padding:10px;';
+      const head=h('div','');head.style.cssText='display:flex;gap:8px;align-items:center;flex-wrap:wrap;';
+      head.append(h('strong','', 'Layar '+(i+1)));
+      const sel=h('select','');sel.style.cssText='flex:1;min-width:0;max-width:100%;padding:8px;border-radius:6px;background:#fff;color:#17212f;';
+      sel.setAttribute('aria-label','Sumber CCTV layar '+(i+1));
+      const blank=h('option','','Pilih sumber');blank.value='';sel.append(blank);
+      cameras.forEach((c,j)=>{const o=h('option','',c.name);o.value=String(j);sel.append(o)});
+      sel.value=selected[i];head.append(sel);
+      const screen=h('div','');screen.style.cssText='position:relative;display:grid;place-items:center;min-height:180px;aspect-ratio:16/9;overflow:hidden;background:#050e1b;border-radius:8px;';
+      const status=h('p','', 'Belum diputar');status.setAttribute('role','status');status.style.cssText='font-size:.78rem;margin:0;color:#cbd5e1;';
+      const actions=h('div','');actions.style.cssText='display:flex;gap:6px;flex-wrap:wrap;';
+      function reset(){stop(i);screen.replaceChildren(h('p','state','Pilih sumber dan tekan Putar.'));status.textContent='Belum diputar';}
+      const source=h('a','btn btn-ghost','Buka sumber');source.target='_blank';source.rel='noopener noreferrer';
+      function sync(){const cam=selected[i]!==''?cameras[Number(selected[i])]:undefined;const url=cam?safeHref(cam.openUrl||cam.url):'';source.hidden=!url.startsWith('https://');if(!source.hidden)source.href=url;else source.removeAttribute('href');reset();}
+      async function play(){
+        reset(); const cam=selected[i]!==''?cameras[Number(selected[i])]:undefined;if(!cam){status.textContent='Pilih sumber dahulu';return;}
+        let active=true;let dispose=()=>{};cleanup.set(i,()=>{active=false;dispose();screen.replaceChildren();});
+        const url=safeHref(cam.url);if(cam.type!=='youtube'&&!url.startsWith('https://')){status.textContent='Alamat HTTPS tidak valid';return;}
+        status.textContent='Memuat sumber…';screen.replaceChildren();
+        const fit=(e:HTMLElement)=>{e.style.cssText='width:100%;height:100%;max-height:none;position:absolute;inset:0;border:0;object-fit:contain;';screen.append(e)};
+        if(cam.type==='iframe'||cam.type==='youtube'){
+          const f=h('iframe');f.title=cam.name;f.referrerPolicy='no-referrer';f.allow='autoplay; fullscreen; picture-in-picture';f.allowFullscreen=true;f.setAttribute('sandbox','allow-scripts allow-same-origin allow-popups allow-forms');
+          if(cam.type==='youtube'){
+            let id=cam.url;if(!/^[\w-]{11}$/.test(id)){try{const u=new URL(cam.url);id=u.searchParams.get('v')||u.pathname.split('/').filter(Boolean).pop()||''}catch{id=''}}
+            if(!/^[\w-]{11}$/.test(id)){status.textContent='ID YouTube tidak valid';return;}
+            f.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(id)+'?autoplay=1&mute=1&rel=0';
+          }else f.src=url;
+          f.onload=()=>{if(active)status.textContent='Portal dimuat · cek tayangan di layar'};
+          f.onerror=()=>{if(active)status.textContent='Gagal memuat · buka sumber resmi'};
+          fit(f);dispose=()=>{f.remove()};
+        }else if(cam.type==='image'){
+          const img=h('img');img.alt=cam.name;img.onload=()=>{if(active)status.textContent='Gambar diterima · '+clock()};img.onerror=()=>{if(active)status.textContent='Gambar tidak tersedia'};
+          const tick=()=>{if(!document.hidden&&active)img.src=url+(url.includes('?')?'&':'?')+'_='+Date.now()};fit(img);tick();const timer=setInterval(tick,15000);dispose=()=>{clearInterval(timer);img.remove()};
+        }else if(cam.type==='hls'){
+          const v=h('video');v.controls=true;v.autoplay=true;v.muted=true;v.playsInline=true;fit(v);
+          v.onplaying=()=>{if(active)status.textContent='Video diputar'};v.onerror=()=>{if(active)status.textContent='Video gagal · buka sumber resmi'};
+          dispose=()=>{v.pause();v.removeAttribute('src');v.load();v.remove()};
+          if(v.canPlayType('application/vnd.apple.mpegurl'))v.src=url;
+          else try{const {default:Hls}=await import('hls.js');if(!active)return;if(!Hls.isSupported()){status.textContent='HLS tidak didukung';return;}const player=new Hls();player.on(Hls.Events.ERROR,(_,data)=>{if(active&&data.fatal){status.textContent='Siaran tidak tersedia';player.destroy()}});const old=dispose;dispose=()=>{player.destroy();old()};player.loadSource(url);player.attachMedia(v);}catch{if(active)status.textContent='Gagal memuat pemutar';}
+        }
       }
-    }, { threshold: 0.25 });
-    io.observe(panel);
+      sel.addEventListener('change',()=>{selected[i]=sel.value;sync()});
+      actions.append(btn('Putar',()=>{void play()}),btn('Stop',reset),btn('Layar penuh',()=>{if(tile.requestFullscreen)void tile.requestFullscreen().catch(()=>{status.textContent='Layar penuh tidak tersedia'})}),source);
+      tile.append(head,screen,status,actions);stage.append(tile);sync();
+    }
   }
+  render();
+  window.addEventListener('pagehide',stopAll);
 }
 setupCctv();
 
