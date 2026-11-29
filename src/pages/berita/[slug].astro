@@ -44,6 +44,7 @@ const shareText = encodeURIComponent(`${d.title} ${url}`);
     <h1>{d.title}</h1>
     <p class="dek">{d.description}</p>
 
+    <div class="reader-tools" data-id={post.id}><button class="btn btn-ghost" id="saveArticle" type="button" aria-pressed="false">Simpan berita</button><button class="btn btn-ghost" id="listenArticle" type="button" hidden>Dengarkan berita</button><button class="btn btn-ghost" id="stopArticle" type="button" hidden>Berhenti</button><span id="readerStatus" role="status"></span></div>
     <div class="byline">
       <span>Oleh <strong>{d.author}</strong></span>
       <span>{fmtDateTime(d.date)}</span>
@@ -83,6 +84,7 @@ const shareText = encodeURIComponent(`${d.title} ${url}`);
   )}
 
   <script is:inline>
+    (function(){const save=document.getElementById('saveArticle'),id=save.parentElement.dataset.id,status=document.getElementById('readerStatus');let ids=[];try{const v=JSON.parse(localStorage.getItem('faktavia-saved')||'[]');if(Array.isArray(v))ids=v}catch(e){}function draw(){const yes=ids.includes(id);save.textContent=yes?'Tersimpan':'Simpan berita';save.setAttribute('aria-pressed',String(yes))}draw();save.addEventListener('click',()=>{const next=ids.includes(id)?ids.filter(x=>x!==id):[...ids,id];try{localStorage.setItem('faktavia-saved',JSON.stringify(next));ids=next;draw()}catch(e){status.textContent='Penyimpanan browser tidak tersedia.'}});if('speechSynthesis' in window && 'SpeechSynthesisUtterance' in window){const play=document.getElementById('listenArticle'),stop=document.getElementById('stopArticle');play.hidden=false;let queue=[],active=false;function reset(){active=false;stop.hidden=true;play.disabled=false}function speak(){if(!active||!queue.length){reset();return}const u=new SpeechSynthesisUtterance(queue.shift());u.lang='id-ID';const voice=speechSynthesis.getVoices().find(v=>v.lang.toLowerCase().startsWith('id'));if(voice)u.voice=voice;u.onend=speak;u.onerror=()=>{reset();status.textContent='Audio tidak dapat diputar.'};speechSynthesis.speak(u)}play.addEventListener('click',()=>{speechSynthesis.cancel();const text=document.querySelector('.article h1').innerText+'. '+document.querySelector('#artikel-lengkap').innerText;queue=text.match(/[^.!?\n]+[.!?]?/g)||[text];active=true;play.disabled=true;stop.hidden=false;status.textContent='';speak()});stop.addEventListener('click',()=>{reset();speechSynthesis.cancel()});window.addEventListener('pagehide',()=>{reset();speechSynthesis.cancel()})}})();
     var b = document.getElementById('copyLink');
     if (b) b.addEventListener('click', function () {
       var u = b.getAttribute('data-url');
@@ -93,4 +95,4 @@ const shareText = encodeURIComponent(`${d.title} ${url}`);
   </script>
 </BaseLayout>
 
-<style>.brief-box{background:var(--surface);border-left:4px solid var(--amber);padding:20px;margin:24px 0}.brief-box h2{font-size:1.2rem}.brief-box h3{font-size:1rem;margin-top:14px}.brief-box a{display:inline-block;margin-top:12px;text-decoration:underline}.format-label{font-size:.75rem;color:var(--muted)}.article-ad{border:1px dashed var(--line);min-height:90px;display:grid;place-items:center;color:var(--muted);font-size:.75rem;margin:20px 0}.prose{scroll-margin-top:100px}</style>
+<style>.brief-box{background:var(--surface);border-left:4px solid var(--amber);padding:20px;margin:24px 0}.brief-box h2{font-size:1.2rem}.brief-box h3{font-size:1rem;margin-top:14px}.brief-box a{display:inline-block;margin-top:12px;text-decoration:underline}.format-label{font-size:.75rem;color:var(--muted)}.article-ad{border:1px dashed var(--line);min-height:90px;display:grid;place-items:center;color:var(--muted);font-size:.75rem;margin:20px 0}.prose{scroll-margin-top:100px}.reader-tools{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.reader-tools button{min-height:44px}.reader-tools [hidden]{display:none!important}</style>
