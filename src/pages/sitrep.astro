@@ -23,7 +23,7 @@ const insiden = all
     article: e.data.relatedArticle ? `/berita/${e.data.relatedArticle}/` : '',
   }));
 
-const config = { insiden, cctv: sitrep.cctv, x: sitrep.x, tv: sitrep.tv };
+const config = { newsroomUrl: import.meta.env.PUBLIC_NEWSROOM_URL || '', newsroomKey: import.meta.env.PUBLIC_NEWSROOM_KEY || '', insiden, cctv: sitrep.cctv, x: sitrep.x, tv: sitrep.tv };
 ---
 <BaseLayout
   title="Sitrep Faktavia: Pantauan Situasi Indonesia"
@@ -44,7 +44,7 @@ const config = { insiden, cctv: sitrep.cctv, x: sitrep.x, tv: sitrep.tv };
         </div>
       </div>
 
-      <div class="sr-kpis">
+      <nav class="sr-jump" aria-label="Navigasi pantauan"><a href="#srMap">Peta</a><a href="#wireList">Wire berita</a><a href="#insidenList">Timeline</a><a href="#gempaList">BMKG</a><a href="#trendList">Tren</a><button id="srRefresh" type="button">Perbarui data</button></nav><p id="srHealth" class="sr-health" role="status">Memuat status sumber…</p><div class="sr-kpis">
         <div class="kpi"><small>Gempa terbaru</small><strong id="kGempa">…</strong><span id="kGempaSub">memuat</span></div>
         <div class="kpi"><small>Peringatan dini cuaca</small><strong id="kCuaca">…</strong><span id="kCuacaSub">memuat</span></div>
         <div class="kpi"><small>Titik panas (±48 jam)</small><strong id="kHot">…</strong><span id="kHotSub">memuat</span></div>
@@ -84,7 +84,7 @@ const config = { insiden, cctv: sitrep.cctv, x: sitrep.x, tv: sitrep.tv };
           <button class="chip" data-tag="banjir" type="button">Banjir</button>
           <button class="chip" data-tag="bencana" type="button">Bencana</button>
         </div>
-        <ul class="feed" id="wireList"><li class="state">Memuat wire berita…</li></ul>
+        <div class="sr-filter"><label for="wireSearch">Cari berita atau media</label><input id="wireSearch" type="search" placeholder="Kata kunci…" /></div><ul class="feed" id="wireList"><li class="state">Memuat wire berita…</li></ul>
         <p class="note">Hanya judul dan tautan ke media asal. Label topik dibuat otomatis dari kata kunci dan belum diverifikasi.</p>
       </article>
 
@@ -117,9 +117,9 @@ const config = { insiden, cctv: sitrep.cctv, x: sitrep.x, tv: sitrep.tv };
       <article class="panel sr-insiden">
         <header>
           <h2>Catatan Insiden Redaksi</h2>
-          <span class="stamp">Diverifikasi manual</span>
+          <span class="stamp" id="incidentStamp">Catatan redaksi</span>
         </header>
-        <ul class="feed" id="insidenList"></ul>
+        <div class="sr-filter"><label for="incidentSearch">Cari lokasi / judul</label><input type="search" id="incidentSearch" placeholder="Cari kejadian…" /><label for="incidentStatus">Status</label><select id="incidentStatus"><option value="">Semua</option><option>Dipantau</option><option>Terverifikasi</option><option>Mereda</option></select><label for="incidentSeverity">Urgensi</label><select id="incidentSeverity"><option value="">Semua</option><option>Tinggi</option><option>Sedang</option><option>Rendah</option></select><button type="button" id="incidentFit">Tampilkan hasil di peta</button></div><ul class="feed" id="insidenList"></ul><p class="note">Tingkat urgensi ditetapkan redaksi, bukan peringatan resmi. Lokasi berupa perkiraan wilayah umum.</p>
       </article>
 
       <article class="panel sr-gempa">
@@ -295,4 +295,4 @@ const config = { insiden, cctv: sitrep.cctv, x: sitrep.x, tv: sitrep.tv };
 
   .leaflet-popup-content { font-family: var(--font); font-size: 13px; line-height: 1.4; }
   .leaflet-popup-content a { color: #1B5CA3; font-weight: 700; text-decoration: underline; }
-</style>
+.sr-jump{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}.sr-jump a,.sr-jump button,.sr-filter button{border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink);padding:10px 14px;font:inherit;cursor:pointer}.sr-health{font-size:.8rem;color:var(--muted);margin-top:12px}.sr-filter{display:grid;gap:6px;padding:12px 18px;border-bottom:1px solid var(--line)}.sr-filter label{font-size:.78rem;font-weight:700}.sr-filter input,.sr-filter select{min-width:0;width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font:inherit}.sr-insiden .feed li{border-left:3px solid var(--line)}.sr-insiden .feed li[data-severity=Tinggi]{border-left-color:#c2410c}.sr-grid{grid-template-columns:minmax(0,1fr)}@media(min-width:1000px){.sr-grid{grid-template-columns:repeat(12,minmax(0,1fr))}.sr-insiden{grid-column:span 6}}@media(max-width:600px){.sr-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi{padding:12px}.kpi strong{font-size:1.25rem}#srMap{height:360px}.sr-jump{gap:6px}.sr-jump a,.sr-jump button{padding:8px;font-size:.8rem}.cctv-stage{min-height:180px}}@media(prefers-reduced-motion:reduce){.dot.live{animation:none}}</style>
