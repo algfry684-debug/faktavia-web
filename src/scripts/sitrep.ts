@@ -88,6 +88,19 @@ const lyInsiden = L.layerGroup().addTo(map);
 const lyGempa = L.layerGroup().addTo(map);
 const lyHot = L.layerGroup();
 const insidenMarkers = new Map<string, L.CircleMarker>();
+const mapPanel=$('srMap').closest<HTMLElement>('.sr-map')!;
+$('mapReset').onclick=()=>map.setView([-2.5,118],5);
+$('mapFull').onclick=async()=>{try{if(document.fullscreenElement===mapPanel)await document.exitFullscreen();else if(mapPanel.requestFullscreen)await mapPanel.requestFullscreen();else $('srMap').scrollIntoView({block:'center'})}catch{ $('srMap').scrollIntoView({block:'center'}) }};
+document.addEventListener('fullscreenchange',()=>{map.invalidateSize();$('mapFull').textContent=document.fullscreenElement===mapPanel?'Keluar layar penuh':'Layar penuh'});
+type AlertQuake={t:number;mag:number;lat:number;lon:number;wilayah:string;potensi:string};
+let alertQuakes:AlertQuake[]=[];let alertQuakeStatus='Memuat BMKG',alertEditorialStatus='Arsip redaksi';
+function renderAlerts(){
+ const list=$('alertsList'),since=Date.now()-86400000;
+ const rows=[...cfg.insiden.filter(i=>i.status==='Terverifikasi'&&i.severity==='Tinggi'&&i.t>=since&&i.t<=Date.now()).map(i=>({title:i.title,t:i.t,place:i.place,source:i.sourceName||'Faktavia Redaksi',url:i.sourceUrl,lat:i.lat,lon:i.lng})),...alertQuakes.filter(q=>q.mag>=5&&q.t>=since&&q.t<=Date.now()).map(q=>({title:'Gempa M '+q.mag.toFixed(1),t:q.t,place:q.wilayah,source:'BMKG',url:'https://www.bmkg.go.id/gempabumi',lat:q.lat,lon:q.lon}))].sort((a,b)=>b.t-a.t).slice(0,20);
+ list.replaceChildren();for(const a of rows){const li=h('li'),btn=h('button','wire-open',a.title);btn.type='button';btn.onclick=()=>{map.setView([a.lat,a.lon],9);$('srMap').scrollIntoView({block:'center'})};const meta=h('div','m',a.place+' · '+fmt(a.t)+' · '+a.source);li.append(btn,meta);if(a.url)li.append(link('Sumber informasi',a.url));list.append(li)}
+ if(!rows.length)list.append(h('li','state','Belum ada catatan prioritas dari data yang berhasil dimuat dalam 24 jam.'));
+ $('alertsStamp').textContent=rows.length+' catatan · '+alertQuakeStatus+' · '+alertEditorialStatus;
+}
 
 function bindLayer(id: string, layer: L.LayerGroup) {
   const cb = $<HTMLInputElement>(id);
@@ -152,7 +165,7 @@ function renderInsiden() {
   const active = cfg.insiden.filter((i) => i.status !== 'Mereda').length;
   const ver = cfg.insiden.filter((i) => i.status === 'Terverifikasi').length;
   $('kInsiden').textContent = String(active);
-  $('kInsidenSub').textContent = `${cfg.insiden.length} tercatat · ${ver} terverifikasi · ${rows.length} hasil filter`;
+  $('kInsidenSub').textContent = `${cfg.insiden.length} tercatat · ${ver} terverifikasi · ${rows.length} hasil filter`;renderAlerts();
 }
 renderInsiden();
 for(const id of ['incidentSearch','incidentStatus','incidentSeverity'])$(id).addEventListener(id==='incidentSearch'?'input':'change',renderInsiden);
@@ -187,7 +200,8 @@ async function loadGempa() {
       pop.append(h('strong', '', `Gempa M ${q.mag.toFixed(1)}`), h('br'), h('span', '', q.wilayah), h('br'), h('span', '', fmt(q.t) + (q.depth != null ? ` · ${q.depth} km` : '')), h('br'), h('span', '', 'Sumber: BMKG'));
       c.bindPopup(pop).addTo(lyGempa);
     }
-    const top = items[0];
+    alertQuakes=items.filter(q=>Number.isFinite(q.t)&&Number.isFinite(q.mag)&&Number.isFinite(q.lat)&&Number.isFinite(q.lon));alertQuakeStatus='BMKG '+clock();renderAlerts();
+    const top = items[0];if(!top){$('kGempa').textContent='—';$('kGempaSub').textContent='Belum ada data gempa';return;}
     $('kGempa').textContent = 'M ' + top.mag.toFixed(1);
     $('kGempaSub').textContent = `${top.wilayah} · ${rel(top.t)}`;
     $('gempaStamp').textContent = 'Diperbarui ' + clock();
@@ -203,7 +217,7 @@ async function loadGempa() {
     }
     seenQuakes = keys;
   } catch {
-    errorItem(list, 'Data gempa BMKG belum bisa dimuat.', loadGempa);
+    alertQuakeStatus='BMKG tidak tersedia · data terakhir';renderAlerts();errorItem(list, 'Data gempa BMKG belum bisa dimuat.', loadGempa);
     $('kGempa').textContent = 'n/a';
     $('kGempaSub').textContent = 'Data tidak tersedia saat ini';
   }
@@ -256,9 +270,13 @@ async function loadHot() {
 }
 
 /* ================= Wire berita ================= */
-type WireItem = { title: string; link: string; t: number | null; src: string; tags: string[] };
+type WireItem = { title: string; link: string; t: number | null; src: string; tags: string[]; summary?:string };
 let wire: WireItem[] = [];
 let wireTag = 'all';
+let readerRows:WireItem[]=[],readerIndex=0;
+const reader=$<HTMLDialogElement>('wireReader');
+function showReader(index:number){if(index<0||index>=readerRows.length)return;readerIndex=index;const it=readerRows[index],body=$('readerContent');body.replaceChildren(h('div','m',it.src+(it.t?' · '+fmt(it.t):'')),h('h2','',it.title),h('p','',it.summary||'Sumber ini belum menyediakan cuplikan RSS. Buka artikel asli untuk membaca selengkapnya.'),link('Baca artikel lengkap di '+it.src,it.link));$('readerPrev').toggleAttribute('disabled',index===0);$('readerNext').toggleAttribute('disabled',index===readerRows.length-1);if(!reader.open)reader.showModal()}
+$('readerClose').onclick=()=>reader.close();$('readerPrev').onclick=()=>showReader(readerIndex-1);$('readerNext').onclick=()=>showReader(readerIndex+1);reader.addEventListener('click',e=>{if(e.target===reader){const r=reader.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)reader.close()}});
 function renderWire() {
   const list = $('wireList');
   list.replaceChildren();
@@ -266,7 +284,7 @@ function renderWire() {
   if (!rows.length) list.append(h('li', 'state', 'Belum ada berita untuk topik ini.'));
   for (const it of rows) {
     const li = h('li');
-    li.append(link(it.title, it.link));
+    const open=h('button','wire-open',it.title);open.type='button';open.onclick=()=>{readerRows=[...rows];showReader(readerRows.indexOf(it))};li.append(open);
     const m = h('div', 'm');
     m.append(h('span', '', it.src));
     if (it.t) m.append(h('span', '', rel(it.t)));
@@ -280,9 +298,9 @@ async function loadWire() {
     const j = await getJson('/api/wire');
     wire = j.items;
     renderWire();
-    $('wireStamp').textContent = 'Diperbarui '+clock(Number(j.fetchedAt)||Date.now())+' · '+(j.sources||[]).join(', ');
+    $('wireStamp').textContent = 'Diperbarui '+clock(Number(j.fetchedAt)||Date.now())+' · '+(j.sources||[]).length+' sumber aktif';
   } catch {
-    errorItem($('wireList'), 'Wire berita belum bisa dimuat.', loadWire);
+    if(wire.length){$('wireStamp').textContent='Gagal memperbarui · data terakhir';}else errorItem($('wireList'), 'Wire berita belum bisa dimuat.', loadWire);
   }
 }
 $('wireChips').addEventListener('click', (e) => {
