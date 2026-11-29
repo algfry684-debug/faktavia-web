@@ -56,7 +56,7 @@ export function parseRss(xml) {
     const title = tag(b, 'title');
     const link = safeUrl(tag(b, 'link') || tag(b, 'guid'));
     const d = Date.parse(tag(b, 'pubDate') || tag(b, 'dc:date') || '');
-    if (title && link) out.push({ title, link, t: Number.isFinite(d) ? d : null });
+    if (title && link) { const raw = tag(b, 'description'); const summary = raw.split(/\s+/).slice(0,20).join(' ').slice(0,160); out.push({ title, link, t: Number.isFinite(d) ? d : null, summary: summary && summary !== title ? summary : '' }); }
   }
   return out;
 }
