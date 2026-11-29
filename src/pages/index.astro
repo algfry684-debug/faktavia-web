@@ -5,11 +5,19 @@ import { getPosts, KATEGORI, catUrl, postUrl, fmtDate, readMinutes } from '../li
 import situs from '../data/situs.json';
 
 const posts = await getPosts();
-const feature = posts.find((p) => p.data.featured) ?? posts[0];
+const newest=posts[0]?.data.date.valueOf()||0;
+const feature = posts.find(p=>p.data.featured && newest-p.data.date.valueOf()<=3*86400000) ?? posts[0];
 const popularFlagged = posts.filter((p) => p.data.popular && p !== feature);
 const trending = (popularFlagged.length ? popularFlagged : posts.filter((p) => p !== feature)).slice(0, 5);
 const latest = posts.filter((p) => p !== feature).slice(0, 9);
 const facts = posts.filter((p) => p.data.category === 'Cek Fakta').slice(0, 3);
+const groups=[
+ {name:'News & Current Affairs',subtitle:'Pahami peristiwa yang membentuk Indonesia dan dunia.',items:KATEGORI.slice(0,5),tone:'news'},
+ {name:'Business & Future',subtitle:'Uang, teknologi, pendidikan dan langkah kariermu.',items:KATEGORI.slice(5,10),tone:'future'},
+ {name:'Life & Culture',subtitle:'Hidup, hiburan, olahraga dan budaya sehari-hari.',items:KATEGORI.slice(10,17),tone:'life'},
+ {name:'Faktavia Original',subtitle:'Lebih dari headline: penjelasan, opini dan pemeriksaan fakta.',items:KATEGORI.slice(17),tone:'original'}
+];
+const formats=[{name:'Brief',label:'Faktavia Brief',desc:'Ringkas, langsung ke intinya.',slug:'brief'},{name:'Explainer',label:'Faktavia Explains',desc:'Pahami konteks di balik peristiwa.',slug:'explainer'},{name:'Shorts',label:'Faktavia Shorts',desc:'Bacaan cepat untuk sela waktumu.',slug:'shorts'},{name:'Visual',label:'Faktavia Visual',desc:'Cerita lewat visual dan data.',slug:'visual'},{name:'Check',label:'Faktavia Check',desc:'Cek klaim sebelum membagikan.',slug:'check'}];
 
 const socials = [
   { name: 'WhatsApp Channel', url: situs.whatsapp },
@@ -21,8 +29,8 @@ const socials = [
 const verdictClass = { HOAKS: 'v-hoaks', FAKTA: 'v-fakta', MENYESATKAN: 'v-sesat' } as const;
 ---
 <BaseLayout>
-  <div class="wrap"><aside class="ad-preview" aria-label="Ruang iklan">IKLAN · Leaderboard 970 × 90</aside></div>
-  <div class="wrap topic-strip"><strong>Jelajahi</strong>{KATEGORI.filter(k=>posts.some(p=>p.data.category===k)).map(k=><a href={catUrl(k)}>{k}</a>)}</div>
+  <div class="wrap"><aside class="ad-preview" aria-label="Ruang iklan"><span>RUANG IKLAN · Leaderboard 970 × 90</span><a href="/pasang-iklan/">Kerja sama iklan</a></aside></div>
+  <nav class="wrap topic-strip" aria-label="Jelajahi Faktavia"><strong>Jelajahi</strong>{groups.map(g=><a href={'#desk-'+g.tone}>{g.name}</a>)}<a href="#format">Original Formats</a><a href="/sitrep/">Sitrep</a></nav>
   <section class="editorial-hero wrap">
     <div>
       <header class="editorial-heading"><span class="editorial-kicker">Membaca Indonesia</span><h1 class="sec">Berita Utama</h1></header>
@@ -32,9 +40,9 @@ const verdictClass = { HOAKS: 'v-hoaks', FAKTA: 'v-fakta', MENYESATKAN: 'v-sesat
         <h2>{feature.data.title}</h2><p>{feature.data.description}</p>
       </a> : <p>Berita pertama segera tayang.</p>}
     </div>
-    <aside class="editorial-side"><header class="editorial-heading"><span class="editorial-kicker">Pilihan pembaca</span><h2 class="sec">Lagi Rame</h2></header>
+    <aside class="editorial-side"><header class="editorial-heading"><span class="editorial-kicker">Pilihan redaksi</span><h2 class="sec">Lagi Rame</h2></header>
       {trending.map((p,i)=><a href={postUrl(p.id)}><b>{String(i+1).padStart(2,'0')}</b> {p.data.title}</a>)}
-      <div class="ad-preview ad-square">IKLAN · 300 × 250</div>
+      <div class="ad-preview ad-square"><span>RUANG IKLAN · 300 × 250</span><a href="/pasang-iklan/">Pasang iklan</a></div>
     </aside>
   </section>
 
@@ -68,9 +76,16 @@ const verdictClass = { HOAKS: 'v-hoaks', FAKTA: 'v-fakta', MENYESATKAN: 'v-sesat
     </div>
   </section>
 
-  {posts.some(p=>p.data.format==='Brief') && <section class="wrap"><h2 class="sec">Faktavia Brief</h2><div class="grid">{posts.filter(p=>p.data.format==='Brief').slice(0,3).map(p=><PostCard post={p}/>)}</div></section>}
-  <div class="wrap"><aside class="ad-preview">IKLAN · Mid page</aside></div>
-  {KATEGORI.filter(k=>k!=='Cek Fakta' && posts.some(p=>p.data.category===k)).map(k=><section class="wrap"><div class="sec-head"><h2 class="sec">{k}</h2><a href={catUrl(k)}>Lihat semua →</a></div><div class="grid">{posts.filter(p=>p.data.category===k).slice(0,3).map(p=><PostCard post={p}/>)}</div></section>)}
+  <section class="wrap home-discovery" id="format" aria-labelledby="formatTitle">
+    <header class="desk-head"><div><span class="editorial-kicker">Cara baru membaca berita</span><h2 class="sec" id="formatTitle">Faktavia Originals</h2><p>Bukan cuma tahu berita. Tapi paham dunia.</p></div></header>
+    <div class="format-grid">{formats.map(f=>{const article=posts.find(p=>p.data.format===f.name);return <article class="format-card"><span class="format-name">{f.label}</span><p>{f.desc}</p>{article?<a class="format-story" href={postUrl(article.id)}>{article.data.title}</a>:<span class="format-empty">Edisi perdana sedang disiapkan</span>}<a class="format-more" href={'/format/'+f.slug+'/'}>Jelajahi format →</a></article>})}</div>
+  </section>
+  <div class="wrap"><aside class="ad-preview"><span>RUANG IKLAN · Mid page</span><a href="/pasang-iklan/">Lihat pilihan iklan</a></aside></div>
+  <section class="wrap home-discovery" id="kanal" aria-labelledby="kanalTitle">
+    <header class="desk-head"><div><span class="editorial-kicker">20 kanal · 4 desk editorial</span><h2 class="sec" id="kanalTitle">Dunia yang kamu pedulikan</h2><p>Temukan berita sesuai minat dan kebutuhanmu.</p></div></header>
+    <div class="desk-directory">{groups.map(g=><a href={'#desk-'+g.tone} class={'desk-tile '+g.tone}><strong>{g.name}</strong><span>{g.subtitle}</span><small>{g.items.length} kanal →</small></a>)}</div>
+  </section>
+  {groups.map(g=>{const rows=posts.filter(p=>g.items.includes(p.data.category));const picks=g.items.flatMap(cat=>rows.filter(p=>p.data.category===cat).slice(0,1)).slice(0,4);return <section class={'wrap desk-section '+g.tone} id={'desk-'+g.tone}><header class="desk-head"><div><span class="editorial-kicker">Faktavia · Desk</span><h2 class="sec">{g.name}</h2><p>{g.subtitle}</p></div></header><nav class="desk-channels" aria-label={g.name}>{g.items.map(cat=><a href={catUrl(cat)}>{cat}</a>)}</nav>{picks.length?<div class="desk-posts">{picks.map(p=><PostCard post={p}/>)}</div>:<p class="desk-empty">Artikel untuk desk ini sedang disiapkan.</p>}</section>})}
   {facts.length > 0 && (
     <div class="wrap">
       <section class="fact-sec" id="cek-fakta" aria-labelledby="cekJudul">
@@ -121,4 +136,26 @@ const verdictClass = { HOAKS: 'v-hoaks', FAKTA: 'v-fakta', MENYESATKAN: 'v-sesat
 .editorial-side b{margin:0;font-variant-numeric:tabular-nums}
 @media(min-width:850px){.editorial-hero{grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:30px}.editorial-side{border-left:1px solid var(--line);padding-left:24px}}
 @media(max-width:600px){.editorial-hero{gap:24px;padding-block:20px}.editorial-heading{margin-bottom:12px}.editorial-side{border-top:1px solid var(--line);padding-top:20px}}
+
+.home-discovery,.desk-section{padding-block:28px;scroll-margin-top:90px}
+.desk-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:18px}
+.desk-head .sec{margin:5px 0 7px}
+.desk-head p{color:var(--muted);font-size:.92rem;margin:0}
+.format-grid,.desk-directory,.desk-posts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.format-card,.desk-tile{display:flex;flex-direction:column;gap:10px;padding:18px;background:var(--surface);border:1px solid var(--line);border-radius:12px;min-width:0}
+.format-card{border-top:3px solid var(--amber)}
+.format-name,.desk-tile strong{font-size:1rem;font-weight:800}
+.format-card p,.desk-tile span{font-size:.82rem;color:var(--muted);margin:0}
+.format-story{font-weight:700;line-height:1.4;font-size:.9rem}
+.format-empty,.desk-empty{font-size:.82rem;color:var(--muted)}
+.format-more,.desk-tile small{font-size:.8rem;font-weight:700;margin-top:auto}
+.desk-tile:hover,.format-more:hover,.desk-channels a:hover{text-decoration:underline}
+.desk-tile{border-top:4px solid var(--desk-color,var(--amber))}
+.news{--desk-color:#3475ad}.future{--desk-color:#2c8a79}.life{--desk-color:#a65e91}.original{--desk-color:#bc8937}
+.desk-section{border-top:3px solid var(--desk-color);margin-top:18px}
+.desk-channels{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.desk-channels a{border:1px solid var(--line);border-radius:100px;padding:7px 12px;font-size:.82rem;background:var(--surface)}
+.ad-preview{align-content:center;gap:5px}.ad-preview a{font-size:.76rem;text-decoration:underline;font-weight:700}
+@media(min-width:900px){.format-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.desk-directory,.desk-posts{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:540px){.format-grid,.desk-directory{grid-template-columns:1fr 1fr;gap:8px}.format-card,.desk-tile{padding:12px}.desk-posts{grid-template-columns:1fr}.desk-head p{font-size:.85rem}.format-card:last-child{grid-column:1/-1}}
 </style>
