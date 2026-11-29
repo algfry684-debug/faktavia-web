@@ -9,7 +9,8 @@ const newest=posts[0]?.data.date.valueOf()||0;
 const feature = posts.find(p=>p.data.featured && newest-p.data.date.valueOf()<=3*86400000) ?? posts[0];
 const popularFlagged = posts.filter((p) => p.data.popular && p !== feature);
 const trending = (popularFlagged.length ? popularFlagged : posts.filter((p) => p !== feature)).slice(0, 5);
-const latest = posts.filter((p) => p !== feature).slice(0, 9);
+const latest = posts.filter((p) => p !== feature).slice(0, 6);
+const secondary=latest.slice(0,2);
 const facts = posts.filter((p) => p.data.category === 'Cek Fakta').slice(0, 3);
 const groups=[
  {name:'News & Current Affairs',subtitle:'Pahami peristiwa yang membentuk Indonesia dan dunia.',items:KATEGORI.slice(0,5),tone:'news'},
@@ -39,6 +40,7 @@ const verdictClass = { HOAKS: 'v-hoaks', FAKTA: 'v-fakta', MENYESATKAN: 'v-sesat
         <small>{feature.data.category} · {fmtDate(feature.data.date)}</small>
         <h2>{feature.data.title}</h2><p>{feature.data.description}</p>
       </a> : <p>Berita pertama segera tayang.</p>}
+      {secondary.length>0&&<div class="hero-secondary" aria-label="Berita utama lainnya">{secondary.map(p=><a href={postUrl(p.id)}>{p.data.image&&<img src={p.data.image} alt="" loading="lazy"/>}<div><small>{p.data.category}</small><strong>{p.data.title}</strong></div></a>)}</div>}
     </div>
     <aside class="editorial-side"><header class="editorial-heading"><span class="editorial-kicker">Pilihan redaksi</span><h2 class="sec">Lagi Rame</h2></header>
       {trending.map((p,i)=><a href={postUrl(p.id)}><b>{String(i+1).padStart(2,'0')}</b> {p.data.title}</a>)}
@@ -58,6 +60,15 @@ const verdictClass = { HOAKS: 'v-hoaks', FAKTA: 'v-fakta', MENYESATKAN: 'v-sesat
 
 
 
+  <section class="wrap home-discovery" id="format" aria-labelledby="formatTitle">
+    <header class="desk-head"><div><span class="editorial-kicker">Cara baru membaca berita</span><h2 class="sec" id="formatTitle">Faktavia Originals</h2><p>Bukan cuma tahu berita. Tapi paham dunia.</p></div></header>
+    <div class="format-grid">{formats.map(f=>{const article=posts.find(p=>p.data.format===f.name);return <article class="format-card"><span class="format-name">{f.label}</span><p>{f.desc}</p>{article?<a class="format-story" href={postUrl(article.id)}>{article.data.title}</a>:<span class="format-empty">Edisi perdana sedang disiapkan</span>}<a class="format-more" href={'/format/'+f.slug+'/'}>Jelajahi format →</a></article>})}</div>
+  </section>
+  <div class="wrap"><aside class="ad-preview"><span>RUANG IKLAN · Mid page</span><a href="/pasang-iklan/">Lihat pilihan iklan</a></aside></div>
+  <section class="wrap home-discovery" id="kanal" aria-labelledby="kanalTitle">
+    <header class="desk-head"><div><span class="editorial-kicker">20 kanal · 4 desk editorial</span><h2 class="sec" id="kanalTitle">Dunia yang kamu pedulikan</h2><p>Temukan berita sesuai minat dan kebutuhanmu.</p></div></header>
+    <div class="desk-directory">{groups.map(g=><a href={'#desk-'+g.tone} class={'desk-tile '+g.tone}><strong>{g.name}</strong><span>{g.subtitle}</span><small>{g.items.length} kanal →</small></a>)}</div>
+  </section>
   <section id="terbaru" aria-labelledby="terbaruJudul">
     <div class="wrap">
       <div class="sec-head">
@@ -76,15 +87,6 @@ const verdictClass = { HOAKS: 'v-hoaks', FAKTA: 'v-fakta', MENYESATKAN: 'v-sesat
     </div>
   </section>
 
-  <section class="wrap home-discovery" id="format" aria-labelledby="formatTitle">
-    <header class="desk-head"><div><span class="editorial-kicker">Cara baru membaca berita</span><h2 class="sec" id="formatTitle">Faktavia Originals</h2><p>Bukan cuma tahu berita. Tapi paham dunia.</p></div></header>
-    <div class="format-grid">{formats.map(f=>{const article=posts.find(p=>p.data.format===f.name);return <article class="format-card"><span class="format-name">{f.label}</span><p>{f.desc}</p>{article?<a class="format-story" href={postUrl(article.id)}>{article.data.title}</a>:<span class="format-empty">Edisi perdana sedang disiapkan</span>}<a class="format-more" href={'/format/'+f.slug+'/'}>Jelajahi format →</a></article>})}</div>
-  </section>
-  <div class="wrap"><aside class="ad-preview"><span>RUANG IKLAN · Mid page</span><a href="/pasang-iklan/">Lihat pilihan iklan</a></aside></div>
-  <section class="wrap home-discovery" id="kanal" aria-labelledby="kanalTitle">
-    <header class="desk-head"><div><span class="editorial-kicker">20 kanal · 4 desk editorial</span><h2 class="sec" id="kanalTitle">Dunia yang kamu pedulikan</h2><p>Temukan berita sesuai minat dan kebutuhanmu.</p></div></header>
-    <div class="desk-directory">{groups.map(g=><a href={'#desk-'+g.tone} class={'desk-tile '+g.tone}><strong>{g.name}</strong><span>{g.subtitle}</span><small>{g.items.length} kanal →</small></a>)}</div>
-  </section>
   {groups.map(g=>{const rows=posts.filter(p=>g.items.includes(p.data.category));const picks=g.items.flatMap(cat=>rows.filter(p=>p.data.category===cat).slice(0,1)).slice(0,4);return <section class={'wrap desk-section '+g.tone} id={'desk-'+g.tone}><header class="desk-head"><div><span class="editorial-kicker">Faktavia · Desk</span><h2 class="sec">{g.name}</h2><p>{g.subtitle}</p></div></header><nav class="desk-channels" aria-label={g.name}>{g.items.map(cat=><a href={catUrl(cat)}>{cat}</a>)}</nav>{picks.length?<div class="desk-posts">{picks.map(p=><PostCard post={p}/>)}</div>:<p class="desk-empty">Artikel untuk desk ini sedang disiapkan.</p>}</section>})}
   {facts.length > 0 && (
     <div class="wrap">
@@ -158,4 +160,12 @@ const verdictClass = { HOAKS: 'v-hoaks', FAKTA: 'v-fakta', MENYESATKAN: 'v-sesat
 .ad-preview{align-content:center;gap:5px}.ad-preview a{font-size:.76rem;text-decoration:underline;font-weight:700}
 @media(min-width:900px){.format-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.desk-directory,.desk-posts{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:540px){.format-grid,.desk-directory{grid-template-columns:1fr 1fr;gap:8px}.format-card,.desk-tile{padding:12px}.desk-posts{grid-template-columns:1fr}.desk-head p{font-size:.85rem}.format-card:last-child{grid-column:1/-1}}
+
+.hero-secondary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;border-top:1px solid var(--line);padding-top:16px;margin-top:18px}
+.hero-secondary a{display:flex;align-items:start;gap:10px;min-width:0}
+.hero-secondary img{display:block;width:88px;aspect-ratio:4/3;object-fit:cover;border-radius:7px;flex-shrink:0}
+.hero-secondary small{display:block;color:var(--muted);font-size:.7rem;margin-bottom:4px}
+.hero-secondary strong{display:block;font-size:.88rem;line-height:1.4}
+.hero-secondary a:hover strong{text-decoration:underline}
+@media(max-width:620px){.hero-secondary{grid-template-columns:1fr}}
 </style>
