@@ -5,5 +5,5 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://faktavia.web.id',
   trailingSlash: 'always',
-  integrations: [sitemap()],
+  integrations: [sitemap({ filter: (page) => !/^\/(?:admin|newsroom|cari|tersimpan)(?:\/|$)/.test(new URL(page).pathname) })],
 });
