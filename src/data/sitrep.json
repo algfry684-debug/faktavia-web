@@ -10,7 +10,10 @@
       "name": "Metro TV",
       "group": "Nasional",
       "channelId": "UCzl0OrB3-ehunyotIQvK77A",
-      "embed": false
+      "embed": false,
+      "hls": "https://op-flashcon-digdayahd-1.dens.tv/h/h12/index.m3u8",
+      "officialUrl": "https://www.metrotvnews.com/live",
+      "provider": "dens.tv"
     },
     {
       "name": "tvOne",
@@ -22,7 +25,10 @@
       "name": "TVRI Nasional",
       "group": "Nasional",
       "channelId": "UCyIMsCzDRm8_y_6wM26_PWQ",
-      "embed": true
+      "embed": true,
+      "hls": "https://ott-balancer.tvri.go.id/live/eds/Nasional/hls/Nasional.m3u8",
+      "officialUrl": "https://tvri.go.id/live",
+      "provider": "tvri"
     },
     {
       "name": "NET News",
@@ -34,19 +40,28 @@
       "name": "Al Jazeera English",
       "group": "Internasional",
       "channelId": "UCNye-wNBqNL5ZzHSJj3l8Bg",
-      "embed": true
+      "embed": true,
+      "hls": "https://live-hls-web-aje-fa.thehlive.com/AJE/index.m3u8",
+      "officialUrl": "https://www.aljazeera.com/live",
+      "provider": "thehlive"
     },
     {
       "name": "DW News",
       "group": "Internasional",
       "channelId": "UCknLrEdhRCp1aegoMqRaCZg",
-      "embed": true
+      "embed": true,
+      "hls": "https://dwamdstream102.akamaized.net/hls/live/2015525/dwstream102/master.m3u8",
+      "officialUrl": "https://www.dw.com/en/live-tv/s-100830",
+      "provider": "dw"
     },
     {
       "name": "France 24 English",
       "group": "Internasional",
       "channelId": "UCQfwfsi5VrQ8yKZ-UWmAEFg",
-      "embed": true
+      "embed": true,
+      "hls": "https://live.france24.com/hls/live/2037218/F24_EN_HI_HLS/master_2300.m3u8",
+      "officialUrl": "https://www.france24.com/en/live",
+      "provider": "france24"
     },
     {
       "name": "Euronews",
@@ -64,7 +79,10 @@
       "name": "NHK World-Japan",
       "group": "Internasional",
       "channelId": "UCSPEjw8F2nQDtmUKPFNF7_A",
-      "embed": true
+      "embed": true,
+      "hls": "https://masterpl.hls.nhkworld.jp/hls/w/live/smarttv.m3u8",
+      "officialUrl": "https://www3.nhk.or.jp/nhkworld/en/live/",
+      "provider": "nhk"
     },
     {
       "name": "ABC News Australia",
@@ -76,13 +94,68 @@
       "name": "TRT World",
       "group": "Internasional",
       "channelId": "UC7fWeaHhqgM4Ry-RMpM2YYw",
-      "embed": true
+      "embed": true,
+      "hls": "https://tv-trtworld.medya.trt.com.tr/master.m3u8",
+      "officialUrl": "https://www.trtworld.com/live",
+      "provider": "trt"
     },
     {
       "name": "Bloomberg Television",
       "group": "Internasional",
       "channelId": "UCIALMKvObZNtJ6AmdCLP7Lg",
-      "embed": true
+      "embed": true,
+      "hls": "https://www.bloomberg.com/media-manifest/streams/us.m3u8",
+      "officialUrl": "https://www.bloomberg.com/live/us",
+      "provider": "bloomberg"
+    },
+    {
+      "name": "CNN Indonesia",
+      "group": "Nasional",
+      "hls": "https://video.detik.com/livecnn/smil:cnntv.smil/playlist.m3u8",
+      "officialUrl": "https://www.cnnindonesia.com/tv",
+      "provider": "detik"
+    },
+    {
+      "name": "CNBC Indonesia",
+      "group": "Nasional",
+      "hls": "https://video.detik.com/livecnbc/smil:cnbctv.smil/playlist.m3u8",
+      "officialUrl": "https://www.cnbcindonesia.com/tv",
+      "provider": "detik"
+    },
+    {
+      "name": "TVRI Jakarta",
+      "group": "Nasional",
+      "hls": "https://ott-balancer.tvri.go.id/live/eds/DKI/hls/DKI.m3u8",
+      "officialUrl": "https://tvri.go.id/live",
+      "provider": "tvri"
+    },
+    {
+      "name": "BTV",
+      "group": "Nasional",
+      "hls": "https://lnd0t3b922.tenbytecdn.com/ta-sg1/90369cf5-6ac2-411d-b3d0-15fae10a2e2c/master.m3u8",
+      "officialUrl": "https://www.beritasatu.com/beritasatu-live-streaming",
+      "provider": "tenbyte"
+    },
+    {
+      "name": "Magna Channel",
+      "group": "Nasional",
+      "hls": "https://edge.medcom.id/live-edge/smil:magna.smil/playlist.m3u8",
+      "officialUrl": "https://www.magnagrup.com/",
+      "provider": "medcom"
+    },
+    {
+      "name": "Nusantara TV",
+      "group": "Nasional",
+      "hls": "https://nusantaratv.siar.us/nusantaratv/live/playlist.m3u8",
+      "officialUrl": "https://nusantaratv.com/live",
+      "provider": "siar.us"
+    },
+    {
+      "name": "CNA (Channel NewsAsia)",
+      "group": "Internasional",
+      "hls": "https://d2e1asnsl7br7b.cloudfront.net/7782e205e72f43aeb4a48ec97f66ebbe/index.m3u8",
+      "officialUrl": "https://www.channelnewsasia.com/watch-live",
+      "provider": "cna"
     }
   ],
   "cctv": [
