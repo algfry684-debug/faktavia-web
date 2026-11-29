@@ -8,7 +8,7 @@ type Insiden = {
 };
 type Cam = { name: string; type: 'iframe' | 'youtube' | 'hls' | 'image'; url: string; openUrl?: string; note?: string };
 type XAcc = { label: string; handle: string; group?: string };
-type Tv = { name: string; group: string; channelId: string; embed?: boolean };
+type Tv = { name: string; group: string; channelId?: string; embed?: boolean; hls?: string; officialUrl?: string; provider?: string };
 
 const cfg = JSON.parse(document.getElementById('sitrep-config')!.textContent || '{}') as {
   newsroomUrl?: string; newsroomKey?: string; insiden: Insiden[]; cctv: Cam[]; x: XAcc[]; tv: Tv[];
@@ -468,118 +468,80 @@ function setupX() {
 setupX();
 
 /* ================= TV live (YouTube resmi) ================= */
-function tvSrc(ch: Tv, mute = true) {
-  return `https://www.youtube.com/embed/live_stream?channel=${encodeURIComponent(ch.channelId)}&autoplay=1&mute=${mute ? 1 : 0}&playsinline=1&rel=0`;
-}
-function tvFrame(ch: Tv) {
-  const f = document.createElement('iframe');
-  f.src = tvSrc(ch);
-  f.title = 'Siaran langsung ' + ch.name;
-  f.loading = 'lazy';
-  f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-  f.allowFullscreen = true;
-  f.referrerPolicy = 'strict-origin-when-cross-origin';
-  return f;
-}
-function setupTv() {
-  const stage = $('tvStage');
-  const groupsEl = $('tvGroups');
-  const tabs = $('tvTabs');
-  const gridBtn = $<HTMLButtonElement>('tvGrid');
-  const list = (cfg.tv || []).filter((c) => /^UC[\w-]{20,24}$/.test(c.channelId));
-  if (!list.length) { stage.replaceChildren(h('p', 'state', 'Belum ada saluran TV. Tambahkan lewat admin: Pengaturan Sitrep.')); gridBtn.hidden = true; return; }
-  const groups = [...new Set(list.map((c) => c.group))];
-  let group = groups[0];
-  let current = list.find((c) => c.group === group)!;
-  let gridMode = false;
-  const ytLink = (c: Tv) => `https://www.youtube.com/channel/${c.channelId}/live`;
 
-  const showIdle = () => {
-    if (current.embed === false) return playOne();
-    stage.replaceChildren();
-    const box = h('div', 'tv-actions');
-    const play = h('button', 'btn btn-amber', 'Putar ' + current.name);
-    play.type = 'button';
-    play.addEventListener('click', playOne);
-    const open = h('a', 'btn btn-ghost', 'Buka di YouTube');
-    open.href = ytLink(current); open.target = '_blank'; open.rel = 'noopener noreferrer';
-    box.append(play, open);
-    stage.append(box);
-  };
-  const playOne = () => {
-    stage.replaceChildren();
-    if (current.embed === false) {
-      const box = h('div', 'tv-actions');
-      box.style.flexDirection = 'column';
-      box.style.alignItems = 'center';
-      box.append(h('p', 'state', current.name + ' tidak mengizinkan siarannya ditampilkan di situs lain. Tonton langsung di kanal resminya:'));
-      const open = h('a', 'btn btn-amber', 'Tonton ' + current.name + ' di YouTube');
-      open.href = ytLink(current); open.target = '_blank'; open.rel = 'noopener noreferrer';
-      box.append(open);
-      stage.append(box);
-      return;
+function setupTv() {
+  const stage=$('tvStage'), tabs=$('tvTabs'), groups=$('tvGroups'), grid=$<HTMLButtonElement>('tvGrid'), dock=$<HTMLButtonElement>('tvDock'), search=$<HTMLInputElement>('tvSearch');
+  const all=(cfg.tv||[]).filter(c=>Boolean(c.hls&&safeHref(c.hls))||Boolean(c.channelId&&/^UC[\w-]{20,24}$/.test(c.channelId)));
+  if(!all.length){stage.textContent='Belum ada saluran.';return}
+  let group=all[0].group,current=all[0],cleanups:(()=>void)[]=[],generation=0,gridMode=false;
+  const official=(c:Tv)=>safeHref(c.officialUrl||'')||(c.channelId?'https://www.youtube.com/channel/'+c.channelId+'/live':'');
+  function stop(){generation++;cleanups.forEach(fn=>fn());cleanups=[];stage.replaceChildren()}
+  function player(c:Tv,host:HTMLElement,gen:number){
+    const name=h('strong','tv-message',c.name), note=h('p','tv-message','Menghubungkan…'), box=h('div','tv-one');
+    host.append(name,box,note,link('Situs resmi / sumber siaran',official(c)));
+    let disposed=false,timer:number|undefined,detach=()=>{};
+    const clear=()=>{if(timer!==undefined)window.clearTimeout(timer)};
+    cleanups.push(()=>{disposed=true;clear();detach()});
+    function youtube(){
+      detach();clear();box.replaceChildren();
+      if(disposed||gen!==generation)return;
+      if(!c.channelId||c.embed===false){note.textContent='Siaran langsung di halaman tidak tersedia. Buka situs resmi.';return}
+      const f=document.createElement('iframe');f.src='https://www.youtube.com/embed/live_stream?channel='+encodeURIComponent(c.channelId)+'&autoplay=1&mute=1&playsinline=1&rel=0';f.title='Siaran '+c.name;f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;box.append(f);note.textContent='Pemutar YouTube · ketersediaan ditentukan stasiun';detach=()=>f.remove();
     }
-    const wrap = h('div', 'tv-one');
-    wrap.append(tvFrame(current));
-    stage.append(wrap);
-    const bar = h('div', 'tv-actions');
-    const open = h('a', 'btn btn-ghost', 'Buka ' + current.name + ' di YouTube');
-    open.href = ytLink(current); open.target = '_blank'; open.rel = 'noopener noreferrer';
-    bar.append(open);
-    stage.append(bar);
-  };
-  const playGrid = () => {
-    stage.replaceChildren();
-    const g = h('div', 'tv-grid');
-    const ok = list.filter((c) => c.embed !== false);
-    const four = ok.filter((c) => c.group === group).concat(ok.filter((c) => c.group !== group)).slice(0, 4);
-    for (const c of four) {
-      const cell = h('div', 'tv-cell');
-      const lab = h('a', 'tv-lab', c.name + ' ↗');
-      lab.href = ytLink(c); lab.target = '_blank'; lab.rel = 'noopener noreferrer';
-      cell.append(lab, tvFrame(c));
-      g.append(cell);
-    }
-    stage.append(g);
-  };
-  const drawTabs = () => {
-    tabs.replaceChildren();
-    for (const c of list.filter((x) => x.group === group)) {
-      const b = h('button', '', c.name);
-      b.type = 'button';
-      b.setAttribute('role', 'tab');
-      b.setAttribute('aria-selected', String(c === current));
-      b.addEventListener('click', () => {
-        current = c;
-        gridMode = false; gridBtn.classList.remove('active');
-        tabs.querySelectorAll('button').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
-        playOne();
-      });
-      tabs.append(b);
-    }
-  };
-  for (const g of groups) {
-    const b = h('button', 'chip' + (g === group ? ' active' : ''), g);
-    b.type = 'button';
-    b.addEventListener('click', () => {
-      group = g;
-      current = list.find((c) => c.group === g)!;
-      gridMode = false; gridBtn.classList.remove('active');
-      groupsEl.querySelectorAll('.chip').forEach((x) => x.classList.toggle('active', x === b));
-      drawTabs();
-      showIdle();
-    });
-    groupsEl.append(b);
+    if(!c.hls){youtube();return}
+    const v=document.createElement('video');v.controls=true;v.muted=true;v.autoplay=true;v.playsInline=true;box.append(v);let failed=false;
+    const fail=()=>{if(failed||disposed||gen!==generation)return;failed=true;youtube()};
+    v.addEventListener('playing',()=>{clear();note.textContent='Siaran diputar · '+(c.provider||'HLS')});
+    v.addEventListener('error',fail,{once:true});
+    timer=window.setTimeout(fail,15000);
+    detach=()=>{v.pause();v.removeAttribute('src');v.load();v.remove()};
+    if(v.canPlayType('application/vnd.apple.mpegurl')){v.src=c.hls;v.play().catch(()=>{note.textContent='Tekan tombol play jika autoplay diblokir.'});return}
+    void import('hls.js').then(({default:Hls})=>{
+      if(disposed||failed||gen!==generation)return;
+      if(!Hls.isSupported()){fail();return}
+      const engine=new Hls({capLevelToPlayerSize:true,maxBufferLength:12,liveSyncDurationCount:3});
+      const base=detach;detach=()=>{engine.destroy();base()};
+      engine.on(Hls.Events.ERROR,(_event,data)=>{if(data.fatal)fail()});
+      engine.on(Hls.Events.MANIFEST_PARSED,()=>{v.play().catch(()=>{note.textContent='Tekan play untuk memulai.'})});
+      engine.loadSource(c.hls!);engine.attachMedia(v);
+    }).catch(fail);
   }
-  gridBtn.addEventListener('click', () => {
-    gridMode = !gridMode;
-    gridBtn.classList.toggle('active', gridMode);
-    if (gridMode) playGrid(); else playOne();
-  });
-  drawTabs();
-  showIdle();
+  function play(multi=false){stop();gridMode=multi;grid.setAttribute('aria-pressed',String(multi));const gen=generation;const wrap=h('div',multi?'tv-grid':'');if(multi){for(const c of [current,...all.filter(x=>x!==current&&x.group===group),...all.filter(x=>x!==current&&x.group!==group)].filter(x=>x.hls||x.embed!==false).slice(0,4)){const cell=h('div','');wrap.append(cell);player(c,cell,gen)}}else player(current,wrap,gen);stage.append(wrap);const close=h('button','tv-dock-close','Kembali ke panel TV');close.type='button';close.hidden=!stage.classList.contains('tv-docked');close.onclick=()=>{stage.classList.remove('tv-docked');dock.setAttribute('aria-pressed','false');close.hidden=true};stage.append(close)}
+  function draw(){tabs.replaceChildren();const q=search.value.toLocaleLowerCase('id').trim();for(const c of all.filter(x=>(q||x.group===group)&&(!q||x.name.toLocaleLowerCase('id').includes(q)))){const b=h('button','',c.name+(c.hls?' · HLS':c.embed===false?' · Link':' · YT'));b.type='button';b.setAttribute('aria-pressed',String(c===current));b.onclick=()=>{current=c;group=c.group;draw();play(false)};tabs.append(b)}if(!tabs.children.length)tabs.textContent='Tidak ada stasiun sesuai pencarian.'}
+  for(const g of [...new Set(all.map(c=>c.group))]){const b=h('button','chip',g);b.type='button';b.onclick=()=>{group=g;search.value='';current=all.find(c=>c.group===g)!;draw();play(false)};groups.append(b)}
+  search.oninput=draw;grid.onclick=()=>play(!gridMode);dock.onclick=()=>{if(gridMode)play(false);const on=stage.classList.toggle('tv-docked');dock.setAttribute('aria-pressed',String(on));const close=stage.querySelector<HTMLButtonElement>('.tv-dock-close');if(close)close.hidden=!on};$('tvStop').onclick=()=>{stop();stage.classList.remove('tv-docked');dock.setAttribute('aria-pressed','false');gridMode=false;grid.setAttribute('aria-pressed','false');stage.textContent='Siaran dihentikan. Pilih stasiun untuk memulai.'};
+  draw();current=all.find(c=>c.hls&&c.group===group)||current;draw();play(false);
+  window.addEventListener('pagehide',stop);
 }
 setupTv();
+
+/* Public social embeds: no session cookies, arbitrary URL fetch, or HTML injection. */
+function setupSocialMonitor(){
+  const form=$<HTMLFormElement>('socialForm'),input=$<HTMLInputElement>('socialUrl'),cards=$('socialCards'),message=$('socialStatus'),q=$<HTMLInputElement>('socialQuery');
+  type Social={platform:string,url:string,id:string,embed?:string};
+  function parse(raw:string):Social|null{
+    try{const u=new URL(raw);if(u.protocol!=='https:'||u.username||u.password||u.port)return null;const host=u.hostname.replace(/^www\./,'');const path=u.pathname;let m:RegExpMatchArray|null;
+      if(['x.com','twitter.com','mobile.twitter.com'].includes(host)&&(m=path.match(/^\/(?:[A-Za-z0-9_]+|i\/web)\/status\/(\d+)(?:\/|$)/)))return {platform:'X',url:'https://x.com/i/web/status/'+m[1],id:m[1]};
+      if(['threads.net','threads.com'].includes(host)&&(m=path.match(/^\/(?:@[A-Za-z0-9_.]+\/post|t)\/([A-Za-z0-9_-]+)\/?$/)))return {platform:'Threads',url:'https://www.threads.com'+path,id:m[1]};
+      if(host==='instagram.com'&&(m=path.match(/^\/(p|reel|tv)\/([A-Za-z0-9_-]+)\/?/)))return {platform:'Instagram',url:'https://www.instagram.com/'+m[1]+'/'+m[2]+'/',id:m[2],embed:'https://www.instagram.com/'+m[1]+'/'+m[2]+'/embed/'};
+      if(host==='tiktok.com'&&(m=path.match(/^\/@[A-Za-z0-9_.-]+\/video\/(\d+)\/?/)))return {platform:'TikTok',url:'https://www.tiktok.com'+path,id:m[1],embed:'https://www.tiktok.com/player/v1/'+m[1]+'?autoplay=0'};
+      if(['youtube.com','m.youtube.com','youtu.be'].includes(host)){const id=host==='youtu.be'?path.slice(1):u.searchParams.get('v')||path.match(/^\/(?:shorts|live)\/([\w-]+)/)?.[1];if(id&&/^[\w-]{11}$/.test(id))return {platform:'YouTube',url:'https://www.youtube.com/watch?v='+id,id,embed:'https://www.youtube-nocookie.com/embed/'+id}}
+      if(host==='facebook.com'&&(/^\/[^/]+\/posts\/[A-Za-z0-9_-]+\/?$/.test(path)||/^\/(?:reel|videos)\/\d+\/?$/.test(path))){const url='https://www.facebook.com'+path;return {platform:'Facebook',url,id:path,embed:'https://www.facebook.com/plugins/post.php?href='+encodeURIComponent(url)+'&width=350'}}
+    }catch{}return null
+  }
+  let rows:Social[]=[];try{const stored=JSON.parse(localStorage.getItem('faktavia-social-posts')||'[]');if(Array.isArray(stored))rows=stored.map((v:unknown)=>typeof v==='string'?parse(v):null).filter(Boolean).slice(0,12)}catch{}
+  const save=()=>{try{localStorage.setItem('faktavia-social-posts',JSON.stringify(rows.map(r=>r.url)))}catch{}};
+  function renderPost(r:Social,host:HTMLElement){host.replaceChildren();if(r.embed){const f=document.createElement('iframe');f.src=r.embed;f.title='Postingan '+r.platform;f.loading='lazy';f.referrerPolicy='strict-origin-when-cross-origin';f.allow='fullscreen; encrypted-media; picture-in-picture';f.allowFullscreen=true;host.append(f);return}
+    const frame=document.createElement('iframe');frame.title='Postingan '+r.platform;frame.setAttribute('sandbox','allow-scripts allow-popups allow-popups-to-escape-sandbox');frame.referrerPolicy='no-referrer';const esc=(s:string)=>s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+    const markup=r.platform==='X'?'<blockquote class="twitter-tweet" data-dnt="true"><a href="'+esc(r.url)+'">Buka postingan X</a></blockquote><script async src="https://platform.twitter.com/widgets.js"><\/script>':'<blockquote class="text-post-media" data-text-post-permalink="'+esc(r.url)+'" data-text-post-version="0"><a href="'+esc(r.url)+'">Buka Threads</a></blockquote><script async src="https://www.threads.com/embed.js"><\/script>';
+    frame.srcdoc='<!doctype html><html><meta name="viewport" content="width=device-width,initial-scale=1"><body style="margin:0">'+markup+'</body></html>';host.append(frame)
+  }
+  function draw(){cards.replaceChildren();for(const r of rows){const card=h('div','sr-social-card'),host=h('div','embed-host');card.append(h('strong','',r.platform),h('br'),link('Buka postingan asli',r.url));const remove=h('button','chip','Hapus');remove.type='button';remove.onclick=()=>{rows=rows.filter(x=>x.url!==r.url);save();card.remove()};card.append(h('br'),remove,host);cards.append(card);renderPost(r,host)}if(!rows.length)cards.append(h('p','note','Tempel URL publik untuk menampilkan postingan asli di sini.'))}
+  form.onsubmit=e=>{e.preventDefault();const r=parse(input.value);if(!r){message.textContent='Gunakan URL postingan publik lengkap (bukan tautan pendek atau profil).';return}rows=[r,...rows.filter(x=>x.url!==r.url)].slice(0,12);save();draw();input.value='';message.textContent='Postingan ditambahkan. Jika embed diblokir, buka sumber asli.'};
+  function searchLinks(){const v=q.value.trim(),list=$('socialLinks');list.replaceChildren();if(!v)return;list.append(link('Cari di X','https://x.com/search?q='+encodeURIComponent(v)+'&f=live'),link('Cari di Threads','https://www.threads.com/search?q='+encodeURIComponent(v)),link('Cari di YouTube','https://www.youtube.com/results?search_query='+encodeURIComponent(v)),link('Cari di TikTok','https://www.tiktok.com/search?q='+encodeURIComponent(v)))}q.oninput=searchLinks;draw();
+}
+setupSocialMonitor();
+
 
 /* ================= Tren pencarian (Google Trends) ================= */
 async function loadTrends() {
