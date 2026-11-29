@@ -1,4 +1,5 @@
 import { send, UA } from './_lib.js';
+import { osintEnabled, osintFeed } from './_osint.js';
 // Fixed topics keep upstream requests bounded. Paid providers require an explicit enable flag.
 const TOPICS={nasional:'Indonesia',politik:'politik Indonesia',ekonomi:'ekonomi Indonesia',bencana:'bencana Indonesia',teknologi:'teknologi Indonesia',internasional:'berita internasional',olahraga:'olahraga Indonesia'};
 const text=v=>typeof v==='string'?v.slice(0,6000):'';
@@ -32,8 +33,8 @@ async function threads(q){
 export default async function handler(req,res){
  if(req.method!=='GET')return send(res,405,{error:'Method not allowed'});
  const topic=typeof req.query?.topic==='string'?req.query.topic:'nasional';if(!Object.hasOwn(TOPICS,topic))return send(res,400,{error:'Unknown topic'});
- const q=TOPICS[topic], providers=[['Bluesky',true,bluesky],['X',process.env.SITREP_X_ENABLED==='true'&&!!process.env.SITREP_X_BEARER,x],['Threads',process.env.SITREP_THREADS_ENABLED==='true'&&!!process.env.SITREP_THREADS_TOKEN,threads]];
+ const q=TOPICS[topic], useOsint=osintEnabled(), providers=[['Bluesky',true,bluesky],['X',useOsint||(process.env.SITREP_X_ENABLED==='true'&&!!process.env.SITREP_X_BEARER),useOsint?q=>osintFeed('X',q):x],['Threads',useOsint||(process.env.SITREP_THREADS_ENABLED==='true'&&!!process.env.SITREP_THREADS_TOKEN),useOsint?q=>osintFeed('Threads',q):threads]];
  const results=await Promise.all(providers.map(async ([platform,enabled,fn])=>{if(!enabled)return {platform,status:'not_configured',posts:[]};try{return {platform,status:'ok',...await (async()=>{const result=await fn(q);return Array.isArray(result)?{posts:result,mode:'search'}:result})()}}catch(e){return {platform,status:e.status===429?'rate_limited':'unavailable',posts:[]}}}));
  const seen=new Set(),authors=new Map(),posts=results.flatMap(r=>r.posts).sort((a,b)=>(b.t||0)-(a.t||0)).filter(p=>{const key=p.platform+':'+p.id,author=p.platform+':'+p.handle;if(seen.has(key)||(authors.get(author)||0)>=4)return false;seen.add(key);authors.set(author,(authors.get(author)||0)+1);return true}).slice(0,60);
- send(res,200,{topic,fetchedAt:Date.now(),sources:results.map(({platform,status,posts,mode})=>({platform,status,count:posts.length,mode})),posts},'public, s-maxage=300, stale-while-revalidate=300');
+ send(res,200,{topic,fetchedAt:Date.now(),sources:results.map(({platform,status,posts,mode})=>({platform,status,count:posts.length,mode})),posts},useOsint?'private, no-store':'public, s-maxage=300, stale-while-revalidate=300');
 }
