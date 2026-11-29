@@ -140,10 +140,12 @@ export default async function handler(req, res) {
   const ok = [];
   jobs.forEach((j, i) => {
     if (j.status !== 'fulfilled') return;
+    const parsed = parseRss(j.value);
+    if (!parsed.length) return;
     ok.push(FEEDS[i].src);
-    for (const it of parseRss(j.value)) {
+    for (const it of parsed) {
       const tags = TAGS.filter(([, re]) => re.test(it.title)).map(([n]) => n);
-      items.push({ title: it.title, link: it.link, t: it.t, src: FEEDS[i].src, tags });
+      items.push({ title: it.title, link: it.link, t: it.t, src: FEEDS[i].src, tags, summary: it.summary || '' });
     }
   });
   if (!items.length) return send(res, 502, { error: 'RSS media tidak dapat dimuat' });
