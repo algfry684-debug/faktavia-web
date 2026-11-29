@@ -313,24 +313,32 @@ async function loadCuaca() {
 }
 
 /* ================= Titik panas (NASA FIRMS) ================= */
-async function loadHot() {
-  try {
-    const j = await getJson('/api/hotspot');
-    lyHot.clearLayers();
-    for (const [lat, lon, frp, t, conf] of j.points as [number, number, number, number | null, string][]) {
-      const m = new GlobeMarker([lat, lon], { radius: 3, color: '#F76B15', weight: 0, fillColor: '#F76B15', fillOpacity: 0.75 });
-      const pop = h('div');
-      pop.append(h('strong', '', 'Titik panas (bukan konfirmasi kebakaran)'), h('br'),
-        h('span', '', `${t ? fmt(t) : ''} · FRP ${frp} MW · kepercayaan ${conf === 'h' ? 'tinggi' : 'sedang'}`), h('br'), h('span', '', 'Sumber: NASA FIRMS'));
-      m.bindPopup(pop);
-      m.addTo(lyHot);
-    }
-    $('kHot').textContent = String(j.total);
-    $('kHotSub').textContent = 'Deteksi satelit, bukan konfirmasi api · NASA FIRMS';
-  } catch (e: any) {
-    $('kHot').textContent = 'n/a';
-    $('kHotSub').textContent = e?.status === 503 ? 'Belum aktif: kunci API belum diatur' : 'Data tidak tersedia saat ini';
-  }
+type HotPoint=[number,number,number|null,number|null,string,string?];
+let hotPoints:HotPoint[]=[];
+function drawHot(){
+ const sensor=$<HTMLSelectElement>('hotSensor').value;
+ lyHot.clearLayers();
+ for(const [lat,lon,frp,t,conf,label] of hotPoints){
+  if(sensor&&sensor!==label)continue;
+  const color=conf==='h'?'#f04438':'#F76B15';
+  const m=new GlobeMarker([lat,lon],{radius:3,color,weight:0,fillColor:color,fillOpacity:.75});
+  const pop=h('div');
+  pop.append(h('strong','','Titik panas (bukan konfirmasi kebakaran)'),h('br'),h('span','',`${t?fmt(t):'Waktu tidak tersedia'} · FRP ${frp===null?'n/a':frp+' MW'} · kepercayaan ${conf==='h'?'tinggi':conf==='n'?'sedang':'tidak diketahui'}`),h('br'),h('span','','Sumber: NASA FIRMS · '+(label||'VIIRS S-NPP')));
+  m.bindPopup(pop);m.addTo(lyHot);
+ }
+}
+$('hotSensor').addEventListener('change',drawHot);
+async function loadHot(){
+ try{
+  const j=await getJson('/api/hotspot');
+  hotPoints=Array.isArray(j.points)?j.points:[];drawHot();
+  $('kHot').textContent=String(j.total);
+  $('kHotSub').textContent='Observasi satelit 2 hari, bukan jumlah kebakaran · '+(j.partial?'sebagian sumber tersedia':'NASA FIRMS');
+  $('hotSourceStatus').textContent=(Array.isArray(j.sources)?j.sources.map((x:any)=>x.label+': '+(x.status==='ok'?x.count+' observasi':'tidak tersedia')).join(' · '):'NASA FIRMS')+' · Maks. 375 titik terbaru per sensor. Observasi dapat berulang antarsatelit.';
+ }catch(e:any){
+  $('kHot').textContent='n/a';$('kHotSub').textContent=e?.status===503?'Belum aktif: kunci API belum diatur':'Data tidak tersedia saat ini';
+  $('hotSourceStatus').textContent=hotPoints.length?'Pembaruan gagal; peta menampilkan snapshot sebelumnya.':'Data sensor tidak tersedia.';
+ }
 }
 
 /* ================= Wire berita ================= */
