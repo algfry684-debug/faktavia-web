@@ -81,6 +81,7 @@ const map = new SituationGlobe($('srMap'));
 const lyInsiden = new GlobeLayer('insiden').addTo(map);
 const lyGempa = new GlobeLayer('gempa').addTo(map);
 const lyHot = new GlobeLayer('hotspot');
+const lySipongi = new GlobeLayer('sipongi');
 const insidenMarkers = new Map<string, GlobeMarker>();
 const mapPanel=$('srMap').closest<HTMLElement>('.sr-map')!;
 $('mapReset').onclick=()=>map.setView([-2.5,118],5);
@@ -340,6 +341,39 @@ async function loadHot(){
   $('hotSourceStatus').textContent=hotPoints.length?'Pembaruan gagal; peta menampilkan snapshot sebelumnya.':'Data sensor tidak tersedia.';
  }
 }
+
+/* ================= SiPongi Opsroom (preview) ================= */
+type SipPoint={lat:number;lon:number;time:number|null;sourceTime:string;sensor:string;confidence:string;desa:string;kecamatan:string;kabkota:string;provinsi:string};
+let sipPoints:SipPoint[]=[],sipLast=0,sipNext=0,sipLoading=false;
+const sipCb=$<HTMLInputElement>('lySipongi');
+function drawSipongi(){
+ const confidence=$<HTMLSelectElement>('sipongiConfidence').value;
+ lySipongi.clearLayers();
+ for(const p of sipPoints){
+  if(confidence&&confidence!==p.confidence)continue;
+  const color=p.confidence==='high'?'#dc2626':p.confidence==='medium'?'#d97706':p.confidence==='low'?'#eab308':'#64748b';
+  const m=new GlobeMarker([p.lat,p.lon],{radius:4,color,weight:1,fillColor:color,fillOpacity:.8});
+  const pop=h('div'),place=[p.desa,p.kecamatan,p.kabkota,p.provinsi].filter(Boolean).join(' · ');
+  pop.append(h('strong','','Titik panas SiPongi (bukan konfirmasi kebakaran)'),h('br'),h('span','',place||'Lokasi administratif tidak tersedia'),h('br'),h('span','',p.time?fmt(p.time):p.sourceTime||'Waktu tidak tersedia'),h('br'),h('span','','Sensor: '+(p.sensor||'Tidak tersedia')+' · Kepercayaan: '+(p.confidence||'unknown')),h('br'),h('span','','Sumber: SIPONGI KEMENHUT'));
+  m.bindPopup(pop);m.addTo(lySipongi);
+ }
+}
+async function loadSipongi(){
+ if(!sipCb.checked||sipLoading||Date.now()<sipNext)return;
+ sipLoading=true;sipNext=Date.now()+600000;$('sipongiStatus').textContent='Memuat data SiPongi…';
+ try{
+  const j=await getJson('/api/sipongi');
+  if(!Array.isArray(j.points))throw Error('Invalid response');
+  sipPoints=j.points;sipLast=Number(j.fetchedAt)||Date.now();drawSipongi();
+  $('sipongiStatus').textContent='SIPONGI KEMENHUT · '+j.total+' observasi / 24 jam · '+sipPoints.length+' ditampilkan'+(j.stale?' · snapshot lama':'')+' · '+clock(sipLast);
+ }catch(e:any){
+  $('sipongiStatus').textContent=(sipPoints.length?'Pembaruan gagal, snapshot sebelumnya ditampilkan. ':'Data SiPongi tidak tersedia. ')+'Percobaan berikutnya paling cepat 10 menit.';
+ }finally{sipLoading=false}
+}
+sipCb.addEventListener('change',()=>{if(sipCb.checked){lySipongi.addTo(map);void loadSipongi()}else map.removeLayer(lySipongi)});
+$('sipongiConfidence').addEventListener('change',drawSipongi);
+$('sipongiRefresh').addEventListener('click',()=>{if(!sipCb.checked){$('sipongiStatus').textContent='Aktifkan layer Hotspot SiPongi dahulu.';return}if(Date.now()<sipNext){$('sipongiStatus').textContent='Jeda permintaan 10 menit; '+(sipLast?'snapshot '+clock(sipLast):'belum ada snapshot');return}void loadSipongi()});
+every(loadSipongi,10*60*1000);
 
 /* ================= Wire berita ================= */
 type WireItem = { title: string; link: string; t: number | null; src: string; tags: string[]; summary?:string };
