@@ -319,7 +319,7 @@ const config = { newsroomUrl: import.meta.env.PUBLIC_NEWSROOM_URL || '', newsroo
 @media(min-width:960px){
   .sr-group-news .sr-dashboard-row{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
   .sr-group-incidents .sr-dashboard-row{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
-  .sr-group-visual .sr-dashboard-row,.sr-dashboard-row .sr-intel,.sr-dashboard-row .sr-env-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sr-dashboard-row .sr-intel,.sr-dashboard-row .sr-env-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .sr-group-news .sr-dashboard-row>.panel{height:660px;min-height:0}
   .sr-group-news .sr-wire .feed,.sr-group-news .sr-native-feed{flex:1;min-height:0;max-height:none;overflow:auto}
   .sr-group-incidents .sr-dashboard-row>.panel{max-height:610px}
@@ -327,6 +327,7 @@ const config = { newsroomUrl: import.meta.env.PUBLIC_NEWSROOM_URL || '', newsroo
   .sr-dashboard-row .sr-intel .panel,.sr-dashboard-row .sr-env-grid .panel{min-height:0}
   .sr-group-visual .cctv-stage iframe,.sr-group-visual .cctv-stage video,.sr-group-visual .cctv-stage img{max-height:380px}
 }
+@media(min-width:1200px){.sr-group-visual .sr-dashboard-row{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}.sr-group-visual .cctv-stage{grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))!important}}
 @media(max-width:600px){
   .sr-hero .wrap,.sr-main .wrap,.sr-disclaimer .wrap{width:calc(100% - 24px)}
   .sr-main .sr-grid{gap:22px}
