@@ -2,6 +2,7 @@
 type Point=[number,number];
 type MarkerStyle={radius:number;color?:string;fillColor?:string;fillOpacity?:number;weight?:number};
 type Raster={data:ImageData;kind:'geo'|'mercator'};
+type RegionalRaster={data:ImageData;bbox:number[]};
 export class GlobeMarker{
  constructor(public point:Point,public style:MarkerStyle){}
  popup:HTMLElement|null=null;layer:GlobeLayer|null=null;
@@ -18,7 +19,7 @@ export class GlobeLayer{
 }
 const rad=Math.PI/180;
 export class SituationGlobe{
- lon=118;lat=-2.5;zoom=1;layers=new Set<GlobeLayer>();arcs:number[][][]=[];raster:Raster|null=null;opacity=.75;grid=true;boundaries=true;
+ lon=118;lat=-2.5;zoom=1;layers=new Set<GlobeLayer>();arcs:number[][][]=[];raster:Raster|null=null;opacity=.75;grid=true;boundaries=true;regional:RegionalRaster|null=null;onViewChange?:()=>void;private viewKey='';
  cv:HTMLCanvasElement;ctx:CanvasRenderingContext2D;detail:HTMLElement;status:HTMLElement;queued=false;hits:{x:number;y:number;r:number;m:GlobeMarker}[]=[];textureCanvas=document.createElement('canvas');
  constructor(public root:HTMLElement){
  this.cv=document.getElementById('unifiedCanvas') as HTMLCanvasElement;this.ctx=this.cv.getContext('2d')!;this.detail=document.getElementById('globeDetail')!;this.status=document.getElementById('globeSourceStatus')!;
@@ -39,15 +40,18 @@ export class SituationGlobe{
  fitPoints(points:Point[]){const valid=points.filter(p=>p.every(Number.isFinite));if(!valid.length)return;const min=Math.min(...valid.map(p=>p[0])),max=Math.max(...valid.map(p=>p[0]));const a=Math.min(...valid.map(p=>p[1])),b=Math.max(...valid.map(p=>p[1]));this.setView([(min+max)/2,(a+b)/2],Math.max(max-min,b-a)<15?9:5)}
  changeZoom(f:number){this.zoom=Math.max(1,Math.min(4,this.zoom*f));this.schedule()}
  invalidateSize(){const w=Math.max(280,Math.min(1200,this.root.clientWidth||600));const height=Math.max(320,Math.min(740,Math.round(w*.70)));if(this.cv.width!==w||this.cv.height!==height){this.cv.width=w;this.cv.height=height;}this.schedule()}
- schedule(){if(this.queued)return;this.queued=true;requestAnimationFrame(()=>{this.queued=false;this.draw()})}
+ schedule(){if(this.queued)return;this.queued=true;requestAnimationFrame(()=>{this.queued=false;this.draw();const key=[this.lon,this.lat,this.zoom].map(n=>n.toFixed(2)).join(',');if(key!==this.viewKey){this.viewKey=key;this.onViewChange?.()}})}
  show(m:GlobeMarker){if(m.popup){this.detail.replaceChildren(m.popup.cloneNode(true));this.detail.hidden=false}}
  project(lon:number,lat:number){const p=lat*rad,l=(lon-this.lon)*rad,b=this.lat*rad;const cos=Math.cos(p),r=this.radius();return [this.cv.width/2+r*cos*Math.sin(l),this.cv.height/2-r*(Math.cos(b)*Math.sin(p)-Math.sin(b)*cos*Math.cos(l)),Math.sin(b)*Math.sin(p)+Math.cos(b)*cos*Math.cos(l)]}
  radius(){return Math.min(this.cv.width,this.cv.height)*.46*this.zoom}
  line(points:number[][],color:string){let start=false;this.ctx.beginPath();for(const [x,y] of points){const[u,v,z]=this.project(x,y);if(z>=0){if(start)this.ctx.lineTo(u,v);else this.ctx.moveTo(u,v);start=true}else start=false}this.ctx.strokeStyle=color;this.ctx.stroke()}
- setRaster(data:ImageData|null,kind:'geo'|'mercator'='geo'){this.raster=data?{data,kind}:null;this.schedule()}
+ setRaster(data:ImageData|null,kind:'geo'|'mercator'='geo'){this.raster=data?{data,kind}:null;this.regional=null;this.schedule()}
+ setRegional(data:ImageData|null,bbox:number[]=[]){this.regional=data?{data,bbox}:null;this.schedule()}
  drawRaster(){if(!this.raster)return;const {data:src,kind}=this.raster,cv=this.cv,r=this.radius(),w=cv.width,h=cv.height;
- const sw=Math.min(440,w),sh=Math.round(h*sw/w);this.textureCanvas.width=sw;this.textureCanvas.height=sh;const t=this.textureCanvas.getContext('2d')!,out=t.createImageData(sw,sh),b=this.lat*rad,sb=Math.sin(b),cb=Math.cos(b),lon0=this.lon*rad;
- for(let y=0;y<sh;y++)for(let x=0;x<sw;x++){const xx=(x*w/sw-w/2)/r,yy=-(y*h/sh-h/2)/r,rr=xx*xx+yy*yy;if(rr>1)continue;const zz=Math.sqrt(1-rr),p=Math.asin(Math.max(-1,Math.min(1,yy*cb+zz*sb))),l=lon0+Math.atan2(xx,zz*cb-yy*sb);const u=((l/(2*Math.PI)+.5)%1+1)%1;let v=.5-p/Math.PI;if(kind==='mercator'){if(Math.abs(p)>85.0511*rad)continue;v=.5-Math.log(Math.tan(Math.PI/4+p/2))/(2*Math.PI)}const i=(Math.min(src.height-1,Math.max(0,Math.floor(v*src.height)))*src.width+Math.floor(u*src.width))*4,o=(y*sw+x)*4;out.data[o]=src.data[i];out.data[o+1]=src.data[i+1];out.data[o+2]=src.data[i+2];out.data[o+3]=src.data[i+3];}
+ const sw=Math.min(this.zoom>1.5?1000:900,w),sh=Math.round(h*sw/w);this.textureCanvas.width=sw;this.textureCanvas.height=sh;const t=this.textureCanvas.getContext('2d')!,out=t.createImageData(sw,sh),b=this.lat*rad,sb=Math.sin(b),cb=Math.cos(b),lon0=this.lon*rad;
+ for(let y=0;y<sh;y++)for(let x=0;x<sw;x++){const xx=(x*w/sw-w/2)/r,yy=-(y*h/sh-h/2)/r,rr=xx*xx+yy*yy;if(rr>1)continue;const zz=Math.sqrt(1-rr),p=Math.asin(Math.max(-1,Math.min(1,yy*cb+zz*sb))),l=lon0+Math.atan2(xx,zz*cb-yy*sb);const u=((l/(2*Math.PI)+.5)%1+1)%1;let v=.5-p/Math.PI;if(kind==='mercator'){if(Math.abs(p)>85.0511*rad)continue;v=.5-Math.log(Math.tan(Math.PI/4+p/2))/(2*Math.PI)}let data=src,uu=u,vv=v;const local=this.regional;const longitude=u*360-180,latitude=p/rad;
+ if(local&&kind==='geo'){const [west,south,east,north]=local.bbox;if(longitude>=west&&longitude<east&&latitude>=south&&latitude<=north){data=local.data;uu=(longitude-west)/(east-west);vv=(north-latitude)/(north-south)}}
+ const i=(Math.min(data.height-1,Math.max(0,Math.floor(vv*data.height)))*data.width+Math.min(data.width-1,Math.max(0,Math.floor(uu*data.width))))*4,o=(y*sw+x)*4;out.data[o]=data.data[i];out.data[o+1]=data.data[i+1];out.data[o+2]=data.data[i+2];out.data[o+3]=data.data[i+3];}
  t.putImageData(out,0,0);this.ctx.save();this.ctx.globalAlpha=this.opacity;this.ctx.drawImage(this.textureCanvas,0,0,w,h);this.ctx.restore()}
  draw(){const c=this.ctx,w=this.cv.width,h=this.cv.height,r=this.radius();c.clearRect(0,0,w,h);const g=c.createRadialGradient(w/2-r*.3,h/2-r*.3,0,w/2,h/2,r);g.addColorStop(0,'#264f70');g.addColorStop(1,'#091c32');c.beginPath();c.arc(w/2,h/2,r,0,Math.PI*2);c.fillStyle=g;c.fill();c.strokeStyle='#7092ac';c.stroke();this.drawRaster();c.lineWidth=1;
  if(this.grid){for(let y=-60;y<=60;y+=30)this.line(Array.from({length:181},(_,i)=>[-180+i*2,y]),'#41627b');for(let x=-180;x<180;x+=30)this.line(Array.from({length:91},(_,i)=>[x,-90+i*2]),'#41627b')}
