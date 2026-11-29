@@ -11,7 +11,7 @@ type XAcc = { label: string; handle: string; group?: string };
 type Tv = { name: string; group: string; channelId: string; embed?: boolean };
 
 const cfg = JSON.parse(document.getElementById('sitrep-config')!.textContent || '{}') as {
-  insiden: Insiden[]; cctv: Cam[]; x: XAcc[]; tv: Tv[];
+  newsroomUrl?: string; newsroomKey?: string; insiden: Insiden[]; cctv: Cam[]; x: XAcc[]; tv: Tv[];
 };
 const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T;
 
@@ -42,11 +42,15 @@ function rel(t: number | null) {
   if (s < 86400) return Math.round(s / 3600) + ' jam lalu';
   return Math.round(s / 86400) + ' hari lalu';
 }
+const health = new Map<string,string>();
+function healthSet(name:string,state:string){health.set(name,state);$('srHealth').textContent=[...health].map(([k,v])=>k+': '+v).join(' · ')}
 async function getJson(path: string) {
+  const name=({'/api/gempa':'Gempa','/api/cuaca':'Cuaca','/api/wire':'Wire','/api/hotspot':'Hotspot','/api/trends':'Tren'} as Record<string,string>)[path]||path; try {
   const r = await fetch(path, { signal: AbortSignal.timeout(20000) });
   const j = await r.json().catch(() => ({}));
   if (!r.ok) throw Object.assign(new Error(j?.error || 'HTTP ' + r.status), { status: r.status });
-  return j;
+  healthSet(name,'OK '+clock(Number(j.fetchedAt)||Date.now())); return j;
+  } catch(e){healthSet(name,'tidak tersedia');throw e;}
 }
 function errorItem(list: HTMLElement, msg: string, retry: () => void) {
   list.replaceChildren();
@@ -102,11 +106,15 @@ function popupInsiden(i: Insiden) {
   if (i.article) { const a = h('a', '', 'Baca laporan Faktavia'); a.href = i.article; d.append(h('br'), a); }
   return d;
 }
+const staticIncidents=[...cfg.insiden];
+let managedIncidents:Insiden[]=[];
+function filteredIncidents(){const q=$<HTMLInputElement>('incidentSearch').value.trim().toLocaleLowerCase('id');const s=$<HTMLSelectElement>('incidentStatus').value;const u=$<HTMLSelectElement>('incidentSeverity').value;return cfg.insiden.filter(i=>(!q||[i.title,i.place,i.province,i.description].join(' ').toLocaleLowerCase('id').includes(q))&&(!s||s===i.status)&&(!u||u===i.severity));}
 function renderInsiden() {
   const list = $('insidenList');
   list.replaceChildren();
-  if (!cfg.insiden.length) list.append(h('li', 'state', 'Belum ada catatan insiden.'));
-  for (const i of cfg.insiden) {
+  lyInsiden.clearLayers();insidenMarkers.clear();const rows=filteredIncidents();
+  if (!rows.length) list.append(h('li', 'state', 'Tidak ada catatan insiden sesuai filter.'));
+  for (const i of rows) {
     const m = L.circleMarker([i.lat, i.lng], {
       radius: i.severity === 'Tinggi' ? 11 : i.severity === 'Sedang' ? 9 : 7,
       color: '#fff', weight: 2, fillColor: typeColor(i.type), fillOpacity: i.status === 'Mereda' ? 0.45 : 0.95,
@@ -115,6 +123,7 @@ function renderInsiden() {
     insidenMarkers.set(i.id, m);
 
     const li = h('li');
+    li.dataset.severity=i.severity;
     const head = h('div');
     const btn = h('button', 'retry', i.title);
     btn.type = 'button';
@@ -130,7 +139,7 @@ function renderInsiden() {
     btn.style.fontWeight = '700';
     head.append(btn);
     const meta = h('div', 'm');
-    meta.append(h('span', 'st ' + i.status, i.status), h('span', 'tagp', i.type), h('span', '', fmt(i.t) + ' · ' + rel(i.t)), h('span', '', i.place));
+    meta.append(h('span', 'st ' + i.status, i.status), h('span', 'tagp', i.type), h('span', '', 'Urgensi '+i.severity), h('span', '', fmt(i.t) + ' · ' + rel(i.t)), h('span', '', i.place));
     li.append(head, meta);
     if (i.description) li.append(h('div', 'm', i.description));
     const links = h('div', 'm');
@@ -143,9 +152,12 @@ function renderInsiden() {
   const active = cfg.insiden.filter((i) => i.status !== 'Mereda').length;
   const ver = cfg.insiden.filter((i) => i.status === 'Terverifikasi').length;
   $('kInsiden').textContent = String(active);
-  $('kInsidenSub').textContent = `${cfg.insiden.length} tercatat · ${ver} terverifikasi`;
+  $('kInsidenSub').textContent = `${cfg.insiden.length} tercatat · ${ver} terverifikasi · ${rows.length} hasil filter`;
 }
 renderInsiden();
+for(const id of ['incidentSearch','incidentStatus','incidentSeverity'])$(id).addEventListener(id==='incidentSearch'?'input':'change',renderInsiden);
+$('incidentFit').addEventListener('click',()=>{const rows=filteredIncidents();if(!rows.length)return;const cb=$<HTMLInputElement>('lyInsiden');cb.checked=true;lyInsiden.addTo(map);map.fitBounds(L.latLngBounds(rows.map(i=>[i.lat,i.lng] as [number,number])),{padding:[24,24],maxZoom:10});$('srMap').scrollIntoView({block:'center'});});
+async function loadManaged(){if(!cfg.newsroomUrl||!cfg.newsroomKey){$('incidentStamp').textContent='Arsip redaksi';return}try{const r=await fetch(cfg.newsroomUrl+'/rest/v1/sitrep_incidents?select=*&published=eq.true&order=occurred_at.desc&limit=200',{headers:{apikey:cfg.newsroomKey},signal:AbortSignal.timeout(15000)});if(!r.ok)throw Error('HTTP '+r.status);const data=await r.json();managedIncidents=data.map((i:any)=>({id:'nr-'+i.id,title:i.title,type:i.type,status:i.status,severity:i.severity,place:i.place,province:i.province,lat:i.lat,lng:i.lng,t:Date.parse(i.occurred_at),description:i.description,sourceName:i.source_name,sourceUrl:i.source_url,article:''})).filter((i:Insiden)=>Number.isFinite(i.t)&&Number.isFinite(i.lat)&&Number.isFinite(i.lng));cfg.insiden=[...staticIncidents,...managedIncidents].sort((a,b)=>b.t-a.t);renderInsiden();$('incidentStamp').textContent='Newsroom · '+clock();healthSet('Redaksi','OK '+clock());}catch{$('incidentStamp').textContent='Newsroom tidak tersedia · arsip / data terakhir';healthSet('Redaksi','tidak tersedia');}}
 
 /* ================= Gempa (BMKG) ================= */
 let notifOn = false;
@@ -250,7 +262,7 @@ let wireTag = 'all';
 function renderWire() {
   const list = $('wireList');
   list.replaceChildren();
-  const rows = wire.filter((x) => wireTag === 'all' || x.tags.includes(wireTag)).slice(0, 40);
+  const q=$<HTMLInputElement>('wireSearch').value.toLocaleLowerCase('id').trim();const rows = wire.filter((x) => (wireTag === 'all' || x.tags.includes(wireTag))&&(!q||(x.title+' '+x.src).toLocaleLowerCase('id').includes(q))).slice(0, 40);
   if (!rows.length) list.append(h('li', 'state', 'Belum ada berita untuk topik ini.'));
   for (const it of rows) {
     const li = h('li');
@@ -268,7 +280,7 @@ async function loadWire() {
     const j = await getJson('/api/wire');
     wire = j.items;
     renderWire();
-    $('wireStamp').textContent = 'Diperbarui ' + clock();
+    $('wireStamp').textContent = 'Diperbarui '+clock(Number(j.fetchedAt)||Date.now())+' · '+(j.sources||[]).join(', ');
   } catch {
     errorItem($('wireList'), 'Wire berita belum bisa dimuat.', loadWire);
   }
@@ -280,6 +292,8 @@ $('wireChips').addEventListener('click', (e) => {
   $('wireChips').querySelectorAll('.chip').forEach((c) => c.classList.toggle('active', c === b));
   renderWire();
 });
+
+$('wireSearch').addEventListener('input',renderWire);
 
 /* ================= CCTV ================= */
 let camCleanup: (() => void) | null = null;
@@ -611,6 +625,8 @@ function setupNotif() {
 setupNotif();
 
 /* ================= Jadwal pembaruan ================= */
+every(loadManaged, 2 * 60 * 1000);
+$('srRefresh').addEventListener('click',()=>{void Promise.allSettled([loadManaged(),loadGempa(),loadCuaca(),loadWire(),loadHot(),loadTrends()])});
 every(loadGempa, 2 * 60 * 1000);
 every(loadCuaca, 5 * 60 * 1000);
 every(loadWire, 2 * 60 * 1000);
