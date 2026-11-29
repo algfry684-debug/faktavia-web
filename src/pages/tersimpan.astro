@@ -1,0 +1,9 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {getPosts,postUrl} from '../lib/site';
+const posts=await getPosts();
+---
+<BaseLayout title="Berita tersimpan" noindex={true}><section class="wrap"><h1 class="sec">Berita tersimpan</h1><p>Artikel yang kamu simpan di browser ini.</p><p id="empty-saved" aria-live="polite"></p><ul id="saved-list">{posts.map(p=><li hidden data-id={p.id}><a href={postUrl(p.id)}>{p.data.title}</a> <button type="button" class="btn btn-ghost">Hapus</button></li>)}</ul></section>
+<script is:inline>
+(function(){const rows=Array.from(document.querySelectorAll('#saved-list li'));let ids=[];try{const v=JSON.parse(localStorage.getItem('faktavia-saved')||'[]');if(Array.isArray(v))ids=v}catch(e){}function draw(){let n=0;rows.forEach(r=>{r.hidden=!ids.includes(r.dataset.id);if(!r.hidden)n++});document.getElementById('empty-saved').textContent=n?'':'Belum ada artikel tersimpan.'}rows.forEach(r=>r.querySelector('button').addEventListener('click',()=>{ids=ids.filter(x=>x!==r.dataset.id);try{localStorage.setItem('faktavia-saved',JSON.stringify(ids));draw()}catch(e){document.getElementById('empty-saved').textContent='Penyimpanan browser tidak tersedia.'}}));draw()})();
+</script><style>#saved-list{list-style:none;padding:0}#saved-list li{padding:16px 0;border-bottom:1px solid var(--line)}#saved-list button{margin-left:8px}</style></BaseLayout>
