@@ -40,7 +40,7 @@ const shareText = encodeURIComponent(`${d.title} ${url}`);
 <BaseLayout title={d.title} description={d.description} image={d.image ?? '/assets/og-image.jpg'} type="article" jsonLd={jsonLd}>
   <article class="article">
     <p class="crumbs"><a href="/">Beranda</a> / <a href={catUrl(d.category)}>{d.category}</a></p>
-    <span class="tag">{d.category}</span>
+    <span class="tag">{d.category}</span> <span class="format-label">{d.format}</span>
     <h1>{d.title}</h1>
     <p class="dek">{d.description}</p>
 
@@ -61,7 +61,9 @@ const shareText = encodeURIComponent(`${d.title} ${url}`);
       </figure>
     )}
 
-    <div class="prose"><Content /></div>
+    <aside class="brief-box"><h2>Intinya</h2><p>{d.description}</p>{d.whyItMatters && <><h3>Kenapa penting?</h3><p>{d.whyItMatters}</p></>}{d.impact && <><h3>Dampaknya buat kamu</h3><p>{d.impact}</p></>}<a href="#artikel-lengkap">Baca artikel lengkap ↓</a></aside>
+    <aside class="article-ad">IKLAN · Responsif</aside>
+    <div class="prose" id="artikel-lengkap"><Content /></div>
 
     <div class="share">
       <span>Bagikan:</span>
@@ -90,3 +92,5 @@ const shareText = encodeURIComponent(`${d.title} ${url}`);
     });
   </script>
 </BaseLayout>
+
+<style>.brief-box{background:var(--surface);border-left:4px solid var(--amber);padding:20px;margin:24px 0}.brief-box h2{font-size:1.2rem}.brief-box h3{font-size:1rem;margin-top:14px}.brief-box a{display:inline-block;margin-top:12px;text-decoration:underline}.format-label{font-size:.75rem;color:var(--muted)}.article-ad{border:1px dashed var(--line);min-height:90px;display:grid;place-items:center;color:var(--muted);font-size:.75rem;margin:20px 0}.prose{scroll-margin-top:100px}</style>
