@@ -1,5 +1,4 @@
-import L from 'leaflet';
-import 'leaflet/dist/leaflet.css';
+import {SituationGlobe,GlobeLayer,GlobeMarker} from './unified-globe';
 
 /* ================= Data & helper ================= */
 type Insiden = {
@@ -78,16 +77,11 @@ const typeColor = (t: string) => TYPE_COLOR[t] ?? '#687076';
 const magClass = (m: number) => (m >= 6 ? 'm4' : m >= 5 ? 'm3' : m >= 4 ? 'm2' : 'm1');
 const magColor = (m: number) => (m >= 6 ? '#8A1C14' : m >= 5 ? '#D4441C' : m >= 4 ? '#D9961A' : '#3E8E5C');
 
-const map = L.map('srMap', { center: [-2.5, 118], zoom: 5, minZoom: 4, maxZoom: 14, zoomControl: true });
-L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-  maxZoom: 18,
-  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>',
-}).addTo(map);
-const canvas = L.canvas({ padding: 0.4 });
-const lyInsiden = L.layerGroup().addTo(map);
-const lyGempa = L.layerGroup().addTo(map);
-const lyHot = L.layerGroup();
-const insidenMarkers = new Map<string, L.CircleMarker>();
+const map = new SituationGlobe($('srMap'));
+const lyInsiden = new GlobeLayer('insiden').addTo(map);
+const lyGempa = new GlobeLayer('gempa').addTo(map);
+const lyHot = new GlobeLayer('hotspot');
+const insidenMarkers = new Map<string, GlobeMarker>();
 const mapPanel=$('srMap').closest<HTMLElement>('.sr-map')!;
 $('mapReset').onclick=()=>map.setView([-2.5,118],5);
 $('mapFull').onclick=async()=>{try{if(document.fullscreenElement===mapPanel)await document.exitFullscreen();else if(mapPanel.requestFullscreen)await mapPanel.requestFullscreen();else $('srMap').scrollIntoView({block:'center'})}catch{ $('srMap').scrollIntoView({block:'center'}) }};
@@ -102,12 +96,37 @@ function renderAlerts(){
  $('alertsStamp').textContent=rows.length+' catatan · '+alertQuakeStatus+' · '+alertEditorialStatus;
 }
 
-function bindLayer(id: string, layer: L.LayerGroup) {
+function bindLayer(id: string, layer: GlobeLayer) {
   const cb = $<HTMLInputElement>(id);
   cb.addEventListener('change', () => (cb.checked ? layer.addTo(map) : map.removeLayer(layer)));
 }
 bindLayer('lyInsiden', lyInsiden);
 bindLayer('lyGempa', lyGempa);
+
+const globeAir=new GlobeLayer('aqi'),airCb=$<HTMLInputElement>('lyAir'),satCb=$<HTMLInputElement>('lySat'),radarCb=$<HTMLInputElement>('lyRadar');
+let airLoaded=false,airBusy=false,satSeq=0;
+const globeStatus=(id:string,msg:string)=>{$(id).textContent=msg};
+const cities:Record<string,[number,number]>={Jakarta:[-6.2088,106.8456],Bandung:[-6.9175,107.6191],Surabaya:[-7.2575,112.7521],Semarang:[-6.9667,110.4167],Medan:[3.5952,98.6722],Makassar:[-5.1477,119.4327],Denpasar:[-8.65,115.2167],Palembang:[-2.9761,104.7754]};
+async function loadGlobeAir(){
+ if(airBusy)return;airBusy=true;globeStatus('globeAirStatus','Memuat CAMS…');
+ try{const j=await getJson('/api/environment-monitor?kind=air');if(!Array.isArray(j.items)||!j.items.length)throw Error('empty');globeAir.clearLayers();
+ for(const v of j.items){const p=cities[v.city];if(!p||!Number.isFinite(v.pm25))continue;const pop=h('div');pop.append(h('strong','',v.city+' · estimasi CAMS'),h('p','', 'PM2.5 '+v.pm25+' µg/m³ · US AQI '+(v.aqi??'—')),h('p','',Number.isFinite(v.time)?fmt(v.time):'Waktu tidak tersedia'),h('small','','Model, bukan sensor stasiun · Open-Meteo / CAMS'));new GlobeMarker(p,{radius:7,color:'#b9f5f1',fillColor:'#19a9a1',fillOpacity:.95}).bindPopup(pop).addTo(globeAir)}
+ airLoaded=true;globeStatus('globeAirStatus',globeAir.markers.length+' kota · estimasi model');if(airCb.checked)globeAir.addTo(map);
+ }catch{globeStatus('globeAirStatus','Sumber udara belum tersedia');}finally{airBusy=false}
+}
+airCb.onchange=()=>{if(airCb.checked){globeAir.addTo(map);if(!airLoaded)void loadGlobeAir()}else map.removeLayer(globeAir)};
+$('globeAirRefresh').onclick=()=>{airCb.checked=true;globeAir.addTo(map);void loadGlobeAir()};
+const dateInput=$<HTMLInputElement>('globeSatDate');dateInput.value=new Date(Date.now()-2*86400000).toISOString().slice(0,10);dateInput.max=new Date().toISOString().slice(0,10);dateInput.min=new Date(Date.now()-30*86400000).toISOString().slice(0,10);
+async function loadSatellite(){const seq=++satSeq;map.setRaster(null);if(!satCb.checked)return;radarCb.checked=false;globeStatus('globeRadarStatus','Radar tidak dipilih');globeStatus('globeSatStatus','Memuat citra NASA GIBS…');
+ try{const layer=$<HTMLSelectElement>('globeSatProduct').value;const u='/api/globe-satellite?date='+encodeURIComponent(dateInput.value)+'&layer='+encodeURIComponent(layer);const img=new Image();img.src=u;await img.decode();if(seq!==satSeq||!satCb.checked)return;const cv=document.createElement('canvas');cv.width=img.naturalWidth;cv.height=img.naturalHeight;const ctx=cv.getContext('2d')!;ctx.drawImage(img,0,0);map.setRaster(ctx.getImageData(0,0,cv.width,cv.height));globeStatus('globeSatStatus','NASA GIBS · '+dateInput.value+' UTC · komposit harian, celah data mungkin ada')}catch{if(seq===satSeq)globeStatus('globeSatStatus','Citra tidak tersedia untuk tanggal ini')}}
+satCb.onchange=()=>{void loadSatellite()};dateInput.onchange=()=>{if(satCb.checked)void loadSatellite()};$('globeSatProduct').onchange=()=>{if(satCb.checked)void loadSatellite()};
+radarCb.onchange=async()=>{if(!radarCb.checked)return;const seq=++satSeq;satCb.checked=false;map.setRaster(null);globeStatus('globeSatStatus','Satelit tidak dipilih');globeStatus('globeRadarStatus','Memeriksa izin radar…');try{const r=await fetch('/api/environment-monitor?kind=radar',{signal:AbortSignal.timeout(12000)});const j=await r.json();if(seq!==satSeq)return;globeStatus('globeRadarStatus',r.ok?'Manifest tersedia · proyeksi radar belum diaktifkan':j.error||'Radar tidak tersedia');}catch{if(seq===satSeq)globeStatus('globeRadarStatus','Radar tidak tersedia')}finally{if(seq===satSeq)radarCb.checked=false}};
+$<HTMLInputElement>('globeOpacity').oninput=()=>{map.opacity=Number($<HTMLInputElement>('globeOpacity').value)/100;map.schedule()};
+$<HTMLInputElement>('lyGrid').onchange=()=>{map.grid=$<HTMLInputElement>('lyGrid').checked;map.schedule()};
+$<HTMLInputElement>('lyBoundary').onchange=()=>{map.boundaries=$<HTMLInputElement>('lyBoundary').checked;map.schedule()};
+$('globeZoomIn').onclick=()=>map.changeZoom(1.3);$('globeZoomOut').onclick=()=>map.changeZoom(1/1.3);$('globeDetailClose').onclick=()=>{$('globeDetail').hidden=true};
+let rotateTimer:number|undefined;$<HTMLInputElement>('globeRotate').onchange=()=>{if(rotateTimer)window.clearInterval(rotateTimer);rotateTimer=undefined;if($<HTMLInputElement>('globeRotate').checked)rotateTimer=window.setInterval(()=>{if(!document.hidden){map.lon=(map.lon+.35+540)%360-180;map.schedule()}},60)};
+
 const hotCb = $<HTMLInputElement>('lyHot');
 hotCb.addEventListener('change', () => (hotCb.checked ? lyHot.addTo(map) : map.removeLayer(lyHot)));
 
@@ -128,7 +147,7 @@ function renderInsiden() {
   lyInsiden.clearLayers();insidenMarkers.clear();const rows=filteredIncidents();
   if (!rows.length) list.append(h('li', 'state', 'Tidak ada catatan insiden sesuai filter.'));
   for (const i of rows) {
-    const m = L.circleMarker([i.lat, i.lng], {
+    const m = new GlobeMarker([i.lat, i.lng], {
       radius: i.severity === 'Tinggi' ? 11 : i.severity === 'Sedang' ? 9 : 7,
       color: '#fff', weight: 2, fillColor: typeColor(i.type), fillOpacity: i.status === 'Mereda' ? 0.45 : 0.95,
     }).bindPopup(popupInsiden(i));
@@ -142,9 +161,9 @@ function renderInsiden() {
     btn.type = 'button';
     btn.style.textDecoration = 'none';
     btn.style.textAlign = 'left';
-    btn.title = 'Lihat di peta';
+    btn.title = 'Lihat di globe';
     btn.addEventListener('click', () => {
-      map.flyTo([i.lat, i.lng], 11, { duration: 0.8 });
+      $<HTMLInputElement>('lyInsiden').checked=true;lyInsiden.addTo(map);map.flyTo([i.lat, i.lng], 11, { duration: 0.8 });
       m.openPopup();
       $('srMap').scrollIntoView({ behavior: 'smooth', block: 'center' });
     });
@@ -169,7 +188,7 @@ function renderInsiden() {
 }
 renderInsiden();
 for(const id of ['incidentSearch','incidentStatus','incidentSeverity'])$(id).addEventListener(id==='incidentSearch'?'input':'change',renderInsiden);
-$('incidentFit').addEventListener('click',()=>{const rows=filteredIncidents();if(!rows.length)return;const cb=$<HTMLInputElement>('lyInsiden');cb.checked=true;lyInsiden.addTo(map);map.fitBounds(L.latLngBounds(rows.map(i=>[i.lat,i.lng] as [number,number])),{padding:[24,24],maxZoom:10});$('srMap').scrollIntoView({block:'center'});});
+$('incidentFit').addEventListener('click',()=>{const rows=filteredIncidents();if(!rows.length)return;const cb=$<HTMLInputElement>('lyInsiden');cb.checked=true;lyInsiden.addTo(map);map.fitPoints(rows.map(i=>[i.lat,i.lng] as [number,number]));$('srMap').scrollIntoView({block:'center'});});
 async function loadManaged(){if(!cfg.newsroomUrl||!cfg.newsroomKey){$('incidentStamp').textContent='Arsip redaksi';return}try{const r=await fetch(cfg.newsroomUrl+'/rest/v1/sitrep_incidents?select=*&published=eq.true&order=occurred_at.desc&limit=200',{headers:{apikey:cfg.newsroomKey},signal:AbortSignal.timeout(15000)});if(!r.ok)throw Error('HTTP '+r.status);const data=await r.json();managedIncidents=data.map((i:any)=>({id:'nr-'+i.id,title:i.title,type:i.type,status:i.status,severity:i.severity,place:i.place,province:i.province,lat:i.lat,lng:i.lng,t:Date.parse(i.occurred_at),description:i.description,sourceName:i.source_name,sourceUrl:i.source_url,article:''})).filter((i:Insiden)=>Number.isFinite(i.t)&&Number.isFinite(i.lat)&&Number.isFinite(i.lng));cfg.insiden=[...staticIncidents,...managedIncidents].sort((a,b)=>b.t-a.t);alertEditorialStatus='Redaksi '+clock();renderInsiden();$('incidentStamp').textContent='Newsroom · '+clock();healthSet('Redaksi','OK '+clock());}catch{alertEditorialStatus='Redaksi tidak tersedia · data terakhir';renderAlerts();$('incidentStamp').textContent='Newsroom tidak tersedia · arsip / data terakhir';healthSet('Redaksi','tidak tersedia');}}
 
 /* ================= Gempa (BMKG) ================= */
@@ -193,7 +212,7 @@ async function loadGempa() {
       if (q.potensi) meta.append(h('span', '', q.potensi));
       li.append(top, meta);
       list.append(li);
-      const c = L.circleMarker([q.lat, q.lon], {
+      const c = new GlobeMarker([q.lat, q.lon], {
         radius: 3 + q.mag * 1.8, color: magColor(q.mag), weight: 1.5, fillColor: magColor(q.mag), fillOpacity: 0.3,
       });
       const pop = h('div');
@@ -254,7 +273,7 @@ async function loadHot() {
     const j = await getJson('/api/hotspot');
     lyHot.clearLayers();
     for (const [lat, lon, frp, t, conf] of j.points as [number, number, number, number | null, string][]) {
-      const m = L.circleMarker([lat, lon], { renderer: canvas, radius: 3, color: '#F76B15', weight: 0, fillColor: '#F76B15', fillOpacity: 0.75 });
+      const m = new GlobeMarker([lat, lon], { radius: 3, color: '#F76B15', weight: 0, fillColor: '#F76B15', fillOpacity: 0.75 });
       const pop = h('div');
       pop.append(h('strong', '', 'Titik panas (bukan konfirmasi kebakaran)'), h('br'),
         h('span', '', `${t ? fmt(t) : ''} · FRP ${frp} MW · kepercayaan ${conf === 'h' ? 'tinggi' : 'sedang'}`), h('br'), h('span', '', 'Sumber: NASA FIRMS'));
