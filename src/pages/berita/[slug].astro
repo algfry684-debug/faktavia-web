@@ -37,7 +37,7 @@ const jsonLd = {
 };
 const shareText = encodeURIComponent(`${d.title} ${url}`);
 ---
-<BaseLayout title={d.title} description={d.description} image={d.image ?? '/assets/og-image.jpg'} type="article" jsonLd={jsonLd}>
+<BaseLayout title={d.title} description={d.description} image={d.image ?? '/assets/og-image.jpg'} type="article" jsonLd={jsonLd} publishedTime={d.date.toISOString()} articleSection={d.category}>
   <article class="article">
     <p class="crumbs"><a href="/">Beranda</a> / <a href={catUrl(d.category)}>{d.category}</a></p>
     <span class="tag">{d.category}</span> <span class="format-label">{d.format}</span>
