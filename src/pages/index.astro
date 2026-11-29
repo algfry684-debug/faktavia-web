@@ -5,8 +5,9 @@ import { getPosts, KATEGORI, catUrl, postUrl, fmtDate, readMinutes } from '../li
 import situs from '../data/situs.json';
 
 const posts = await getPosts();
-const newest=posts[0]?.data.date.valueOf()||0;
-const feature = posts.find(p=>p.data.featured && newest-p.data.date.valueOf()<=3*86400000) ?? posts[0];
+const news=posts.filter(p=>p.data.format==='Regular News');
+const newest=news[0]?.data.date.valueOf()||0;
+const feature = news.find(p=>p.data.featured && newest-p.data.date.valueOf()<=3*86400000) ?? news[0] ?? posts[0];
 const popularFlagged = posts.filter((p) => p.data.popular && p !== feature);
 const trending = (popularFlagged.length ? popularFlagged : posts.filter((p) => p !== feature)).slice(0, 5);
 const latest = posts.filter((p) => p !== feature).slice(0, 6);
@@ -62,7 +63,7 @@ const verdictClass = { HOAKS: 'v-hoaks', FAKTA: 'v-fakta', MENYESATKAN: 'v-sesat
 
   <section class="wrap home-discovery" id="format" aria-labelledby="formatTitle">
     <header class="desk-head"><div><span class="editorial-kicker">Cara baru membaca berita</span><h2 class="sec" id="formatTitle">Faktavia Originals</h2><p>Bukan cuma tahu berita. Tapi paham dunia.</p></div></header>
-    <div class="format-grid">{formats.map(f=>{const article=posts.find(p=>p.data.format===f.name);return <article class="format-card"><span class="format-name">{f.label}</span><p>{f.desc}</p>{article?<a class="format-story" href={postUrl(article.id)}>{article.data.title}</a>:<span class="format-empty">Edisi perdana sedang disiapkan</span>}<a class="format-more" href={'/format/'+f.slug+'/'}>Jelajahi format →</a></article>})}</div>
+    <div class="format-grid">{formats.filter(f=>f.name!=='Shorts'||posts.some(p=>p.data.format==='Shorts')).map(f=>{const article=posts.find(p=>p.data.format===f.name);return <article class="format-card"><span class="format-name">{f.label}</span><p>{f.desc}</p>{article?<a class="format-story" href={postUrl(article.id)}>{article.data.title}</a>:<span class="format-empty">Edisi perdana sedang disiapkan</span>}<a class="format-more" href={'/format/'+f.slug+'/'}>Jelajahi format →</a></article>})}</div>
   </section>
   <div class="wrap"><aside class="ad-preview"><span>RUANG IKLAN · Mid page</span><a href="/pasang-iklan/">Lihat pilihan iklan</a></aside></div>
   <section class="wrap home-discovery" id="kanal" aria-labelledby="kanalTitle">
@@ -158,7 +159,7 @@ const verdictClass = { HOAKS: 'v-hoaks', FAKTA: 'v-fakta', MENYESATKAN: 'v-sesat
 .desk-channels{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
 .desk-channels a{border:1px solid var(--line);border-radius:100px;padding:7px 12px;font-size:.82rem;background:var(--surface)}
 .ad-preview{align-content:center;gap:5px}.ad-preview a{font-size:.76rem;text-decoration:underline;font-weight:700}
-@media(min-width:900px){.format-grid{grid-template-columns:repeat(5,minmax(0,1fr))}.desk-directory,.desk-posts{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:900px){.format-grid{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}.desk-directory,.desk-posts{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:540px){.format-grid,.desk-directory{grid-template-columns:1fr 1fr;gap:8px}.format-card,.desk-tile{padding:12px}.desk-posts{grid-template-columns:1fr}.desk-head p{font-size:.85rem}.format-card:last-child{grid-column:1/-1}}
 
 .hero-secondary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;border-top:1px solid var(--line);padding-top:16px;margin-top:18px}
