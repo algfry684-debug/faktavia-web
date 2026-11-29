@@ -117,10 +117,37 @@ async function loadGlobeAir(){
 airCb.onchange=()=>{if(airCb.checked){globeAir.addTo(map);if(!airLoaded)void loadGlobeAir()}else map.removeLayer(globeAir)};
 $('globeAirRefresh').onclick=()=>{airCb.checked=true;globeAir.addTo(map);void loadGlobeAir()};
 const dateInput=$<HTMLInputElement>('globeSatDate');dateInput.value=new Date(Date.now()-2*86400000).toISOString().slice(0,10);dateInput.max=new Date().toISOString().slice(0,10);dateInput.min=new Date(Date.now()-30*86400000).toISOString().slice(0,10);
-async function loadSatellite(){const seq=++satSeq;map.setRaster(null);if(!satCb.checked)return;radarCb.checked=false;globeStatus('globeRadarStatus','Radar tidak dipilih');globeStatus('globeSatStatus','Memuat citra NASA GIBS…');
- try{const layer=$<HTMLSelectElement>('globeSatProduct').value;const u='/api/globe-satellite?date='+encodeURIComponent(dateInput.value)+'&layer='+encodeURIComponent(layer);const img=new Image();img.src=u;await img.decode();if(seq!==satSeq||!satCb.checked)return;const cv=document.createElement('canvas');cv.width=img.naturalWidth;cv.height=img.naturalHeight;const ctx=cv.getContext('2d')!;ctx.drawImage(img,0,0);map.setRaster(ctx.getImageData(0,0,cv.width,cv.height));globeStatus('globeSatStatus','NASA GIBS · '+dateInput.value+' UTC · komposit harian, celah data mungkin ada')}catch{if(seq===satSeq)globeStatus('globeSatStatus','Citra tidak tersedia untuk tanggal ini')}}
+let regionTimer:number|undefined,regionRequest:AbortController|undefined,regionKey='',globalReady=false;
+const regionCache=new Map<string,ImageData>();
+function cancelRegion(){window.clearTimeout(regionTimer);regionRequest?.abort();regionRequest=undefined;regionKey=''}
+async function fetchSatelliteImage(url:string,signal?:AbortSignal){
+ const r=await fetch(url,{signal:signal?AbortSignal.any([signal,AbortSignal.timeout(18000)]):AbortSignal.timeout(18000)});if(!r.ok)throw Error('Image unavailable');const blob=await r.blob();const bitmap=await createImageBitmap(blob);try{const cv=document.createElement('canvas');cv.width=bitmap.width;cv.height=bitmap.height;const ctx=cv.getContext('2d')!;ctx.drawImage(bitmap,0,0);return ctx.getImageData(0,0,cv.width,cv.height)}finally{bitmap.close()}
+}
+const satURL=()=>'/api/globe-satellite?date='+encodeURIComponent(dateInput.value)+'&layer='+encodeURIComponent($<HTMLSelectElement>('globeSatProduct').value);
+function scheduleRegion(){
+ window.clearTimeout(regionTimer);
+ if(!satCb.checked||!globalReady)return;
+ if(map.zoom<1.65){cancelRegion();map.setRegional(null);return}
+ regionTimer=window.setTimeout(async()=>{
+ if(!satCb.checked||!globalReady||map.zoom<1.65)return;
+ // Snap requests to geographic cells to avoid a fetch on every movement.
+ const lon=((map.lon+180)%360+360)%360-180,lat=map.lat;
+ const span=map.zoom>=3?60:100,half=span/2,centerLon=Math.round(lon/10)*10,centerLat=Math.round(lat/10)*10;
+ const west=Math.max(-180,Math.min(180-span,centerLon-half)),south=Math.max(-90,Math.min(90-span,centerLat-half)),bbox=[west,south,west+span,south+span];
+ const url=satURL()+'&bbox='+bbox.join(','),seq=satSeq;if(url===regionKey)return;regionKey=url;regionRequest?.abort();
+ const cached=regionCache.get(url);if(cached){map.setRegional(cached,bbox);globeStatus('globeSatStatus','NASA GIBS · '+dateInput.value+' UTC · citra wilayah detail');return}
+ const controller=new AbortController();regionRequest=controller;
+ globeStatus('globeSatStatus','Memuat citra wilayah lebih detail…');
+ try{const data=await fetchSatelliteImage(url,controller.signal);if(seq!==satSeq||controller.signal.aborted||!satCb.checked||url!==regionKey)return;
+ regionCache.set(url,data);if(regionCache.size>3)regionCache.delete(regionCache.keys().next().value!);map.setRegional(data,bbox);globeStatus('globeSatStatus','NASA GIBS · '+dateInput.value+' UTC · citra wilayah detail · celah observasi mungkin ada');
+ }catch{if(!controller.signal.aborted&&seq===satSeq){regionKey='';globeStatus('globeSatStatus','Citra detail belum tersedia · memakai citra global')}}finally{if(regionRequest===controller)regionRequest=undefined}
+ },650);
+}
+map.onViewChange=scheduleRegion;
+async function loadSatellite(){const seq=++satSeq;cancelRegion();globalReady=false;map.setRaster(null);if(!satCb.checked)return;radarCb.checked=false;globeStatus('globeRadarStatus','Radar tidak dipilih');globeStatus('globeSatStatus','Memuat citra NASA GIBS…');
+ try{const data=await fetchSatelliteImage(satURL());if(seq!==satSeq||!satCb.checked)return;map.setRaster(data);globalReady=true;globeStatus('globeSatStatus','NASA GIBS · '+dateInput.value+' UTC · komposit harian, celah data mungkin ada');scheduleRegion()}catch{if(seq===satSeq)globeStatus('globeSatStatus','Citra tidak tersedia untuk tanggal ini')}}
 satCb.onchange=()=>{void loadSatellite()};dateInput.onchange=()=>{if(satCb.checked)void loadSatellite()};$('globeSatProduct').onchange=()=>{if(satCb.checked)void loadSatellite()};
-radarCb.onchange=async()=>{if(!radarCb.checked)return;const seq=++satSeq;satCb.checked=false;map.setRaster(null);globeStatus('globeSatStatus','Satelit tidak dipilih');globeStatus('globeRadarStatus','Memeriksa izin radar…');try{const r=await fetch('/api/environment-monitor?kind=radar',{signal:AbortSignal.timeout(12000)});const j=await r.json();if(seq!==satSeq)return;globeStatus('globeRadarStatus',r.ok?'Manifest tersedia · proyeksi radar belum diaktifkan':j.error||'Radar tidak tersedia');}catch{if(seq===satSeq)globeStatus('globeRadarStatus','Radar tidak tersedia')}finally{if(seq===satSeq)radarCb.checked=false}};
+radarCb.onchange=async()=>{if(!radarCb.checked)return;const seq=++satSeq;cancelRegion();globalReady=false;satCb.checked=false;map.setRaster(null);globeStatus('globeSatStatus','Satelit tidak dipilih');globeStatus('globeRadarStatus','Memeriksa izin radar…');try{const r=await fetch('/api/environment-monitor?kind=radar',{signal:AbortSignal.timeout(12000)});const j=await r.json();if(seq!==satSeq)return;globeStatus('globeRadarStatus',r.ok?'Manifest tersedia · proyeksi radar belum diaktifkan':j.error||'Radar tidak tersedia');}catch{if(seq===satSeq)globeStatus('globeRadarStatus','Radar tidak tersedia')}finally{if(seq===satSeq)radarCb.checked=false}};
 $<HTMLInputElement>('globeOpacity').oninput=()=>{map.opacity=Number($<HTMLInputElement>('globeOpacity').value)/100;map.schedule()};
 $<HTMLInputElement>('lyGrid').onchange=()=>{map.grid=$<HTMLInputElement>('lyGrid').checked;map.schedule()};
 $<HTMLInputElement>('lyBoundary').onchange=()=>{map.boundaries=$<HTMLInputElement>('lyBoundary').checked;map.schedule()};
