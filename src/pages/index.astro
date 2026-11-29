@@ -25,14 +25,14 @@ const verdictClass = { HOAKS: 'v-hoaks', FAKTA: 'v-fakta', MENYESATKAN: 'v-sesat
   <div class="wrap topic-strip"><strong>Jelajahi</strong>{KATEGORI.filter(k=>posts.some(p=>p.data.category===k)).map(k=><a href={catUrl(k)}>{k}</a>)}</div>
   <section class="editorial-hero wrap">
     <div>
-      <h1 class="sec"><small>Membaca Indonesia</small>Berita Utama</h1>
+      <header class="editorial-heading"><span class="editorial-kicker">Membaca Indonesia</span><h1 class="sec">Berita Utama</h1></header>
       {feature ? <a class="editorial-lead" href={postUrl(feature.id)}>
         {feature.data.image && <img src={feature.data.image} alt={feature.data.imageCaption ?? feature.data.title} />}
         <small>{feature.data.category} · {fmtDate(feature.data.date)}</small>
         <h2>{feature.data.title}</h2><p>{feature.data.description}</p>
       </a> : <p>Berita pertama segera tayang.</p>}
     </div>
-    <aside class="editorial-side"><h2 class="sec">Lagi Rame</h2>
+    <aside class="editorial-side"><header class="editorial-heading"><span class="editorial-kicker">Pilihan pembaca</span><h2 class="sec">Lagi Rame</h2></header>
       {trending.map((p,i)=><a href={postUrl(p.id)}><b>{String(i+1).padStart(2,'0')}</b> {p.data.title}</a>)}
       <div class="ad-preview ad-square">IKLAN · 300 × 250</div>
     </aside>
@@ -110,4 +110,15 @@ const verdictClass = { HOAKS: 'v-hoaks', FAKTA: 'v-fakta', MENYESATKAN: 'v-sesat
 <style>
 .editorial-hero{display:grid;gap:28px;padding-block:24px}.editorial-lead{display:block}.editorial-lead img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;margin:12px 0}.editorial-lead h2{font-size:clamp(1.6rem,4vw,2.8rem);line-height:1.15;margin:8px 0}.editorial-lead small{color:var(--muted)}.editorial-side>a{display:block;padding:14px 0;border-bottom:1px solid var(--line);font-weight:700}.editorial-side b{color:var(--amber-d);margin-right:8px}.ad-preview{border:1px dashed var(--line);background:var(--surface);color:var(--muted);min-height:90px;display:grid;place-items:center;font-size:.75rem;margin:16px 0}.ad-square{min-height:250px}@media(min-width:850px){.editorial-hero{grid-template-columns:2fr 1fr}}
 .topic-strip{display:flex;gap:18px;align-items:center;overflow-x:auto;white-space:nowrap;padding-block:12px;border-bottom:1px solid var(--line);font-size:.85rem}.topic-strip strong{color:var(--muted)}.topic-strip a:hover{text-decoration:underline}.editorial-lead:hover h2{text-decoration:underline}
+
+.editorial-hero{align-items:start;gap:24px;padding-block:26px 30px}
+.editorial-heading{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin:0 0 14px}
+.editorial-kicker{font-size:.75rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--amber-d);line-height:1.4}
+[data-theme="dark"] .editorial-kicker{color:var(--amber)}
+.editorial-heading .sec{margin:0;font-size:clamp(1.65rem,3.1vw,2.25rem);font-weight:800;letter-spacing:-.035em;line-height:1.18}
+.editorial-lead img{display:block;margin:0 0 14px}
+.editorial-side>a{display:grid;grid-template-columns:2ch minmax(0,1fr);gap:10px;align-items:start;padding:14px 0;line-height:1.55}
+.editorial-side b{margin:0;font-variant-numeric:tabular-nums}
+@media(min-width:850px){.editorial-hero{grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:30px}.editorial-side{border-left:1px solid var(--line);padding-left:24px}}
+@media(max-width:600px){.editorial-hero{gap:24px;padding-block:20px}.editorial-heading{margin-bottom:12px}.editorial-side{border-top:1px solid var(--line);padding-top:20px}}
 </style>
