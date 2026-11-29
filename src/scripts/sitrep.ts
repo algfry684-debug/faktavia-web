@@ -166,6 +166,15 @@ let rotateTimer:number|undefined;$<HTMLInputElement>('globeRotate').onchange=()=
 const hotCb = $<HTMLInputElement>('lyHot');
 hotCb.addEventListener('change', () => (hotCb.checked ? lyHot.addTo(map) : map.removeLayer(lyHot)));
 
+// Persist only visual preferences, never credentials or historical observation dates.
+const prefIds=['lyInsiden','lyGempa','lyHot','lyAir','lyGrid','lyBoundary','lySat','globeOpacity','globeSatProduct'];
+const prefKey='faktavia-sitrep-globe-v1';
+function saveGlobePrefs(){try{const prefs:Record<string,string|boolean>={};for(const id of prefIds){const e=$<HTMLInputElement|HTMLSelectElement>(id);if(e)prefs[id]=e instanceof HTMLInputElement&&e.type==='checkbox'?e.checked:e.value}localStorage.setItem(prefKey,JSON.stringify(prefs))}catch{}}
+const prefDefaults=new Map(prefIds.map(id=>{const e=$<HTMLInputElement|HTMLSelectElement>(id);return [id,e instanceof HTMLInputElement&&e.type==='checkbox'?e.checked:e.value] as const}));
+function applyGlobePrefs(prefs:Record<string,unknown>){for(const id of prefIds){const e=$<HTMLInputElement|HTMLSelectElement>(id),v=prefs[id];if(!e)continue;if(e instanceof HTMLInputElement&&e.type==='checkbox'){if(typeof v!=='boolean'||e.checked===v)continue;e.checked=v;e.dispatchEvent(new Event('change'));}else if(id==='globeOpacity'&&typeof v==='string'&&/^\d{1,3}$/.test(v)&&Number(v)<=100){e.value=v;e.dispatchEvent(new Event('input'));}else if(id==='globeSatProduct'&&(v==='terra'||v==='aqua')){if(e.value===v)continue;e.value=v;e.dispatchEvent(new Event('change'));}}}
+const prefReset=h('button','chip','Reset preferensi globe');prefReset.type='button';prefReset.onclick=()=>{applyGlobePrefs(Object.fromEntries(prefDefaults));saveGlobePrefs()};$('globeOpacity').parentElement?.append(prefReset);
+window.setTimeout(()=>{try{const p=JSON.parse(localStorage.getItem(prefKey)||'{}');if(p&&typeof p==='object')applyGlobePrefs(p)}catch{}for(const id of prefIds){$(id)?.addEventListener('change',saveGlobePrefs);if(id==='globeOpacity')$(id)?.addEventListener('input',saveGlobePrefs)}},0);
+
 /* ================= Catatan insiden ================= */
 function popupInsiden(i: Insiden) {
   const d = h('div');
