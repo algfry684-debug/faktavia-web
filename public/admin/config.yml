@@ -35,7 +35,8 @@ collections:
       - label: Kategori
         name: category
         widget: select
-        options: [Nasional, Ekonomi, Teknologi, Gaya Hidup, Olahraga, Cek Fakta]
+        options: ["Nasional","Politik","Hukum & Kriminal","Daerah","Internasional","Ekonomi","Finansial","Teknologi","Pendidikan","Karier","Gaya Hidup","Entertainment","Kesehatan","Olahraga","Gaming & Esports","Travel & Kuliner","Lingkungan & Sains","Cek Fakta","Explainer","Opini"]
+      - { label: Format Konten, name: format, widget: select, options: [Regular News, Brief, Explainer, Shorts, Visual, Check], default: Regular News, required: false }
       - { label: Tanggal Terbit, name: date, widget: datetime }
       - { label: Penulis, name: author, widget: string, default: Redaksi Faktavia }
       - { label: Foto Utama, name: image, widget: image, required: false, hint: "Disarankan rasio 16:10, misalnya 1600x1000 piksel." }
