@@ -14,10 +14,14 @@ Deployment 109848156134e2580cf48220461bffaa56ae5321, READY.
 
 Counts are observations, not fixed acceptance thresholds.
 
+## Follow-up verification (30 November 2026)
+Preview 5cc6afe18f6483dd9c4e4e8ab0d00a190e4404aa, READY. Direct HTTP checks: homepage, newsroom, SITREP, sitemap, RSS, market FX, hotspot, SiPongi, social, quake and wire HTTP 200; AI GET HTTP 405. NASA FIRMS now configured as sensitive branch-scoped preview variable. Four sensor responses succeeded: 4,014 observations, 1,125 selected for map. SiPongi: 1,680 observations in requested 24-hour window, 500 returned; preview-only. Social API returns X and Bluesky only; X collector received 181, no error in sample. SITREP HTML includes SiPongi controls and excludes Threads dropdown. Counts are snapshots, not incident totals. Follow-up commits b055644 and 7815f33 persist hotspot preferences and introduce SiPongi retry cooldown; smoke script updated in fe24bf3 (not run as a single script). Browser interaction and staff role tests remain outstanding.
+
 ## Blockers before production
-- Configure approved NASA FIRMS key for preview and verify hotspot response.
+- NASA FIRMS preview verified; rotate the previously shared credential before production and configure production separately after approval.
+- SiPongi preview works; confirm permission for production use and redistribution. Do not enable production endpoint without confirmation.
 - Verify radar data rights and georeferencing; do not label unimplemented radar as active.
-- Verify Threads recovery and collector stability after memory-pressure incident; do not reset X credentials unnecessarily.
+- Threads removed from Faktavia monitor and scheduled monitoring. Original Railway collector remains untouched; verify X and collector stability, do not reset X credentials unnecessarily.
 - Establish approved AI Gateway budget, privacy settings and model activation; complete staff role and error-path tests.
 - Verify login, logout, article draft/review/approval, media visibility, ads role isolation, audit logs, session expiration and mobile UI using test accounts.
 - Verify globe zoom, layers, local preferences, alerts and traffic filters in an actual browser.
