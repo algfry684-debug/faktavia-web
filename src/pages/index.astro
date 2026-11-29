@@ -5,12 +5,12 @@ import { getPosts, KATEGORI, catUrl, postUrl, fmtDate, readMinutes } from '../li
 import situs from '../data/situs.json';
 
 const posts = await getPosts();
-const news=posts.filter(p=>p.data.format==='Regular News');
+const news=posts.filter(p=>p.data.format==='Regular News'&&p.data.category!=='Opini'&&!p.id.startsWith('launch-'));
 const newest=news[0]?.data.date.valueOf()||0;
 const feature = news.find(p=>p.data.featured && newest-p.data.date.valueOf()<=3*86400000) ?? news[0] ?? posts[0];
 const popularFlagged = posts.filter((p) => p.data.popular && p !== feature);
 const trending = (popularFlagged.length ? popularFlagged : posts.filter((p) => p !== feature)).slice(0, 5);
-const latest = posts.filter((p) => p !== feature).slice(0, 6);
+const latest = (news.length?news:posts).filter((p) => p !== feature).slice(0, 6);
 const secondary=latest.slice(0,2);
 const facts = posts.filter((p) => p.data.category === 'Cek Fakta').slice(0, 3);
 const groups=[
