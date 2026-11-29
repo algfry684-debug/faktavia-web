@@ -88,13 +88,22 @@ $('mapFull').onclick=async()=>{try{if(document.fullscreenElement===mapPanel)awai
 document.addEventListener('fullscreenchange',()=>{map.invalidateSize();$('mapFull').textContent=document.fullscreenElement===mapPanel?'Keluar layar penuh':'Layar penuh'});
 type AlertQuake={t:number;mag:number;lat:number;lon:number;wilayah:string;potensi:string};
 let alertQuakes:AlertQuake[]=[];let alertQuakeStatus='Memuat BMKG',alertEditorialStatus='Arsip redaksi';
+const alertControls=h('div','intel-controls');
+const alertLevel=h('select'),alertRegion=h('input'),alertPeriod=h('select');
+alertLevel.setAttribute('aria-label','Prioritas pantauan');alertRegion.setAttribute('aria-label','Cari wilayah alert');alertRegion.type='search';alertRegion.placeholder='Cari wilayah…';
+for(const [v,t] of [['all','Semua prioritas'],['high','Prioritas tinggi'],['watch','Perlu dipantau']]){const o=h('option','',t);o.value=v;alertLevel.append(o)}
+for(const n of [24,48,72]){const o=h('option','',n+' jam');o.value=String(n);alertPeriod.append(o)}
+alertPeriod.setAttribute('aria-label','Periode alert');alertControls.append(alertLevel,alertRegion,alertPeriod);$('alertsList').before(alertControls);
 function renderAlerts(){
- const list=$('alertsList'),since=Date.now()-86400000;
- const rows=[...cfg.insiden.filter(i=>i.status==='Terverifikasi'&&i.severity==='Tinggi'&&i.t>=since&&i.t<=Date.now()).map(i=>({title:i.title,t:i.t,place:i.place,source:i.sourceName||'Faktavia Redaksi',url:i.sourceUrl,lat:i.lat,lon:i.lng})),...alertQuakes.filter(q=>q.mag>=5&&q.t>=since&&q.t<=Date.now()).map(q=>({title:'Gempa M '+q.mag.toFixed(1),t:q.t,place:q.wilayah,source:'BMKG',url:'https://www.bmkg.go.id/gempabumi',lat:q.lat,lon:q.lon}))].sort((a,b)=>b.t-a.t).slice(0,20);
- list.replaceChildren();for(const a of rows){const li=h('li'),btn=h('button','wire-open',a.title);btn.type='button';btn.onclick=()=>{map.setView([a.lat,a.lon],9);$('srMap').scrollIntoView({block:'center'})};const meta=h('div','m',a.place+' · '+fmt(a.t)+' · '+a.source);li.append(btn,meta);if(a.url)li.append(link('Sumber informasi',a.url));list.append(li)}
- if(!rows.length)list.append(h('li','state','Belum ada catatan prioritas dari data yang berhasil dimuat dalam 24 jam.'));
- $('alertsStamp').textContent=rows.length+' catatan · '+alertQuakeStatus+' · '+alertEditorialStatus;
+ const list=$('alertsList'),now=Date.now(),since=now-Number(alertPeriod.value)*3600000;
+ const rows=[...cfg.insiden.filter(i=>i.status==='Terverifikasi'&&i.severity==='Tinggi'&&i.t>=since&&i.t<=now).map(i=>({title:i.title,t:i.t,place:i.place,province:i.province,source:i.sourceName||'Faktavia Redaksi',url:i.sourceUrl,lat:i.lat,lon:i.lng,level:'high'})),...alertQuakes.filter(q=>q.mag>=5&&q.t>=since&&q.t<=now).map(q=>({title:'Gempa M '+q.mag.toFixed(1),t:q.t,place:q.wilayah,province:'',source:'BMKG',url:'https://www.bmkg.go.id/gempabumi',lat:q.lat,lon:q.lon,level:q.mag>=6?'high':'watch'}))].sort((a,b)=>Number(b.level==='high')-Number(a.level==='high')||b.t-a.t);
+ const query=alertRegion.value.trim().toLocaleLowerCase('id');
+ const filtered=rows.filter(a=>(alertLevel.value==='all'||a.level===alertLevel.value)&&(!query||(a.place+' '+a.province).toLocaleLowerCase('id').includes(query))).slice(0,40);
+ list.replaceChildren();for(const a of filtered){const li=h('li'),btn=h('button','wire-open',a.title);btn.type='button';btn.onclick=()=>{map.setView([a.lat,a.lon],9);$('srMap').scrollIntoView({block:'center'})};const priority=h('span','tagp',a.level==='high'?'Prioritas tinggi':'Perlu dipantau');priority.style.color=a.level==='high'?'#c2410c':'inherit';const meta=h('div','m',a.place+' · '+fmt(a.t)+' · '+a.source);li.append(priority,btn,meta);if(a.url)li.append(link('Sumber informasi',a.url));list.append(li)}
+ if(!filtered.length)list.append(h('li','state','Tidak ada catatan sesuai filter dari sumber yang berhasil dimuat. Bukan berarti tidak ada bahaya.'));
+ $('alertsStamp').textContent=filtered.length+' dari '+rows.length+' catatan · '+alertQuakeStatus+' · '+alertEditorialStatus+' · Klasifikasi pantauan Faktavia, bukan peringatan resmi.';
 }
+alertLevel.onchange=renderAlerts;alertRegion.oninput=renderAlerts;alertPeriod.onchange=renderAlerts;
 
 function bindLayer(id: string, layer: GlobeLayer) {
   const cb = $<HTMLInputElement>(id);
@@ -339,10 +348,11 @@ function renderWire() {
     list.append(li);
   }
 }
+const trafficSearch=h('input');trafficSearch.type='search';trafficSearch.placeholder='Cari kota / ruas jalan…';trafficSearch.setAttribute('aria-label','Cari wilayah pada judul berita lalu lintas');trafficSearch.style.cssText='min-width:140px;flex:1;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:inherit';$('trafficFilter')?.after(trafficSearch);trafficSearch.oninput=renderTraffic;
 function renderTraffic(){
  const list=$('trafficList'),stamp=$('trafficStamp'),filter=$<HTMLSelectElement>('trafficFilter');if(!list||!stamp||!filter)return;
  const re={incident:/\b(kecelakaan|tabrakan|truk terguling|jalan amblas|jalan putus|gangguan lalu lintas)\b/i,restriction:/\b(rekayasa lalu lintas|contraflow|one way|ganjil genap|penutupan jalan|pengalihan arus|jalan ditutup)\b/i,flow:/\b(kemacetan|macet|arus lalu lintas|arus kendaraan|arus mudik|arus balik|kepadatan lalu lintas)\b/i};
- const matched=wire.filter(x=>{const title=x.title;return Number.isFinite(x.t)&&Date.now()-Number(x.t)<48*3600000&&Object.entries(re).some(([kind,regex])=>(filter.value==='all'||filter.value===kind)&&regex.test(title))}).slice(0,25);
+ const matched=wire.filter(x=>{const title=x.title;return Number.isFinite(x.t)&&Number(x.t)<=Date.now()&&Date.now()-Number(x.t)<48*3600000&&(!trafficSearch.value.trim()||title.toLocaleLowerCase('id').includes(trafficSearch.value.trim().toLocaleLowerCase('id')))&&Object.entries(re).some(([kind,regex])=>(filter.value==='all'||filter.value===kind)&&regex.test(title))}).slice(0,25);
  list.replaceChildren();for(const x of matched){const li=h('li');li.append(link(x.title,x.link));const meta=h('div','m');meta.append(h('span','',x.src),h('span','',x.t?fmt(x.t):'Waktu tidak tersedia'));li.append(meta);list.append(li)}
  if(!matched.length)list.append(h('li','state','Tidak ada berita yang cocok dari feed saat ini. Bukan berarti lalu lintas lancar.'));
  stamp.textContent=matched.length+' laporan dari News Wire · 48 jam terakhir';
