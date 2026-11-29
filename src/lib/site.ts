@@ -1,24 +1,52 @@
 import { getCollection } from 'astro:content';
 
-export const KATEGORI = ['Nasional', 'Ekonomi', 'Teknologi', 'Gaya Hidup', 'Olahraga', 'Cek Fakta'] as const;
+export const KATEGORI = ["Nasional","Politik","Hukum & Kriminal","Daerah","Internasional","Ekonomi","Finansial","Teknologi","Pendidikan","Karier","Gaya Hidup","Entertainment","Kesehatan","Olahraga","Gaming & Esports","Travel & Kuliner","Lingkungan & Sains","Cek Fakta","Explainer","Opini"] as const;
 export type Kategori = (typeof KATEGORI)[number];
 
 export const CAT_SLUG: Record<Kategori, string> = {
-  'Nasional': 'nasional',
-  'Ekonomi': 'ekonomi',
-  'Teknologi': 'teknologi',
-  'Gaya Hidup': 'gaya-hidup',
-  'Olahraga': 'olahraga',
-  'Cek Fakta': 'cek-fakta',
+  "Nasional": "nasional",
+  "Politik": "politik",
+  "Hukum & Kriminal": "hukum-kriminal",
+  "Daerah": "daerah",
+  "Internasional": "internasional",
+  "Ekonomi": "ekonomi",
+  "Finansial": "finansial",
+  "Teknologi": "teknologi",
+  "Pendidikan": "pendidikan",
+  "Karier": "karier",
+  "Gaya Hidup": "gaya-hidup",
+  "Entertainment": "entertainment",
+  "Kesehatan": "kesehatan",
+  "Olahraga": "olahraga",
+  "Gaming & Esports": "gaming-esports",
+  "Travel & Kuliner": "travel-kuliner",
+  "Lingkungan & Sains": "lingkungan-sains",
+  "Cek Fakta": "cek-fakta",
+  "Explainer": "explainer",
+  "Opini": "opini"
 };
 
 export const CAT_CLASS: Record<Kategori, string> = {
-  'Nasional': 'g-nasional',
-  'Ekonomi': 'g-ekonomi',
-  'Teknologi': 'g-teknologi',
-  'Gaya Hidup': 'g-gaya',
-  'Olahraga': 'g-olahraga',
-  'Cek Fakta': 'g-cekfakta',
+  "Nasional": "g-nasional",
+  "Politik": "g-politik",
+  "Hukum & Kriminal": "g-hukum-kriminal",
+  "Daerah": "g-daerah",
+  "Internasional": "g-internasional",
+  "Ekonomi": "g-ekonomi",
+  "Finansial": "g-finansial",
+  "Teknologi": "g-teknologi",
+  "Pendidikan": "g-pendidikan",
+  "Karier": "g-karier",
+  "Gaya Hidup": "g-gaya",
+  "Entertainment": "g-entertainment",
+  "Kesehatan": "g-kesehatan",
+  "Olahraga": "g-olahraga",
+  "Gaming & Esports": "g-gaming-esports",
+  "Travel & Kuliner": "g-travel-kuliner",
+  "Lingkungan & Sains": "g-lingkungan-sains",
+  "Cek Fakta": "g-cekfakta",
+  "Explainer": "g-explainer",
+  "Opini": "g-opini"
 };
 
 export const SLUG_TO_CAT = Object.fromEntries(
