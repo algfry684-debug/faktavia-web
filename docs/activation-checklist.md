@@ -8,3 +8,6 @@
 
 ## Sender.net follow-up
 Owner registration, account email verification and domain ownership shown complete. Welcome campaign Edisi 001 saved as draft. IDwebhost screenshot shows merged SPF `v=spf1 include:zohomail.com include:sendersrv.com ~all` and CNAME sender._domainkey → dkim.sendersrv.com. DMARC verified in Sender UI; SPF/DKIM pending, no independent DNS lookup available. Do not modify further until rechecked. Preview Newsletter Desk now includes read-only API connectivity test via GET /api/newsletter-provider. Owner must create dedicated token in Sender and set SENDER_API_TOKEN as Sensitive, Preview, dev/faktavia-genz directly in Vercel. Never paste token in chat or source. Endpoint requires admin/editor active staff role; no campaign send or subscriber changes; production blocked. Public sign-up remains disabled until launch gates pass.
+
+## Sender token configuration
+Sensitive SENDER_API_TOKEN is present for Preview, including the development branch, confirmed by environment metadata only. Fresh deployment requested via this commit. Live connection must be tested from authenticated Newsletter Desk. No sending or production activation. A second general Preview entry exists; restrict to development branch after confirming no other previews depend on it.
