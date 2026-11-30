@@ -30,13 +30,14 @@ export class TacticalMap {
   this.street=L.tileLayer(OSM,{maxZoom:18,attribution:credit,keepBuffer:1,updateWhenIdle:true,updateWhenZooming:false,className:'tactical-street-tiles'}).addTo(this.map);
   this.street.on('tileerror',()=>{this.status.textContent='Peta dasar sebagian gagal dimuat · titik tetap tersedia'});
   this.street.on('load',()=>{if(!this.satellite)this.status.textContent='Peta dasar · OpenStreetMap'});
-  this.map.on('moveend',()=>{const c=this.map.getCenter();this.onMove([c.lat,c.lng],this.map.getZoom())});
+  this.map.on('moveend',()=>{const c=this.map.getCenter().wrap();this.onMove([c.lat,c.lng],this.map.getZoom());this.updateViewport()});
   this.density=new TacticalDensity(this.map);
   this.wind=new TacticalWind(this.map,root);
   this.map.on('zoomend',()=>this.sync(this.activeLayers));
-  this.onStatus('Peta 2D · geser atau gunakan tombol zoom');
+  this.updateViewport();this.onStatus('Peta 2D · geser atau gunakan tombol zoom');
  }
- get center():Point {const c=this.map.getCenter();return [c.lat,c.lng]}
+ private updateViewport(){const c=this.map.getCenter().wrap(),e=document.getElementById('tacticalViewport');if(e)e.textContent=Math.abs(c.lat).toFixed(2)+'° '+(c.lat<0?'LS':'LU')+' · '+Math.abs(c.lng).toFixed(2)+'° '+(c.lng<0?'BB':'BT')+' · Z'+this.map.getZoom()}
+ get center():Point {const c=this.map.getCenter().wrap();return [c.lat,c.lng]}
  get zoom(){return this.map.getZoom()}
  setView(p:Point,z:number){this.map.setView(p,Math.max(3,Math.min(18,z)))}
  zoomBy(n:number){this.map.setZoom(this.map.getZoom()+n)}
@@ -107,5 +108,6 @@ export class TacticalMap {
   layer.addTo(this.map);
  }
  setWind(on:boolean){void this.wind.enable(on)}
+ refreshWind(){return this.wind.refresh()}
  destroy(){this.wind.destroy();this.density.destroy();this.map.remove();this.layers.clear();this.satellite=null}
 }

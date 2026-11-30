@@ -7,6 +7,7 @@ export class TacticalWind {
  private ctx=this.cv.getContext('2d')!;
  private media=matchMedia('(prefers-reduced-motion: reduce)');
  private frame=0;private last=0;private active=false;private moving=false;private data:any=null;private particles:Particle[]=[];private request?:AbortController;
+ private refreshTimer=0;
  private status=document.getElementById('windStatus')!;
  private pointer=document.getElementById('windPointer')!;
  constructor(private map:L.Map,root:HTMLElement){
@@ -14,18 +15,24 @@ export class TacticalWind {
   map.on('movestart zoomstart',this.pause);map.on('moveend zoomend resize',this.resume);
   map.on('mousemove',this.inspect);map.on('mouseout',this.leave);
   document.addEventListener('visibilitychange',this.visibility);this.media.addEventListener('change',this.resume);
+  this.refreshTimer=window.setInterval(()=>{if(this.active&&!document.hidden)void this.refresh()},600000);
  }
  private clear=()=>{cancelAnimationFrame(this.frame);this.frame=0;this.ctx.clearRect(0,0,this.cv.width,this.cv.height);this.particles=[]}
  private pause=()=>{this.moving=true;this.clear()}
- private resume=()=>{this.moving=false;this.clear();if(!this.active||!this.data||document.hidden)return;this.resize();if(this.media.matches)this.arrows();else{this.last=0;this.frame=requestAnimationFrame(this.draw)}}
- private visibility=()=>{if(document.hidden)this.clear();else if(!this.moving)this.resume()}
+ private resume=()=>{this.moving=false;this.clear();if(!this.active||!this.data||document.hidden)return;if(!validWind(this.data)){this.status.textContent='Model angin kedaluwarsa · menunggu pembaruan';return}this.resize();if(this.media.matches)this.arrows();else{this.last=0;this.frame=requestAnimationFrame(this.draw)}}
+ private visibility=()=>{if(document.hidden)this.clear();else if(!this.moving){this.resume();if(this.active)void this.refresh()}}
  private resize(){const s=this.map.getSize();this.cv.width=Math.max(1,s.x);this.cv.height=Math.max(1,s.y)}
  private inspect=(e:L.LeafletMouseEvent)=>{if(!this.active||!this.data||!validWind(this.data))return;const v=sampleWind(this.data,e.latlng.lat,e.latlng.lng);if(!v){this.pointer.textContent='Di luar grid model / data kosong';return}const speed=Math.hypot(...v);const from=(Math.atan2(-v[0],-v[1])*180/Math.PI+360)%360;this.pointer.textContent='Angin '+speed.toFixed(1)+' km/jam · '+(speed<.1?'tenang':Math.round(from)+'° dari utara')+' · interpolasi model'}
  private leave=()=>{this.pointer.textContent='Arahkan kursor ke peta untuk estimasi angin'}
  async enable(on:boolean){
-  if(!on){this.active=false;this.request?.abort();this.request=undefined;this.cv.hidden=true;this.clear();this.status.textContent='Angin tidak dipilih';this.leave();return}
+  if(!on){this.active=false;this.data=null;this.request?.abort();this.request=undefined;this.cv.hidden=true;this.clear();this.status.textContent='Angin tidak dipilih';this.leave();return}
   if(this.active)return;
-  this.active=true;this.cv.hidden=false;this.status.textContent='Memuat model angin 10 m…';
+  this.active=true;this.cv.hidden=false;return this.refresh();
+ }
+ async refresh(){
+  if(!this.active||document.hidden||this.request)return;
+  if(validWind(this.data)&&Date.now()-this.data.fetchedAt<3600000)return;
+  this.status.textContent='Memuat model angin 10 m…';
   if(!validWind(memory)&&Date.now()<failedUntil){this.status.textContent='Sumber angin dalam jeda percobaan ulang';return}
   const controller=new AbortController();this.request=controller;
   try{
@@ -62,5 +69,5 @@ export class TacticalWind {
   }
   this.frame=requestAnimationFrame(this.draw);
  }
- destroy(){void this.enable(false);this.map.off('movestart zoomstart',this.pause);this.map.off('moveend zoomend resize',this.resume);this.map.off('mousemove',this.inspect);this.map.off('mouseout',this.leave);document.removeEventListener('visibilitychange',this.visibility);this.media.removeEventListener('change',this.resume);this.cv.remove()}
+ destroy(){clearInterval(this.refreshTimer);void this.enable(false);this.map.off('movestart zoomstart',this.pause);this.map.off('moveend zoomend resize',this.resume);this.map.off('mousemove',this.inspect);this.map.off('mouseout',this.leave);document.removeEventListener('visibilitychange',this.visibility);this.media.removeEventListener('change',this.resume);this.cv.remove()}
 }

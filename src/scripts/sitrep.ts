@@ -1,5 +1,6 @@
 import {SituationGlobe,GlobeLayer,GlobeMarker} from './unified-globe';
 import {airports,ports,regionalCameras} from '../data/transport.mjs';
+import {controlledLayers,presetState,matchingPreset} from './tactical-presets.mjs';
 
 /* ================= Data & helper ================= */
 type Insiden = {
@@ -86,8 +87,16 @@ const lySipongi = new GlobeLayer('sipongi');
 const insidenMarkers = new Map<string, GlobeMarker>();
 const mapPanel=$('srMap').closest<HTMLElement>('.sr-map')!;
 $('mapReset').onclick=()=>map.setView([-2.5,118],5);
-$('mapFull').onclick=async()=>{try{if(document.fullscreenElement===mapPanel)await document.exitFullscreen();else if(mapPanel.requestFullscreen)await mapPanel.requestFullscreen();else $('srMap').scrollIntoView({block:'center'})}catch{ $('srMap').scrollIntoView({block:'center'}) }};
-document.addEventListener('fullscreenchange',()=>{map.invalidateSize();$('mapFull').textContent=document.fullscreenElement===mapPanel?'Keluar layar penuh':'Layar penuh'});
+const fullButton=$<HTMLButtonElement>('mapFull');
+function updateFull(){const expanded=mapPanel.classList.contains('tactical-expanded'),full=document.fullscreenElement===mapPanel;fullButton.textContent=full?'Keluar layar penuh':expanded?'Kecilkan peta':'Layar penuh';fullButton.setAttribute('aria-pressed',String(full||expanded));requestAnimationFrame(()=>map.invalidateSize())}
+fullButton.onclick=async()=>{
+ if(mapPanel.classList.contains('tactical-expanded')){mapPanel.classList.remove('tactical-expanded');updateFull();return}
+ try{if(document.fullscreenElement===mapPanel)await document.exitFullscreen();else if(mapPanel.requestFullscreen&&document.fullscreenEnabled){await mapPanel.requestFullscreen()}else throw Error('Fullscreen unavailable')}
+ catch{mapPanel.classList.add('tactical-expanded');mapPanel.scrollIntoView({block:'start'});updateFull()}
+};
+document.addEventListener('fullscreenchange',updateFull);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mapPanel.classList.contains('tactical-expanded')){mapPanel.classList.remove('tactical-expanded');updateFull();fullButton.focus()}});
+
 type AlertQuake={t:number;mag:number;lat:number;lon:number;wilayah:string;potensi:string};
 let alertQuakes:AlertQuake[]=[];let alertQuakeStatus='Memuat BMKG',alertEditorialStatus='Arsip redaksi';
 const alertControls=h('div','intel-controls');
@@ -183,7 +192,7 @@ function drawAirports(){
  for(const a of airports){
   const pop=h('div');pop.append(h('strong','',a.code+' · '+a.name),h('p','','Bandara publik · lokasi referensi tetap'),h('small','',a.icao+' · bukan posisi pesawat'));
   const v=metarRows.find(r=>r.icao===a.icao&&Date.now()-r.observedAt<=3*3600000);
-  if(v){pop.append(h('p','','METAR '+fmt(v.observedAt)+' WIB · '+(v.tempC==null?'Suhu n/a':v.tempC+' °C')+' · '+(v.windKt==null?'Angin n/a':v.windKt+' kt')+(v.windFromDeg==null?'':' dari '+v.windFromDeg+'°')),h('p','',v.flightCategory?'Kategori laporan: '+v.flightCategory:'Kategori laporan tidak tersedia'));if(v.raw)pop.append(h('small','',v.raw));pop.append(h('p','','Sumber: NOAA AWC · bukan panduan penerbangan'))}
+  if(v){pop.append(h('p','','METAR '+fmt(v.observedAt)+' · '+(v.tempC==null?'Suhu n/a':v.tempC+' °C')+' · '+(v.windKt==null?'Angin n/a':v.windKt+' kt')+(v.windFromDeg==null?'':' dari '+v.windFromDeg+'°')),h('p','',v.flightCategory?'Kategori laporan: '+v.flightCategory:'Kategori laporan tidak tersedia'));if(v.raw)pop.append(h('small','',v.raw));pop.append(h('p','','Sumber: NOAA AWC · bukan panduan penerbangan'))}
   else pop.append(h('p','','Laporan METAR terkini belum tersedia.'));
   pop.append(link('Referensi bandara',a.source));transportMarker(transportAirport,[a.lat,a.lon],'#41bdd8',pop);
  }
@@ -206,6 +215,7 @@ $('transportRefresh').onclick=()=>{if(!airportCb.checked){airportCb.checked=true
 const windCb=$<HTMLInputElement>('lyWind');
 windCb.onchange=()=>map.tactical?.setWind(windCb.checked);
 function chooseMapMode(mode:'2d'|'3d'){
+ if(map.mode===mode)return;
  map.setMode(mode);const detail=map.mode==='2d';
  $('mode2d').setAttribute('aria-pressed',String(detail));$('mode3d').setAttribute('aria-pressed',String(!detail));
  $('globeDetailClose').hidden=detail;
@@ -217,14 +227,18 @@ function chooseMapMode(mode:'2d'|'3d'){
  void loadSatellite();
 }
 $('mode2d').onclick=()=>chooseMapMode('2d');$('mode3d').onclick=()=>chooseMapMode('3d');chooseMapMode('2d');
+const presetBar=$('tacticalPresets');
+function updatePreset(){const selected=matchingPreset((id:string)=>$<HTMLInputElement>(id).checked);for(const b of presetBar.querySelectorAll<HTMLButtonElement>('button[data-preset]'))b.setAttribute('aria-pressed',String(b.dataset.preset===selected));$('presetStatus').textContent=selected==='custom'?'Layer kustom':'Preset aktif: '+({overview:'Umum',disaster:'Bencana',weather:'Cuaca',transport:'Transportasi'} as Record<string,string>)[selected]}
+for(const id of controlledLayers)$(id).addEventListener('change',updatePreset);
+presetBar.addEventListener('click',e=>{const b=(e.target as HTMLElement).closest<HTMLButtonElement>('button[data-preset]');if(!b)return;const state=presetState(b.dataset.preset);if(!state)return;if(map.mode!=='2d')chooseMapMode('2d');for(const id of controlledLayers){const cb=$<HTMLInputElement>(id);if(cb.disabled||cb.checked===state[id])continue;cb.checked=state[id];cb.dispatchEvent(new Event('change'))}updatePreset();saveGlobePrefs()});updatePreset();
 
 // Persist only visual preferences, never credentials or historical observation dates.
-const prefIds=['lyInsiden','lyGempa','lyCluster','lyHeat','lyAirport','lyPort','lyCamera','lyHot','lySipongi','hotSensor','sipongiConfidence','lyAir','lyGrid','lyBoundary','lySat','globeOpacity','globeSatProduct'];
+const prefIds=['lyInsiden','lyGempa','lyCluster','lyHeat','lyAirport','lyPort','lyCamera','lyWind','lyHot','lySipongi','hotSensor','sipongiConfidence','lyAir','lyGrid','lyBoundary','lySat','globeOpacity','globeSatProduct'];
 const prefKey='faktavia-sitrep-globe-v1';
 function saveGlobePrefs(){try{const prefs:Record<string,string|boolean>={};for(const id of prefIds){const e=$<HTMLInputElement|HTMLSelectElement>(id);if(e)prefs[id]=e instanceof HTMLInputElement&&e.type==='checkbox'?e.checked:e.value}localStorage.setItem(prefKey,JSON.stringify(prefs))}catch{}}
 const prefDefaults=new Map(prefIds.map(id=>{const e=$<HTMLInputElement|HTMLSelectElement>(id);return [id,e instanceof HTMLInputElement&&e.type==='checkbox'?e.checked:e.value] as const}));
 function applyGlobePrefs(prefs:Record<string,unknown>){for(const id of prefIds){const e=$<HTMLInputElement|HTMLSelectElement>(id),v=prefs[id];if(!e)continue;if(e instanceof HTMLInputElement&&e.type==='checkbox'){if(typeof v!=='boolean'||e.checked===v)continue;e.checked=v;e.dispatchEvent(new Event('change'));}else if(id==='globeOpacity'&&typeof v==='string'&&/^\d{1,3}$/.test(v)&&Number(v)<=100){e.value=v;e.dispatchEvent(new Event('input'));}else if((id==='globeSatProduct'||id==='hotSensor'||id==='sipongiConfidence')&&typeof v==='string'&&e instanceof HTMLSelectElement&&Array.from(e.options).some(o=>o.value===v)){if(e.value===v)continue;e.value=v;e.dispatchEvent(new Event('change'));}}}
-const prefReset=h('button','chip','Reset preferensi globe');prefReset.type='button';prefReset.onclick=()=>{applyGlobePrefs(Object.fromEntries(prefDefaults));saveGlobePrefs()};$('globeOpacity').parentElement?.append(prefReset);
+const prefReset=h('button','chip','Reset preferensi peta');prefReset.type='button';prefReset.onclick=()=>{applyGlobePrefs(Object.fromEntries(prefDefaults));saveGlobePrefs()};$('globeOpacity').parentElement?.append(prefReset);
 window.setTimeout(()=>{try{const p=JSON.parse(localStorage.getItem(prefKey)||'{}');if(p&&typeof p==='object')applyGlobePrefs(p)}catch{}for(const id of prefIds){$(id)?.addEventListener('change',saveGlobePrefs);if(id==='globeOpacity')$(id)?.addEventListener('input',saveGlobePrefs)}},0);
 
 /* ================= Catatan insiden ================= */
@@ -730,10 +744,12 @@ setupNotif();
 
 /* ================= Jadwal pembaruan ================= */
 every(loadManaged, 2 * 60 * 1000);
-$('srRefresh').addEventListener('click',()=>{void Promise.allSettled([loadManaged(),loadGempa(),loadCuaca(),loadWire(),loadHot(),loadSipongi(),loadTrends()])});
+$('srRefresh').addEventListener('click',()=>{void Promise.allSettled([loadManaged(),loadGempa(),loadCuaca(),loadWire(),loadHot(),loadSipongi(),loadTrends(),loadMetar(),windCb.checked?map.tactical?.refreshWind():undefined])});
 every(loadGempa, 2 * 60 * 1000);
 every(loadCuaca, 5 * 60 * 1000);
 every(loadWire, 2 * 60 * 1000);
 every(loadHot, 15 * 60 * 1000);
 every(loadTrends, 10 * 60 * 1000);
+every(loadMetar,10*60*1000);
+every(loadSipongi,10*60*1000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) { loadGempa(); loadWire(); } });

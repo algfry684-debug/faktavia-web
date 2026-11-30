@@ -38,3 +38,21 @@
 #transportReadout{background:#101f29;color:#c4d5df;padding:10px 14px;font-size:.76rem;line-height:1.6}
 #transportReadout a{color:#f0cf84}#transportReadout p{margin:4px 0}
 #transportReadout button{background:#253946;border:1px solid #516975;color:#e9f1f5;border-radius:4px;padding:5px 8px;cursor:pointer}
+
+/* V2.5 responsive control deck. */
+#unifiedSituationGlobe .tactical-presets{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:9px 14px;background:#0d1a23;color:#c7dce5;border-bottom:1px solid #334650}
+#unifiedSituationGlobe .tactical-presets>span{font:700 10px/1 system-ui;letter-spacing:.12em;color:#a1b9c5}
+#unifiedSituationGlobe .tactical-presets button{background:#20323d;border:1px solid #4c606d;color:#e7f1f3;font:650 12px/1.2 system-ui;padding:8px 12px;border-radius:5px;cursor:pointer}
+#unifiedSituationGlobe .tactical-presets button[aria-pressed=true]{background:#dcae57;color:#13212a;border-color:#dcae57}
+#unifiedSituationGlobe .tactical-presets small{margin-left:auto;font-size:.72rem}
+#unifiedSituationGlobe .unified-layers{align-items:start;gap:12px;padding:8px 14px 12px}
+#unifiedSituationGlobe .unified-layers fieldset{min-width:0;display:flex;flex-wrap:wrap;gap:5px;border:0;padding:0;margin:0;flex:1 1 220px}
+#unifiedSituationGlobe .unified-layers legend{font:700 10px/1.2 system-ui;letter-spacing:.05em;color:#adbfcb;padding:4px 0 7px;text-transform:uppercase}
+#unifiedSituationGlobe .unified-layers label{font-size:.76rem;margin:0}
+#unifiedSituationGlobe .tactical-viewport{margin-left:auto;font:600 .73rem/1.5 system-ui;font-variant-numeric:tabular-nums;color:var(--muted)}
+#tacticalMap{height:clamp(420px,68vh,820px)}
+#unifiedSituationGlobe:fullscreen #tacticalMap{height:clamp(380px,calc(100dvh - 210px),1000px)}
+#unifiedSituationGlobe.tactical-expanded #tacticalMap{height:85vh;min-height:420px}
+#unifiedSituationGlobe.tactical-expanded{scroll-margin-top:8px}
+#unifiedSituationGlobe button:focus-visible,#unifiedSituationGlobe input:focus-visible{outline:2px solid #f7c568;outline-offset:2px}
+@media(max-width:600px){#unifiedSituationGlobe .unified-layers fieldset{flex-basis:100%}#unifiedSituationGlobe .tactical-presets small{margin-left:0;width:100%}#tacticalMap{height:460px}#unifiedSituationGlobe .tactical-viewport{margin-left:0;width:100%}#unifiedSituationGlobe .unified-layers label{padding:7px 9px}}
