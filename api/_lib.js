@@ -60,3 +60,10 @@ export function parseRss(xml) {
   }
   return out;
 }
+
+// Bounded diagnostics: never expose upstream URLs, credentials, raw errors or bodies.
+export function upstreamDiagnostic(e) {
+  const code = Number.isInteger(e?.status) && e.status >= 100 && e.status <= 599 ? e.status : null;
+  const reason = code === 429 ? 'rate_limit' : code === 401 || code === 403 ? 'access_restricted' : code ? 'upstream_http' : e?.name === 'TimeoutError' || e?.name === 'AbortError' ? 'timeout' : e instanceof SyntaxError || e?.code === 'INVALID_UPSTREAM' ? 'invalid_response' : 'connection_or_runtime';
+  return { reason, ...(code ? { httpStatus: code } : {}) };
+}

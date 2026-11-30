@@ -1,4 +1,4 @@
-import { send, UA } from './_lib.js';
+import { send, UA, upstreamDiagnostic } from './_lib.js';
 import { osintEnabled, osintFeed } from './_osint.js';
 // Fixed topics keep upstream requests bounded. Paid providers require an explicit enable flag.
 const TOPICS={nasional:'Indonesia',politik:'politik Indonesia',ekonomi:'ekonomi Indonesia',bencana:'bencana Indonesia',teknologi:'teknologi Indonesia',internasional:'berita internasional',olahraga:'olahraga Indonesia'};
@@ -31,7 +31,7 @@ export default async function handler(req,res){
  const topic=typeof req.query?.topic==='string'?req.query.topic:'nasional';if(!Object.hasOwn(TOPICS,topic))return send(res,400,{error:'Unknown topic'});
  const q=TOPICS[topic], useOsint=osintEnabled(env);
  const providers=[['Bluesky',true,bluesky],['X',useOsint||(env.SITREP_X_ENABLED==='true'&&!!env.SITREP_X_BEARER),useOsint?q=>osintFeed('X',q,env):q=>x(q,env)]];
- const results=await Promise.all(providers.map(async ([platform,enabled,fn])=>{if(!enabled)return {platform,status:'not_configured',posts:[]};try{return {platform,status:'ok',...await (async()=>{const result=await fn(q);return Array.isArray(result)?{posts:result,mode:'search'}:result})()}}catch(e){return {platform,status:e.status===429?'rate_limited':'unavailable',posts:[]}}}));
+ const results=await Promise.all(providers.map(async ([platform,enabled,fn])=>{if(!enabled)return {platform,status:'not_configured',posts:[]};try{return {platform,status:'ok',...await (async()=>{const result=await fn(q);return Array.isArray(result)?{posts:result,mode:'search'}:result})()}}catch(e){return {platform,status:e.status===429?'rate_limited':'unavailable',posts:[],...(env.VERCEL_ENV==='preview'?{diagnostics:upstreamDiagnostic(e)}:{})}}}));
  const seen=new Set(),authors=new Map(),posts=results.flatMap(r=>r.posts).sort((a,b)=>(b.t||0)-(a.t||0)).filter(p=>{const key=p.platform+':'+p.id,author=p.platform+':'+p.handle;if(seen.has(key)||(authors.get(author)||0)>=4)return false;seen.add(key);authors.set(author,(authors.get(author)||0)+1);return true}).slice(0,60);
  send(res,200,{topic,fetchedAt:Date.now(),sources:results.map(({platform,status,posts,mode,diagnostics})=>({platform,status,count:posts.length,mode,...(diagnostics?{diagnostics}:{})})),posts},useOsint?'private, no-store':'public, s-maxage=300, stale-while-revalidate=300');
 }
