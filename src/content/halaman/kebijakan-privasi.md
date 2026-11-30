@@ -12,7 +12,7 @@ Faktavia menyediakan berita, artikel, informasi situasi dan layanan komunikasi r
 - **Kunjungan situs:** layanan hosting dapat memproses informasi teknis permintaan, seperti alamat IP, browser, waktu akses dan halaman yang diminta, untuk menyediakan situs, keamanan dan diagnosis gangguan.
 - **Preferensi perangkat:** pilihan tema, artikel tersimpan dan pengaturan tampilan SITREP dapat disimpan di browser. Pengunjung dapat menghapusnya melalui pengaturan penyimpanan browser.
 - **Kontak redaksi dan bisnis:** bila Anda mengirim email, alamat pengirim, isi pesan dan lampiran yang Anda sertakan digunakan untuk menangani permintaan, koreksi, hak jawab, pertanyaan atau kerja sama. Formulir brief kampanye membuat draf di perangkat, bukan mengirim otomatis ke server.
-- **Newsletter:** pendaftaran pelanggan sungguhan belum dibuka. Modul development memakai data sintetis. Sebelum layanan dibuka, Faktavia akan menjelaskan persetujuan, penyedia pengiriman, dan prosedur berhenti berlangganan.
+- **Newsletter:** pendaftaran publik belum dibuka. Jika formulir uji diaktifkan, alamat email yang dimasukkan dan informasi teknis terkait pendaftaran diproses oleh Sender.net untuk mengelola langganan dan mencegah penyalahgunaan. Pengiriman formulir merupakan persetujuan menerima newsletter; tidak ada kewajiban membuat akun. Setiap newsletter harus menyediakan tautan berhenti berlangganan. Pengelola akan menguji perlindungan spam dan status unsubscribe sebelum peluncuran.
 
 ## Statistik kunjungan
 
@@ -20,7 +20,7 @@ Faktavia menyiapkan Vercel Web Analytics untuk mengukur kunjungan agregat. Pengu
 
 ## Penyedia layanan dan tautan eksternal
 
-Situs menggunakan hosting Vercel, layanan email Zoho, serta Supabase untuk pengelolaan internal Newsroom. Font, peta, video, feed informasi, dan tautan pihak ketiga dapat menghubungkan perangkat Anda dengan penyedia masing-masing; kebijakan privasi penyedia tersebut juga berlaku. Sender.net direncanakan untuk newsletter tetapi belum diaktifkan. Jangan kirim informasi pribadi atau rahasia yang tidak diperlukan melalui formulir atau email.
+Situs menggunakan hosting Vercel, layanan email Zoho, serta Supabase untuk pengelolaan internal Newsroom. Font, peta, video, feed informasi, dan tautan pihak ketiga dapat menghubungkan perangkat Anda dengan penyedia masing-masing; kebijakan privasi penyedia tersebut juga berlaku. Sender.net terhubung ke Newsroom development. Formulir langganan hanya akan dimuat jika diaktifkan secara khusus, dan dapat menggunakan Google reCAPTCHA untuk mencegah spam. Jangan kirim informasi pribadi atau rahasia yang tidak diperlukan melalui formulir atau email.
 
 ## Penyimpanan, keamanan dan pilihan Anda
 
