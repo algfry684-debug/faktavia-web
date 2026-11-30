@@ -176,7 +176,9 @@ const email = situs.email || '';
         <div>
           <h4>Hubungi</h4>
           <ul>
-            {email && <li><a href={`mailto:${email}`}>{email}</a></li>}
+            {email && <li><a href={`mailto:${email}`}>{email}</a><small> · Redaksi & koreksi</small></li>}
+            <li><a href={`mailto:${situs.businessEmail}`}>{situs.businessEmail}</a><small> · Kemitraan</small></li>
+            <li><a href={`mailto:${situs.newsletterEmail}`}>{situs.newsletterEmail}</a><small> · Newsletter</small></li>
             <li><a href="/rss.xml">RSS</a></li>
           </ul>
         </div>

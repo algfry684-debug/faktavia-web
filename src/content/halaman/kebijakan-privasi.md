@@ -13,4 +13,4 @@ Tulis kebijakan privasi sesuai data yang benar-benar kamu kumpulkan, misalnya st
 
 ## Kontak
 
-*Isi email untuk pertanyaan soal privasi.*
+Pertanyaan mengenai privasi dapat dikirim ke [redaksi@faktavia.web.id](mailto:redaksi@faktavia.web.id).

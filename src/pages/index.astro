@@ -110,6 +110,7 @@ const verdictClass = { HOAKS: 'v-hoaks', FAKTA: 'v-fakta', MENYESATKAN: 'v-sesat
     </div>
   )}
 
+  <section class="wrap" id="newsletter" aria-labelledby="newsletterTitle"><div class="newsletter-contact"><div><span class="editorial-kicker">Faktavia Newsletter</span><h2 id="newsletterTitle">Tetap dekat dengan informasi yang penting.</h2><p>Untuk informasi edisi, masukan atau pertanyaan tentang newsletter, hubungi tim kami. Pendaftaran berlangganan otomatis belum dibuka.</p></div><a class="btn btn-navy" href={`mailto:${situs.newsletterEmail}?subject=Informasi%20Newsletter%20Faktavia`}>Hubungi tim newsletter</a></div></section>
   {socials.length > 0 && (
     <div class="wrap">
       <section class="follow" id="ikuti" aria-labelledby="ikutiJudul">
@@ -169,4 +170,5 @@ const verdictClass = { HOAKS: 'v-hoaks', FAKTA: 'v-fakta', MENYESATKAN: 'v-sesat
 .hero-secondary strong{display:block;font-size:.88rem;line-height:1.4}
 .hero-secondary a:hover strong{text-decoration:underline}
 @media(max-width:620px){.hero-secondary{grid-template-columns:1fr}}
+.newsletter-contact{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;padding:24px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}.newsletter-contact h2{font-size:clamp(1.3rem,3vw,1.8rem);margin:6px 0}.newsletter-contact p{color:var(--muted);max-width:65ch;font-size:.9rem}
 </style>
