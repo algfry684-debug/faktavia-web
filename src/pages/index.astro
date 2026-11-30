@@ -1,7 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PostCard from '../components/PostCard.astro';
-import NewsletterSignup from '../components/NewsletterSignup.astro';
 import { getPosts, KATEGORI, catUrl, postUrl, fmtDate, readMinutes } from '../lib/site';
 import situs from '../data/situs.json';
 
@@ -32,7 +31,6 @@ const socials = [
 const verdictClass = { HOAKS: 'v-hoaks', FAKTA: 'v-fakta', MENYESATKAN: 'v-sesat' } as const;
 ---
 <BaseLayout>
-  <div class="wrap"><aside class="ad-preview" aria-label="Ruang iklan"><span>RUANG IKLAN · Leaderboard 970 × 90</span><a href="/pasang-iklan/">Kerja sama iklan</a></aside></div>
   <nav class="wrap topic-strip" aria-label="Jelajahi Faktavia"><strong>Jelajahi</strong>{groups.map(g=><a href={'#desk-'+g.tone}>{g.name}</a>)}<a href="#format">Original Formats</a><a href="/sitrep/">Sitrep</a></nav>
   <section class="editorial-hero wrap">
     <div>
@@ -46,7 +44,6 @@ const verdictClass = { HOAKS: 'v-hoaks', FAKTA: 'v-fakta', MENYESATKAN: 'v-sesat
     </div>
     <aside class="editorial-side"><header class="editorial-heading"><span class="editorial-kicker">Pilihan redaksi</span><h2 class="sec">Lagi Rame</h2></header>
       {trending.map((p,i)=><a href={postUrl(p.id)}><b>{String(i+1).padStart(2,'0')}</b> {p.data.title}</a>)}
-      <div class="ad-preview ad-square"><span>RUANG IKLAN · 300 × 250</span><a href="/pasang-iklan/">Pasang iklan</a></div>
     </aside>
   </section>
 
@@ -66,7 +63,6 @@ const verdictClass = { HOAKS: 'v-hoaks', FAKTA: 'v-fakta', MENYESATKAN: 'v-sesat
     <header class="desk-head"><div><span class="editorial-kicker">Cara baru membaca berita</span><h2 class="sec" id="formatTitle">Faktavia Originals</h2><p>Bukan cuma tahu berita. Tapi paham dunia.</p></div></header>
     <div class="format-grid">{formats.filter(f=>f.name!=='Shorts'||posts.some(p=>p.data.format==='Shorts')).map(f=>{const article=posts.find(p=>p.data.format===f.name);return <article class="format-card"><span class="format-name">{f.label}</span><p>{f.desc}</p>{article?<a class="format-story" href={postUrl(article.id)}>{article.data.title}</a>:<span class="format-empty">Edisi perdana sedang disiapkan</span>}<a class="format-more" href={'/format/'+f.slug+'/'}>Jelajahi format →</a></article>})}</div>
   </section>
-  <div class="wrap"><aside class="ad-preview"><span>RUANG IKLAN · Mid page</span><a href="/pasang-iklan/">Lihat pilihan iklan</a></aside></div>
   <section class="wrap home-discovery" id="kanal" aria-labelledby="kanalTitle">
     <header class="desk-head"><div><span class="editorial-kicker">20 kanal · 4 desk editorial</span><h2 class="sec" id="kanalTitle">Dunia yang kamu pedulikan</h2><p>Temukan berita sesuai minat dan kebutuhanmu.</p></div></header>
     <div class="desk-directory">{groups.map(g=><a href={'#desk-'+g.tone} class={'desk-tile '+g.tone}><strong>{g.name}</strong><span>{g.subtitle}</span><small>{g.items.length} kanal →</small></a>)}</div>
@@ -83,7 +79,7 @@ const verdictClass = { HOAKS: 'v-hoaks', FAKTA: 'v-fakta', MENYESATKAN: 'v-sesat
       {latest.length > 0 ? (
         <div class="grid">{latest.map((p) => <PostCard post={p} />)}</div>
       ) : (
-        <p class="empty">Belum ada berita lain. Tulis berita di halaman admin untuk mengisi bagian ini.</p>
+        <p class="empty">Belum ada berita lain. Berita lainnya sedang disiapkan.</p>
       )}
       <div class="more"><a class="btn btn-navy" href="/terbaru/">Lihat Semua Berita</a></div>
     </div>
@@ -111,7 +107,6 @@ const verdictClass = { HOAKS: 'v-hoaks', FAKTA: 'v-fakta', MENYESATKAN: 'v-sesat
     </div>
   )}
 
-  <div class="wrap" id="newsletter"><NewsletterSignup /></div>
   {socials.length > 0 && (
     <div class="wrap">
       <section class="follow" id="ikuti" aria-labelledby="ikutiJudul">

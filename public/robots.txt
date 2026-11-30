@@ -1,5 +1,8 @@
 User-agent: *
 Allow: /
 Disallow: /admin/
+Disallow: /newsroom/
+Disallow: /pasang-iklan/
+Disallow: /newsletter/
 
 Sitemap: https://faktavia.web.id/sitemap-index.xml

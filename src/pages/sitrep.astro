@@ -23,7 +23,7 @@ const insiden = all
     article: e.data.relatedArticle ? `/berita/${e.data.relatedArticle}/` : '',
   }));
 
-const config = { newsroomUrl: import.meta.env.PUBLIC_NEWSROOM_URL || '', newsroomKey: import.meta.env.PUBLIC_NEWSROOM_KEY || '', insiden, cctv: sitrep.cctv, x: sitrep.x, tv: sitrep.tv };
+const config = { newsroomUrl: '', newsroomKey: '', insiden, cctv: sitrep.cctv, x: sitrep.x, tv: sitrep.tv };
 ---
 <BaseLayout
   title="Sitrep Faktavia: Pantauan Situasi Indonesia"
@@ -44,7 +44,7 @@ const config = { newsroomUrl: import.meta.env.PUBLIC_NEWSROOM_URL || '', newsroo
         </div>
       </div>
 
-      <nav class="sr-jump" aria-label="Navigasi pantauan"><a href="#unifiedSituationGlobe">Globe</a><a href="#srAlerts">Situation Alerts</a><a href="#wireList">Wire berita</a><a href="#insidenList">Timeline</a><a href="#socialMonitor">Social Monitor</a><a href="#intelModules">Market</a><a href="#trafficPanel">Lalu lintas</a><a href="#environment">Lingkungan</a><a href="#trendList">Tren</a><button id="srRefresh" type="button">Perbarui data</button></nav><p id="srHealth" class="sr-health" role="status">Memuat status sumber…</p><div class="sr-kpis">
+      <nav class="sr-jump" aria-label="Navigasi pantauan"><a href="#unifiedSituationGlobe">Globe</a><a href="#srAlerts">Situation Alerts</a><a href="#wireList">Wire berita</a><a href="#insidenList">Timeline</a><a href="#socialMonitor">Social Monitor</a><a href="#intelModules">Market</a><a href="#trafficPanel">Lalu lintas</a><a href="#environment">Lingkungan</a><a href="#trendList">Tren</a><button id="srRefresh" type="button">Perbarui data</button></nav><p id="srHealth" class="sr-health" role="status">Memuat status sumber…</p><p class="note">Rilis tahap 1: BMKG, berita dan sumber publik yang tersedia. Integrasi X, NASA FIRMS, SiPongi, radar dan modul redaksi belum diaktifkan. Gunakan tautan resmi sumber untuk informasi terkini.</p><div class="sr-kpis">
         <div class="kpi"><small>Gempa terbaru</small><strong id="kGempa">…</strong><span id="kGempaSub">memuat</span></div>
         <div class="kpi"><small>Peringatan dini cuaca</small><strong id="kCuaca">…</strong><span id="kCuacaSub">memuat</span></div>
         <div class="kpi"><small>Titik panas (±48 jam)</small><strong id="kHot">…</strong><span id="kHotSub">memuat</span></div>

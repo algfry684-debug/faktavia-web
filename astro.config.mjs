@@ -4,6 +4,9 @@ import { validateVercelNewsroom } from './scripts/validate-vercel-newsroom.mjs';
 
 // Cloudflare has its own isolated development checks below.
 if (process.env.CF_PAGES !== '1') validateVercelNewsroom(process.env);
+// Stage 1 release: never embed a newsroom, newsletter, or analytics binding.
+if (process.env.PUBLIC_NEWSROOM_URL || process.env.PUBLIC_NEWSROOM_KEY || process.env.PUBLIC_NEWSLETTER_SIGNUP_ENABLED === 'true' || process.env.PUBLIC_ANALYTICS_ENABLED === 'true') throw new Error('Stage 1 release must not enable backend or tracking');
+if (process.env.CF_PAGES === '1') throw new Error('Stage 1 release is Vercel only');
 
 // This Pages project is reserved for the development branch.
 if (process.env.CF_PAGES === '1') {
@@ -33,5 +36,5 @@ if (process.env.CF_PAGES === '1') {
 export default defineConfig({
   site: 'https://faktavia.web.id',
   trailingSlash: 'always',
-  integrations: [sitemap({ filter: (page) => !/^\/(?:admin|newsroom|cari|tersimpan)(?:\/|$)/.test(new URL(page).pathname) })],
+  integrations: [sitemap({ filter: (page) => !/^\/(?:admin|newsroom|cari|tersimpan|pasang-iklan|newsletter)(?:\/|$)/.test(new URL(page).pathname) })],
 });
