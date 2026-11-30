@@ -31,6 +31,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const imgAbs = new URL(image, Astro.site).href;
 const isPreview = import.meta.env.PUBLIC_VERCEL_ENV === 'preview' || process.env.VERCEL_ENV === 'preview';
 
+const analyticsScript = import.meta.env.PUBLIC_ANALYTICS_SCRIPT || '';
+const analyticsReady = isPreview && import.meta.env.PUBLIC_ANALYTICS_ENABLED === 'true' && /^\/[a-zA-Z0-9_-]+(?:\/[a-zA-Z0-9_-]+)*\/script\.js$/.test(analyticsScript) && !noindex && (Astro.url.pathname==='/' || /^\/(berita|kategori|format|terbaru|newsletter|pasang-iklan)\//.test(Astro.url.pathname));
 const posts = await getPosts();
 const ticker = posts.slice(0, 5);
 const year = new Date().getFullYear();
@@ -91,6 +93,7 @@ const email = situs.email || '';
 </head>
 <body>
   <a class="skip" href="#konten">Lompat ke konten</a>
+  {analyticsReady && <div id="analytics-preference" data-script={analyticsScript} style="padding:10px 16px;border-bottom:1px solid var(--line);font-size:.83rem" hidden><span>Izinkan statistik kunjungan agregat untuk membantu Faktavia berkembang? </span><button id="analytics-allow" type="button">Izinkan</button> <button id="analytics-deny" type="button">Tidak</button> <a href="/kebijakan-privasi/">Privasi</a></div>}
 
   {ticker.length > 0 && (
     <div class="ticker">
@@ -170,7 +173,7 @@ const email = situs.email || '';
             <li><a href="/tentang-kami/">Tentang Kami</a></li>
             <li><a href="/redaksi/">Redaksi</a></li><li><a href="/pasang-iklan/">Pasang Iklan</a></li>
             <li><a href="/pedoman-media-siber/">Pedoman Media Siber</a></li>
-            <li><a href="/kebijakan-privasi/">Kebijakan Privasi</a></li>
+            <li><a href="/kebijakan-privasi/">Kebijakan Privasi</a></li>{analyticsReady && <li><button id="analytics-settings" type="button">Pengaturan statistik</button></li>}
           </ul>
         </div>
         <div>
@@ -204,6 +207,20 @@ const email = situs.email || '';
       document.documentElement.setAttribute('data-theme', next);
       try { localStorage.setItem('faktavia-theme', next); } catch (e) {}
     });
+  </script>
+  <script is:inline>
+    (function(){
+      var panel=document.getElementById('analytics-preference');
+      if(!panel)return;
+      var key='faktavia-analytics-consent-v1',allowed=false,loaded=false;
+      function read(){try{return localStorage.getItem(key)}catch(e){return null}}
+      function save(v){try{localStorage.setItem(key,v)}catch(e){}}
+      function start(){if(loaded||!allowed||navigator.globalPrivacyControl===true||navigator.doNotTrack==='1')return;loaded=true;window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};window.va('beforeSend',function(event){if(!allowed||read()==='no'||navigator.globalPrivacyControl===true||navigator.doNotTrack==='1'||event.type!=='pageview')return null;try{var u=new URL(event.url,location.origin);if(u.origin!==location.origin)return null;u.search='';u.hash='';return Object.assign({},event,{url:u.toString()})}catch(e){return null}});var s=document.createElement('script');s.defer=true;s.src=panel.dataset.script;document.head.append(s)}
+      var pref=read();if(pref==='yes'){allowed=true;start()}else if(pref!=='no'&&navigator.globalPrivacyControl!==true&&navigator.doNotTrack!=='1')panel.hidden=false;
+      document.getElementById('analytics-allow').onclick=function(){if(navigator.globalPrivacyControl===true||navigator.doNotTrack==='1'){panel.hidden=true;return}allowed=true;save('yes');panel.hidden=true;start()};
+      document.getElementById('analytics-deny').onclick=function(){allowed=false;save('no');panel.hidden=true};
+      document.getElementById('analytics-settings').onclick=function(){panel.hidden=false};
+    })();
   </script>
 </body>
 </html>
