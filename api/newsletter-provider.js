@@ -10,17 +10,21 @@ export default async function handler(req,res){
  const bearer=req.headers.authorization;
  if(url!=='https://orxufhuidjlxuimrujns.supabase.co'||!key)return reply(503,{error:'Konfigurasi development belum tersedia'});
  if(typeof bearer!=='string'||!/^Bearer [A-Za-z0-9._-]+$/.test(bearer)||bearer.length>8192)return reply(401,{error:'Masuk Newsroom terlebih dahulu'});
+ let stage = 'Verifikasi sesi Supabase';
  try{
  const headers={apikey:key,Authorization:bearer};
  const auth=await fetch(url+'/auth/v1/user',{headers,signal:AbortSignal.timeout(5000)});
  if(!auth.ok)return reply(401,{error:'Sesi tidak valid'});
  const user=await auth.json();if(!user.id)return reply(401,{error:'Sesi tidak valid'});
+ stage = 'Pemeriksaan peran staf Supabase';
  const roles=await fetch(url+'/rest/v1/staff_roles?select=role&user_id=eq.'+encodeURIComponent(user.id),{headers,signal:AbortSignal.timeout(5000)});
  if(!roles.ok)return reply(403,{error:'Akses staf tidak tersedia'});
  const list=await roles.json();if(!Array.isArray(list)||!list.some(x=>['admin','editor'].includes(x.role)))return reply(403,{error:'Akses Newsletter Desk diperlukan'});
  const secret=env.SENDER_API_TOKEN?.trim();
  if(!secret)return reply(200,{provider:'Sender.net',state:'not_configured',sendingEnabled:false});
+ stage = 'Pemeriksaan grup Sender.net';
  if(req.method==='POST'){
+ stage = 'Pemeriksaan edisi dan draf';
  if(!list.some(x=>x.role==='admin'))return reply(403,{error:'Hanya admin dapat membuat draf di Sender'});
  let body=req.body;if(typeof body==='string'){try{body=JSON.parse(body)}catch{return reply(400,{error:'JSON tidak valid'})}}
  if(body?.confirmDraft!==true||typeof body.editionId!=='string'||!(/^[a-f0-9-]{36}$/i.test(body.editionId)))return reply(400,{error:'Pilih edisi yang sudah direview dan konfirmasi pembuatan draf'});
@@ -43,17 +47,23 @@ export default async function handler(req,res){
  if(!data.links?.next&&!data.has_more_resources)break;
  if(page===5)return reply(409,{error:'Daftar kampanye terlalu panjang untuk pemeriksaan duplikasi otomatis.'});
  }
+ stage = 'Pembuatan draf Sender.net';
  const created=await fetch('https://api.sender.net/v2/campaigns',{method:'POST',headers:providerHeaders,redirect:'error',signal:AbortSignal.timeout(8000),body:JSON.stringify({title,subject:edition.subject,from:'Faktavia',reply_to:'newsletter@faktavia.web.id',preheader:edition.preheader,content_type:'html',content,groups:[],segments:[],google_analytics:0,auto_followup_active:false})});
  if(!created.ok)return reply(502,{error:'Sender menolak pembuatan draf (HTTP '+created.status+'). Periksa dashboard; jangan mencoba ulang otomatis.'});
  const result=await created.json(),draft=result.data;
  if(!draft||draft.status!=='DRAFT'||typeof draft.id!=='string')return reply(502,{error:'Status draf tidak dapat dipastikan. Periksa dashboard Sender sebelum mencoba ulang.'});
  return reply(201,{provider:'Sender.net',state:'draft_created',campaignId:draft.id,sendingEnabled:false});
  }
- const upstream=await fetch('https://api.sender.net/v2/groups?limit=50',{headers:{Authorization:'Bearer '+secret,Accept:'application/json'},signal:AbortSignal.timeout(8000),redirect:'error'});
+ const upstream=await fetch('https://api.sender.net/v2/groups?limit=50',{headers:{Authorization:'Bearer '+secret,Accept:'application/json'},signal:AbortSignal.timeout(10000),redirect:'manual'});
+ if(upstream.status>=300&&upstream.status<400)return reply(502,{error:'Sender.net mengalihkan permintaan API (HTTP '+upstream.status+'). Periksa akses token development.',sendingEnabled:false});
  if(!upstream.ok)return reply(upstream.status===429?429:502,{error:upstream.status===401||upstream.status===403?'Token Sender tidak valid atau tidak memiliki izin':'Sender belum dapat dihubungi',sendingEnabled:false});
  const result=await upstream.json();
  if(!Array.isArray(result.data))return reply(502,{error:'Format respons Sender tidak dikenali',sendingEnabled:false});
  const groups=result.data.slice(0,50).map(g=>({title:String(g.title||'Grup').slice(0,150),active:Number.isSafeInteger(g.active_subscribers)?g.active_subscribers:null,unsubscribed:Number.isSafeInteger(g.unsubscribed_count)?g.unsubscribed_count:null,bounced:Number.isSafeInteger(g.bounced_count)?g.bounced_count:null}));
  return reply(200,{provider:'Sender.net',state:'connected',groups,partial:Boolean(result.links?.next||result.has_more_resources),sendingEnabled:false});
- }catch{return reply(503,{error:'Koneksi belum tersedia atau waktu permintaan habis',sendingEnabled:false})}
+ }catch(error){
+   const timedOut = error?.name === 'TimeoutError' || error?.name === 'AbortError';
+   const reason = timedOut ? 'waktu permintaan habis' : error instanceof SyntaxError ? 'respons layanan tidak berupa JSON yang valid' : 'koneksi atau respons layanan bermasalah';
+   return reply(timedOut ? 504 : 502,{error:stage+' gagal — '+reason+'.',sendingEnabled:false});
+ }
 }
