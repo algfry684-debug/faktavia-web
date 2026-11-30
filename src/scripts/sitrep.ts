@@ -1,4 +1,5 @@
 import {SituationGlobe,GlobeLayer,GlobeMarker} from './unified-globe';
+import {airports,ports,regionalCameras} from '../data/transport.mjs';
 
 /* ================= Data & helper ================= */
 type Insiden = {
@@ -170,6 +171,38 @@ hotCb.addEventListener('change', () => (hotCb.checked ? lyHot.addTo(map) : map.r
 const clusterCb=$<HTMLInputElement>('lyCluster'),heatCb=$<HTMLInputElement>('lyHeat');
 const updateDisaster=()=>map.tactical?.setDisaster(clusterCb.checked,heatCb.checked);
 clusterCb.onchange=updateDisaster;heatCb.onchange=()=>{if(heatCb.checked){const inc=$<HTMLInputElement>('lyInsiden');if(!inc.checked){inc.checked=true;inc.dispatchEvent(new Event('change'))}}updateDisaster()};
+const transportAirport=new GlobeLayer('airport'),transportPort=new GlobeLayer('port'),transportCamera=new GlobeLayer('camera');
+const airportCb=$<HTMLInputElement>('lyAirport'),portCb=$<HTMLInputElement>('lyPort'),cameraCb=$<HTMLInputElement>('lyCamera');
+type Metar={icao:string;observedAt:number;tempC:number|null;windKt:number|null;windFromDeg:number|null;flightCategory:string|null;raw:string|null};
+let metarRows:Metar[]=[],metarBusy=false,metarNext=0;
+function transportMarker(layer:GlobeLayer,point:[number,number],color:string,pop:HTMLElement){
+ new GlobeMarker(point,{radius:7,color:'#f0f6f7',weight:1,fillColor:color,fillOpacity:.95}).bindPopup(pop).addTo(layer);
+}
+function drawAirports(){
+ transportAirport.clearLayers();
+ for(const a of airports){
+  const pop=h('div');pop.append(h('strong','',a.code+' · '+a.name),h('p','','Bandara publik · lokasi referensi tetap'),h('small','',a.icao+' · bukan posisi pesawat'));
+  const v=metarRows.find(r=>r.icao===a.icao&&Date.now()-r.observedAt<=3*3600000);
+  if(v){pop.append(h('p','','METAR '+fmt(v.observedAt)+' WIB · '+(v.tempC==null?'Suhu n/a':v.tempC+' °C')+' · '+(v.windKt==null?'Angin n/a':v.windKt+' kt')+(v.windFromDeg==null?'':' dari '+v.windFromDeg+'°')),h('p','',v.flightCategory?'Kategori laporan: '+v.flightCategory:'Kategori laporan tidak tersedia'));if(v.raw)pop.append(h('small','',v.raw));pop.append(h('p','','Sumber: NOAA AWC · bukan panduan penerbangan'))}
+  else pop.append(h('p','','Laporan METAR terkini belum tersedia.'));
+  pop.append(link('Referensi bandara',a.source));transportMarker(transportAirport,[a.lat,a.lon],'#41bdd8',pop);
+ }
+}
+drawAirports();
+for(const a of ports){const pop=h('div');pop.append(h('strong','',a.name),h('p','','Lokasi referensi pelabuhan · bukan posisi kapal'),link('Informasi Pelindo',a.source),h('br'),link('Jadwal PELNI','https://pelni.co.id/index.php/reservasi-tiket'));transportMarker(transportPort,[a.lat,a.lon],'#aa9af0',pop)}
+for(const a of regionalCameras){const pop=h('div');pop.append(h('strong','',a.name),h('p','','Penanda wilayah layanan, bukan lokasi fisik kamera.'),link('Buka kanal CCTV resmi',a.source));transportMarker(transportCamera,[a.lat,a.lon],'#69c7a2',pop)}
+async function loadMetar(){
+ if(!airportCb.checked||metarBusy||Date.now()<metarNext)return;
+ metarBusy=true;metarNext=Date.now()+600000;$('transportStatus').textContent='Memuat METAR untuk 8 bandara…';
+ try{const j=await getJson('/api/environment-monitor?kind=metar');if(j.source!=='NOAA Aviation Weather Center'||!Array.isArray(j.items))throw Error('Invalid response');
+  metarRows=j.items.filter((r:Metar)=>airports.some(a=>a.icao===r.icao)&&Number.isFinite(r.observedAt)&&r.observedAt<=Date.now()+300000&&Date.now()-r.observedAt<=10800000);
+  drawAirports();$('transportStatus').textContent=metarRows.length+'/8 bandara dengan laporan METAR terbaru · NOAA AWC · bukan pelacakan penerbangan';
+ }catch{drawAirports();$('transportStatus').textContent='METAR belum tersedia · lokasi bandara tetap tampil; periksa waktu pada laporan terakhir jika ada.'}
+ finally{metarBusy=false}
+}
+bindLayer('lyAirport',transportAirport);bindLayer('lyPort',transportPort);bindLayer('lyCamera',transportCamera);
+airportCb.addEventListener('change',()=>{if(airportCb.checked)void loadMetar()});
+$('transportRefresh').onclick=()=>{if(!airportCb.checked){airportCb.checked=true;airportCb.dispatchEvent(new Event('change'))}else void loadMetar()};
 const windCb=$<HTMLInputElement>('lyWind');
 windCb.onchange=()=>map.tactical?.setWind(windCb.checked);
 function chooseMapMode(mode:'2d'|'3d'){
@@ -186,7 +219,7 @@ function chooseMapMode(mode:'2d'|'3d'){
 $('mode2d').onclick=()=>chooseMapMode('2d');$('mode3d').onclick=()=>chooseMapMode('3d');chooseMapMode('2d');
 
 // Persist only visual preferences, never credentials or historical observation dates.
-const prefIds=['lyInsiden','lyGempa','lyCluster','lyHeat','lyHot','lySipongi','hotSensor','sipongiConfidence','lyAir','lyGrid','lyBoundary','lySat','globeOpacity','globeSatProduct'];
+const prefIds=['lyInsiden','lyGempa','lyCluster','lyHeat','lyAirport','lyPort','lyCamera','lyHot','lySipongi','hotSensor','sipongiConfidence','lyAir','lyGrid','lyBoundary','lySat','globeOpacity','globeSatProduct'];
 const prefKey='faktavia-sitrep-globe-v1';
 function saveGlobePrefs(){try{const prefs:Record<string,string|boolean>={};for(const id of prefIds){const e=$<HTMLInputElement|HTMLSelectElement>(id);if(e)prefs[id]=e instanceof HTMLInputElement&&e.type==='checkbox'?e.checked:e.value}localStorage.setItem(prefKey,JSON.stringify(prefs))}catch{}}
 const prefDefaults=new Map(prefIds.map(id=>{const e=$<HTMLInputElement|HTMLSelectElement>(id);return [id,e instanceof HTMLInputElement&&e.type==='checkbox'?e.checked:e.value] as const}));

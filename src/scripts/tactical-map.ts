@@ -48,7 +48,7 @@ export class TacticalMap {
   for(const [source,entry] of this.layers)if(!active.has(source)){entry.group.remove();this.layers.delete(source)}
   for(const source of active){
    const incident=source.key==='insiden',canCluster=incident&&this.clusterOn&&zoom<=9;
-   const zKey=incident?(canCluster?zoom:-1):-1;
+   const zKey=incident?(canCluster?zoom:-1):source.key==='airport'?Number(zoom>=6):-1;
    const old=this.layers.get(source);
    const markers=source.markers.filter(m=>validPoint(m.point));
    total+=markers.length;
@@ -70,7 +70,16 @@ export class TacticalMap {
      },{maxWidth:330});
      continue;
     }
-    const marker=bucket.members[0],hot=source.key==='hotspot'||source.key==='sipongi',quake=source.key==='gempa',color=marker.style.fillColor||marker.style.color||'#eebd54';
+    const marker=bucket.members[0];
+    if(['airport','port','camera'].includes(source.key)){
+     const label=document.createElement('span');label.textContent=source.key==='airport'?'✈':source.key==='port'?'⚓':'▣';label.className='transport-icon-'+source.key;
+     const name=marker.popup?.querySelector('strong')?.textContent||'Referensi transportasi';
+     const pin=L.marker(marker.point,{icon:L.divIcon({className:'tactical-transport-icon',html:label,iconSize:[26,26],iconAnchor:[13,13]}),title:name,alt:name,keyboard:true}).addTo(group);
+     if(marker.popup)pin.bindPopup(()=>marker.popup!.cloneNode(true) as HTMLElement,{maxWidth:330});
+     if(source.key==='airport'){const code=name.split(' · ')[0];const tip=document.createElement('span');tip.textContent=code;pin.bindTooltip(tip,{direction:'right',offset:[12,0],className:'tactical-airport-label',permanent:zoom>=6})}
+     continue;
+    }
+    const hot=source.key==='hotspot'||source.key==='sipongi',quake=source.key==='gempa',color=marker.style.fillColor||marker.style.color||'#eebd54';
     if(quake){for(const r of [marker.style.radius+6,marker.style.radius+13])L.circleMarker(marker.point,{renderer:this.canvas,radius:r,color:'#ff8375',weight:1,opacity:r>marker.style.radius+10?.4:.7,fill:false,interactive:false}).addTo(group)}
     const dot=L.circleMarker(marker.point,{renderer:this.canvas,radius:hot?3.2:Math.max(4,Math.min(12,marker.style.radius)),color:hot?'#ffd28a':marker.style.color||'#eee',weight:hot?.7:marker.style.weight===0?0:1.2,fillColor:hot?'#ffad43':color,fillOpacity:hot?.94:marker.style.fillOpacity??.9}).addTo(group);
     if(marker.popup)dot.bindPopup(()=>marker.popup!.cloneNode(true) as HTMLElement,{maxWidth:330});
