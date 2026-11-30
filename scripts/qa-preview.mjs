@@ -1,9 +1,9 @@
-// Read-only smoke checks against a Faktavia Vercel preview.
+// Read-only smoke checks against a Faktavia preview.
 import assert from 'node:assert/strict';
 const raw=process.argv[2];
 if(!raw){console.error('Usage: node scripts/qa-preview.mjs https://<preview>.vercel.app');process.exit(2)}
 const base=new URL(raw);
-if(base.protocol!=='https:'||!/^faktavia-[a-z0-9-]+-faktavia\.vercel\.app$/.test(base.hostname)||base.username||base.password||base.port||base.search||base.hash)throw Error('Use an explicit Faktavia preview deployment URL');
+if(base.protocol!=='https:'||!/^(?:(?:[a-z0-9-]+\.)?faktavia-preview\.pages\.dev|faktavia-[a-z0-9-]+-faktavia\.vercel\.app)$/.test(base.hostname)||base.username||base.password||base.port||base.search||base.hash)throw Error('Use an explicit Faktavia preview deployment URL');
 let failed=0;
 async function check(name,fn){try{await fn();console.log('PASS '+name)}catch{failed++;console.error('FAIL '+name)}}
 async function get(path,status=200){const r=await fetch(new URL(path,base),{redirect:'error',signal:AbortSignal.timeout(20000)});assert.equal(r.status,status);return r.text()}
