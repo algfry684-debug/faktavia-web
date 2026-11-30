@@ -31,7 +31,7 @@ export class TacticalMap {
   this.street.on('tileerror',()=>{this.status.textContent='Peta dasar sebagian gagal dimuat · titik tetap tersedia'});
   this.street.on('load',()=>{if(!this.satellite)this.status.textContent='Peta dasar · OpenStreetMap'});
   this.map.on('moveend',()=>{const c=this.map.getCenter();this.onMove([c.lat,c.lng],this.map.getZoom())});
-  this.density=new TacticalDensity(this.map,root);
+  this.density=new TacticalDensity(this.map);
   this.wind=new TacticalWind(this.map,root);
   this.map.on('zoomend',()=>this.sync(this.activeLayers));
   this.onStatus('Peta 2D · geser atau gunakan tombol zoom');

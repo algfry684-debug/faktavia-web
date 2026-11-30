@@ -8,8 +8,8 @@ export class TacticalDensity{
  private sprites=new Map<string,HTMLCanvasElement>();
  private active=new Set<GlobeLayer>();
  private heat=false;private moving=false;private frame=0;
- constructor(private map:L.Map,root:HTMLElement){
-  this.cv.className='tactical-density';this.cv.setAttribute('aria-hidden','true');root.append(this.cv);
+ constructor(private map:L.Map){
+  this.cv.className='tactical-density';this.cv.setAttribute('aria-hidden','true');const pane=map.createPane('tacticalDensity');pane.style.zIndex='350';pane.style.pointerEvents='none';pane.append(this.cv);
   map.on('movestart zoomstart',this.pause);map.on('moveend zoomend resize',this.resume);
  }
  private pause=()=>{this.moving=true;cancelAnimationFrame(this.frame);this.frame=0;this.cv.hidden=true};
@@ -28,7 +28,7 @@ export class TacticalDensity{
  private draw(){
   if(this.moving||!this.ctx)return;
   const s=this.map.getSize(),w=s.x,h=s.y;if(w<1||h<1)return;
-  this.cv.width=w;this.cv.height=h;this.cv.hidden=false;const c=this.ctx;c.clearRect(0,0,w,h);
+  const origin=this.map.containerPointToLayerPoint([0,0]);this.cv.style.left=origin.x+'px';this.cv.style.top=origin.y+'px';this.cv.width=w;this.cv.height=h;this.cv.style.width=w+'px';this.cv.style.height=h+'px';this.cv.hidden=false;const c=this.ctx;c.clearRect(0,0,w,h);
   // Draw only visible source points; these are pixel symbols, not geographic impact radii.
   for(const layer of this.active){
    const kind=layer.key==='insiden'&&this.heat?'heat':layer.key==='hotspot'||layer.key==='sipongi'?'fire':layer.key==='gempa'?'quake':null;

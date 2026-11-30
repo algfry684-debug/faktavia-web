@@ -19,7 +19,7 @@
 
 #tacticalMap .tactical-wind{position:absolute;inset:0;width:100%;height:100%;z-index:450;pointer-events:none;max-height:none;object-fit:fill}#tacticalMap .tactical-wind[hidden]{display:none!important}#windReadout{background:#0b1923;color:#b8d5df;padding:8px 14px;font-size:.75rem;line-height:1.5}#windReadout p{margin:0}#windReadout a{color:#eacb83}#windReadout[hidden]{display:none!important}
 
-#tacticalMap .tactical-density{position:absolute;inset:0;width:100%;height:100%;z-index:350;pointer-events:none;max-height:none;object-fit:fill}
+#tacticalMap .tactical-density{position:absolute;pointer-events:none;max-height:none;object-fit:fill}
 #tacticalMap .tactical-density[hidden]{display:none!important}
 #tacticalMap .tactical-cluster{display:grid;place-items:center;background:#e0b64e;color:#14212a;border:2px solid #ffe5a1;border-radius:50%;box-shadow:0 0 0 4px #e0b64338,0 2px 7px #0009;font:800 12px/1 system-ui}
 #tacticalMap .tactical-cluster-list{padding-left:15px;margin:10px 0;max-height:185px;overflow:auto}
