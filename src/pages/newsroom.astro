@@ -101,7 +101,7 @@ async function pushPublication(record,action,button){
  if(!token||!['admin','editor'].includes(role))return;
  if(!confirm(action==='archive'?'Tarik artikel dari build preview? Salinan dan foto lama tetap ada di riwayat Git.':action==='adopt'?'Adopsi slug artikel lama ke Newsroom dan perbarui build preview? Periksa isi, sumber, foto dan kredit.':'Kirim artikel dan cover yang telah disetujui ke repository preview? Foto menjadi publik. Pastikan hak publikasi dan kredit.'))return;
  const session=token;button.disabled=true;$('publishResult').textContent='Mengirim publikasi…';
- try{const res=await fetch('/api/newsroom-publish',{method:'POST',headers:{Authorization:'Bearer '+session,'Content-Type':'application/json'},body:JSON.stringify({id:record.id,updatedAt:record.updated_at,action,confirm:true}),signal:AbortSignal.timeout(60000)});const j=await res.json();if(token!==session)return;if(!res.ok)throw Error(j.error||'Publikasi gagal');$('publishResult').textContent=j.message+' · commit '+j.commit.slice(0,7)+' · '+j.path;status('Git preview diperbarui; belum ada bukti tayang.')}
+ try{const res=await fetch('/api/newsroom-ai?kind=publish',{method:'POST',headers:{Authorization:'Bearer '+session,'Content-Type':'application/json'},body:JSON.stringify({id:record.id,updatedAt:record.updated_at,action,confirm:true}),signal:AbortSignal.timeout(60000)});const j=await res.json();if(token!==session)return;if(!res.ok)throw Error(j.error||'Publikasi gagal');$('publishResult').textContent=j.message+' · commit '+j.commit.slice(0,7)+' · '+j.path;status('Git preview diperbarui; belum ada bukti tayang.')}
  catch(e){if(token===session)$('publishResult').textContent=e.message+' · Status CMS tidak sama dengan status portal.'}
  finally{button.disabled=false}
 }

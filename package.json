@@ -5,8 +5,9 @@
   "private": true,
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview"
+    "build": "npm run test:newsroom && astro build",
+    "preview": "astro preview",
+    "test:newsroom": "node scripts/test-newsroom-v4.mjs"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.19",

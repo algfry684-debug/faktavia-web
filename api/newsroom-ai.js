@@ -7,6 +7,7 @@ const tasks={
  social:'Usulkan caption Instagram, Threads, dan X serta outline carousel 5 slide. Pertahankan konteks dan atribusi, tanpa membuat klaim baru atau propaganda. Jangan mempublikasikan.'
 };
 export default async function handler(req,res){
+ if(req.query?.kind==='publish'){const {default:publish}=await import('./_newsroom-publish.js');return publish(req,res)}
  const env = req.runtimeEnv ?? process.env;
  const reply=(status,data)=>send(res,status,data,'no-store');
  if(req.method!=='POST')return reply(405,{error:'Method not allowed'});
