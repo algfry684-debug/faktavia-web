@@ -33,3 +33,7 @@ Preview 5cc6afe18f6483dd9c4e4e8ab0d00a190e4404aa, READY. Direct HTTP checks: hom
 Run node scripts/qa-preview.mjs <preview-host-url> against an accessible preview.
 If deployment protection blocks access, use authorized Vercel tooling; never disable protection just for testing.
 The script does not log response bodies, tokens or private material and does not send mutations.
+
+## Deferred final review checklist
+- [ ] Remind owner to set up Sender.net (chosen, postponed), verify free plan and sender DNS, complete double opt-in, unsubscribe, privacy and delivery tests before enabling real newsletter signup.
+- [ ] Analytics: select provider and verify current pricing/privacy, review actual production privacy policy, activate measurement only after approval. Audience Intelligence provides real static build inventory and local aggregate CSV analysis; no visitor tracking yet.
