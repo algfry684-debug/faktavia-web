@@ -1,0 +1,18 @@
+import assert from 'node:assert/strict';
+import { validateVercelNewsroom as check } from './validate-vercel-newsroom.mjs';
+const dev='orxufhuidjlxuimrujns', prod='testproductionref';
+const url=ref=>'https://'+ref+'.supabase.co';
+const jwt=(ref,role)=>'fixture.'+Buffer.from(JSON.stringify({ref,role})).toString('base64url')+'.fixture';
+const env=(target,ref,key)=>({VERCEL_ENV:target,PUBLIC_NEWSROOM_URL:url(ref),PUBLIC_NEWSROOM_KEY:key});
+assert.doesNotThrow(()=>check(env('preview',dev,'sb_publishable_fixture')));
+assert.doesNotThrow(()=>check(env('preview',dev,jwt(dev,'anon'))));
+assert.doesNotThrow(()=>check(env('production',prod,jwt(prod,'anon'))));
+assert.throws(()=>check(env('production',dev,'sb_publishable_fixture')));
+assert.throws(()=>check(env('preview',dev,jwt(dev,'service_role'))));
+assert.throws(()=>check(env('preview',dev,jwt(prod,'anon'))));
+assert.throws(()=>check(env('preview',dev,'sb_secret_fixture')));
+assert.throws(()=>check(env('preview',dev,'')));
+assert.throws(()=>check({...env('preview',dev,'sb_publishable_fixture'),PUBLIC_NEWSROOM_URL:'https://example.com'}));
+assert.doesNotThrow(()=>check({VERCEL_ENV:'preview'}));
+assert.doesNotThrow(()=>check({VERCEL_ENV:'development',PUBLIC_NEWSROOM_URL:'http://127.0.0.1:54321'}));
+console.log('11 build guard fixtures passed');

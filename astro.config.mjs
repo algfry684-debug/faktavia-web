@@ -1,5 +1,9 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import { validateVercelNewsroom } from './scripts/validate-vercel-newsroom.mjs';
+
+// Cloudflare has its own isolated development checks below.
+if (process.env.CF_PAGES !== '1') validateVercelNewsroom(process.env);
 
 // This Pages project is reserved for the development branch.
 if (process.env.CF_PAGES === '1') {
