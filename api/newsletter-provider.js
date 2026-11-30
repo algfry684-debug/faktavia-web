@@ -1,11 +1,12 @@
 import {send} from './_lib.js';
 // Preview-only: aggregated group counts and explicitly requested reviewed campaign drafts. Never sends.
 export default async function handler(req,res){
+ const env = req.runtimeEnv ?? process.env;
  const reply=(status,data)=>send(res,status,data,'no-store');
  if(!['GET','POST'].includes(req.method))return reply(405,{error:'Method not allowed'});
- if(process.env.VERCEL_ENV!=='preview')return reply(404,{error:'Preview only'});
- const url=process.env.PUBLIC_NEWSROOM_URL?.replace(/\/$/,'');
- const key=process.env.PUBLIC_NEWSROOM_KEY;
+ if(env.VERCEL_ENV!=='preview')return reply(404,{error:'Preview only'});
+ const url=env.PUBLIC_NEWSROOM_URL?.replace(/\/$/,'');
+ const key=env.PUBLIC_NEWSROOM_KEY;
  const bearer=req.headers.authorization;
  if(url!=='https://orxufhuidjlxuimrujns.supabase.co'||!key)return reply(503,{error:'Konfigurasi development belum tersedia'});
  if(typeof bearer!=='string'||!/^Bearer [A-Za-z0-9._-]+$/.test(bearer)||bearer.length>8192)return reply(401,{error:'Masuk Newsroom terlebih dahulu'});
@@ -17,7 +18,7 @@ export default async function handler(req,res){
  const roles=await fetch(url+'/rest/v1/staff_roles?select=role&user_id=eq.'+encodeURIComponent(user.id),{headers,signal:AbortSignal.timeout(5000)});
  if(!roles.ok)return reply(403,{error:'Akses staf tidak tersedia'});
  const list=await roles.json();if(!Array.isArray(list)||!list.some(x=>['admin','editor'].includes(x.role)))return reply(403,{error:'Akses Newsletter Desk diperlukan'});
- const secret=process.env.SENDER_API_TOKEN?.trim();
+ const secret=env.SENDER_API_TOKEN?.trim();
  if(!secret)return reply(200,{provider:'Sender.net',state:'not_configured',sendingEnabled:false});
  if(req.method==='POST'){
  if(!list.some(x=>x.role==='admin'))return reply(403,{error:'Hanya admin dapat membuat draf di Sender'});

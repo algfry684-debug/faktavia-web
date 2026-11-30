@@ -7,11 +7,12 @@ const tasks={
  social:'Usulkan caption Instagram, Threads, dan X serta outline carousel 5 slide. Pertahankan konteks dan atribusi, tanpa membuat klaim baru atau propaganda. Jangan mempublikasikan.'
 };
 export default async function handler(req,res){
+ const env = req.runtimeEnv ?? process.env;
  const reply=(status,data)=>send(res,status,data,'no-store');
  if(req.method!=='POST')return reply(405,{error:'Method not allowed'});
- if(process.env.VERCEL_ENV!=='preview')return reply(404,{error:'Preview only'});
- const url=process.env.PUBLIC_NEWSROOM_URL?.replace(/\/$/,'');
- const key=process.env.PUBLIC_NEWSROOM_KEY;
+ if(env.VERCEL_ENV!=='preview')return reply(404,{error:'Preview only'});
+ const url=env.PUBLIC_NEWSROOM_URL?.replace(/\/$/,'');
+ const key=env.PUBLIC_NEWSROOM_KEY;
  const bearer=req.headers.authorization;
  if(!url||url!=='https://orxufhuidjlxuimrujns.supabase.co'||!key)return reply(503,{error:'Konfigurasi development belum tersedia'});
  if(typeof bearer!=='string'||!/^Bearer [A-Za-z0-9._-]+$/.test(bearer)||bearer.length>8192)return reply(401,{error:'Masuk Newsroom terlebih dahulu'});
@@ -23,8 +24,8 @@ export default async function handler(req,res){
  const roles=await fetch(url+'/rest/v1/staff_roles?select=role&user_id=eq.'+encodeURIComponent(user.id),{headers,signal:AbortSignal.timeout(6000)});
  if(!roles.ok)return reply(403,{error:'Akses staf tidak tersedia'});
  const list=await roles.json();if(!Array.isArray(list)||!list.some(x=>['admin','editor','reporter'].includes(x.role)))return reply(403,{error:'Akses editorial diperlukan'});
- const model=process.env.AI_NEWSROOM_MODEL,secret=process.env.AI_GATEWAY_API_KEY||process.env.VERCEL_OIDC_TOKEN;
- if(process.env.AI_NEWSROOM_ENABLED!=='true'||model!=='nvidia/nemotron-3.5-lightning-free'||!secret)return reply(503,{error:'AI belum diaktifkan. Admin perlu mengatur model, akses gateway dan batas biaya preview.'});
+ const model=env.AI_NEWSROOM_MODEL,secret=env.AI_GATEWAY_API_KEY||env.VERCEL_OIDC_TOKEN;
+ if(env.AI_NEWSROOM_ENABLED!=='true'||model!=='nvidia/nemotron-3.5-lightning-free'||!secret)return reply(503,{error:'AI belum diaktifkan. Admin perlu mengatur model, akses gateway dan batas biaya preview.'});
  let body=req.body;if(typeof body==='string'){try{body=JSON.parse(body)}catch{return reply(400,{error:'JSON tidak valid'})}}
  const task=body?.task,material=body?.material;
  if(body?.publicMaterialConsent!==true)return reply(400,{error:'Konfirmasi bahwa bahan publik dan tidak rahasia diperlukan'});

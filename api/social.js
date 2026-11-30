@@ -20,16 +20,17 @@ async function bluesky(q){
  const posts=normalizeBsky(results.flatMap(r=>r.status==='fulfilled'?r.value:[])).filter(p=>!keywords[q]||keywords[q].test(p.text));return {posts,mode:'curated'};
  }
 }
-async function x(q){
+async function x(q,env){
  const u=new URL('https://api.x.com/2/tweets/search/recent');u.searchParams.set('query',q+' lang:id -is:retweet');u.searchParams.set('max_results','20');u.searchParams.set('tweet.fields','created_at,author_id,public_metrics,possibly_sensitive');u.searchParams.set('expansions','author_id');u.searchParams.set('user.fields','name,username,profile_image_url');
- const j=await json(u,process.env.SITREP_X_BEARER);const users=new Map((j.includes?.users||[]).map(a=>[a.id,a]));
+ const j=await json(u,env.SITREP_X_BEARER);const users=new Map((j.includes?.users||[]).map(a=>[a.id,a]));
  return (j.data||[]).filter(p=>!p.possibly_sensitive&&/^\d+$/.test(p.id)).map(p=>{const a=users.get(p.author_id)||{};return {platform:'X',id:p.id,name:text(a.name||a.username),handle:text(a.username),avatar:https(a.profile_image_url),text:text(p.text),t:date(p.created_at),url:'https://x.com/i/web/status/'+p.id,likes:p.public_metrics?.like_count,reposts:p.public_metrics?.retweet_count,replies:p.public_metrics?.reply_count,images:[]}});
 }
 export default async function handler(req,res){
+ const env = req.runtimeEnv ?? process.env;
  if(req.method!=='GET')return send(res,405,{error:'Method not allowed'});
  const topic=typeof req.query?.topic==='string'?req.query.topic:'nasional';if(!Object.hasOwn(TOPICS,topic))return send(res,400,{error:'Unknown topic'});
- const q=TOPICS[topic], useOsint=osintEnabled();
- const providers=[['Bluesky',true,bluesky],['X',useOsint||(process.env.SITREP_X_ENABLED==='true'&&!!process.env.SITREP_X_BEARER),useOsint?q=>osintFeed('X',q):x]];
+ const q=TOPICS[topic], useOsint=osintEnabled(env);
+ const providers=[['Bluesky',true,bluesky],['X',useOsint||(env.SITREP_X_ENABLED==='true'&&!!env.SITREP_X_BEARER),useOsint?q=>osintFeed('X',q,env):q=>x(q,env)]];
  const results=await Promise.all(providers.map(async ([platform,enabled,fn])=>{if(!enabled)return {platform,status:'not_configured',posts:[]};try{return {platform,status:'ok',...await (async()=>{const result=await fn(q);return Array.isArray(result)?{posts:result,mode:'search'}:result})()}}catch(e){return {platform,status:e.status===429?'rate_limited':'unavailable',posts:[]}}}));
  const seen=new Set(),authors=new Map(),posts=results.flatMap(r=>r.posts).sort((a,b)=>(b.t||0)-(a.t||0)).filter(p=>{const key=p.platform+':'+p.id,author=p.platform+':'+p.handle;if(seen.has(key)||(authors.get(author)||0)>=4)return false;seen.add(key);authors.set(author,(authors.get(author)||0)+1);return true}).slice(0,60);
  send(res,200,{topic,fetchedAt:Date.now(),sources:results.map(({platform,status,posts,mode,diagnostics})=>({platform,status,count:posts.length,mode,...(diagnostics?{diagnostics}:{})})),posts},useOsint?'private, no-store':'public, s-maxage=300, stale-while-revalidate=300');

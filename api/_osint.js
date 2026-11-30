@@ -12,13 +12,13 @@ const TOPIC_WORDS={
 const str=(v,n=6000)=>typeof v==='string'?v.slice(0,n):'';
 const https=(s,hosts)=>{try{const u=new URL(s);if(u.protocol!=='https:'||u.username||u.password||u.port)return '';if(hosts&&!hosts.includes(u.hostname))return '';return u.href}catch{return ''}};
 const number=v=>typeof v==='number'&&Number.isFinite(v)&&v>=0?v:undefined;
-export function osintEnabled(){return process.env.VERCEL_ENV==='preview'&&process.env.SITREP_OSINT_ENABLED==='true'&&!!process.env.SITREP_OSINT_URL&&!!process.env.SITREP_OSINT_TOKEN}
-export async function osintFeed(platform,q){
- if(!osintEnabled())throw new Error('OSINT not configured');
- const root=new URL(process.env.SITREP_OSINT_URL);
+export function osintEnabled(env){return env.VERCEL_ENV==='preview'&&env.SITREP_OSINT_ENABLED==='true'&&!!env.SITREP_OSINT_URL&&!!env.SITREP_OSINT_TOKEN}
+export async function osintFeed(platform,q,env){
+ if(!osintEnabled(env))throw new Error('OSINT not configured');
+ const root=new URL(env.SITREP_OSINT_URL);
  if(root.protocol!=='https:'||root.username||root.password||root.port||root.pathname!=='/'||root.search||root.hash)throw new Error('Invalid OSINT origin');
  const endpoint=platform==='X'?'/api/x':'/api/threads';
- const res=await fetch(new URL(endpoint,root),{headers:{Accept:'application/json','x-sitrep-token':process.env.SITREP_OSINT_TOKEN},redirect:'error',signal:AbortSignal.timeout(12000)});
+ const res=await fetch(new URL(endpoint,root),{headers:{Accept:'application/json','x-sitrep-token':env.SITREP_OSINT_TOKEN},redirect:'error',signal:AbortSignal.timeout(12000)});
  if(!res.ok)throw Object.assign(new Error('OSINT upstream failed'),{status:res.status});
  const data=await res.json();
  if(!Array.isArray(data.posts))throw new Error('OSINT snapshot unavailable');

@@ -30,7 +30,7 @@ function error(status, message) {
   return Response.json({ error: message }, { status, headers: { 'Cache-Control': 'no-store' } });
 }
 
-export async function onRequest({ request, params }) {
+export async function onRequest({ request, params, env }) {
   const handler = handlers.get(params.endpoint);
   if (!handler) return error(404, 'Unknown endpoint');
 
@@ -73,7 +73,11 @@ export async function onRequest({ request, params }) {
     query[key] = values.length === 1 ? values[0] : values;
   }
   try {
-    await handler({ method: request.method, headers: Object.fromEntries(request.headers), query, body }, res);
+    const hostname = new URL(request.url).hostname;
+    const isDev = (hostname === 'faktavia-preview.pages.dev' || hostname.endsWith('.faktavia-preview.pages.dev'))
+      && env.PUBLIC_NEWSROOM_URL === 'https://orxufhuidjlxuimrujns.supabase.co';
+    const runtimeEnv = { ...env, VERCEL_ENV: isDev ? 'preview' : 'production' };
+    await handler({ runtimeEnv, method: request.method, headers: Object.fromEntries(request.headers), query, body }, res);
     return response ?? error(500, 'Missing API response');
   } catch {
     return error(500, 'API unavailable');

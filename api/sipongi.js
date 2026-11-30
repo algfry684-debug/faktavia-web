@@ -28,8 +28,9 @@ async function collect(){
  return {source:'SIPONGI KEMENHUT',fetchedAt:Date.now(),periodHours:24,total:points.length,points:points.slice(0,500),truncated:points.length>500};
 }
 export default async function handler(req,res){
+ const env = req.runtimeEnv ?? process.env;
  if(req.method!=='GET')return send(res,405,{error:'Method not allowed'});
- if(process.env.VERCEL_ENV!=='preview')return send(res,404,{error:'Preview only'});
+ if(env.VERCEL_ENV!=='preview')return send(res,404,{error:'Preview only'});
  if(last&&Date.now()-last.fetchedAt<600000)return send(res,200,last,'s-maxage=600, stale-while-revalidate=600');
  if(Date.now()<retryAt){
   if(last)return send(res,200,{...last,stale:true,status:failureStatus},'s-maxage=600');

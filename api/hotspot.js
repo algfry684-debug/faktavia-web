@@ -24,8 +24,9 @@ async function readSensor(key,id,label){
  return {id,label,status:'ok',count:points.length,low,points};
 }
 export default async function handler(req,res){
+ const env = req.runtimeEnv ?? process.env;
  if(req.method!=='GET')return send(res,405,{error:'Method not allowed'});
- const key=process.env.FIRMS_MAP_KEY?.trim();if(!key)return send(res,503,{error:'FIRMS_MAP_KEY belum diatur di Vercel'});
+ const key=env.FIRMS_MAP_KEY?.trim();if(!key)return send(res,503,{error:'FIRMS_MAP_KEY belum diatur'});
  const results=await Promise.all(SENSORS.map(async ([id,label])=>{try{return await readSensor(key,id,label)}catch{return {id,label,status:'unavailable',count:0,low:0,points:[]}}}));
  if(!results.some(x=>x.status==='ok'))return send(res,502,{error:'Seluruh sumber NASA FIRMS tidak tersedia'});
  const points=results.flatMap(x=>x.points).sort((a,b)=>b[3]-a[3]||(b[2]||0)-(a[2]||0));

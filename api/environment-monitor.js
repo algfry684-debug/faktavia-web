@@ -2,8 +2,9 @@ import {getJson,send} from './_lib.js';
 const cities=[['Jakarta',-6.2088,106.8456],['Bandung',-6.9175,107.6191],['Surabaya',-7.2575,112.7521],['Semarang',-6.9667,110.4167],['Medan',3.5952,98.6722],['Makassar',-5.1477,119.4327],['Denpasar',-8.65,115.2167],['Palembang',-2.9761,104.7754]];
 const finite=x=>typeof x==='number'&&Number.isFinite(x)&&x>=0;
 export default async function handler(req,res){
+ const env = req.runtimeEnv ?? process.env;
  if(req.method!=='GET')return send(res,405,{error:'Method not allowed'});
- if(process.env.VERCEL_ENV!=='preview')return send(res,403,{error:'Development evaluation only'});
+ if(env.VERCEL_ENV!=='preview')return send(res,403,{error:'Development evaluation only'});
  const kind=req.query?.kind;
  if(kind==='air'){
  try{
@@ -17,7 +18,7 @@ export default async function handler(req,res){
  }catch{return send(res,503,{error:'Data model kualitas udara belum tersedia'})}
  }
  if(kind==='radar'){
- if(process.env.SITREP_RADAR_LICENSED!=='true')return send(res,403,{error:'Radar native belum diaktifkan: diperlukan izin integrasi RainViewer'});
+ if(env.SITREP_RADAR_LICENSED!=='true')return send(res,403,{error:'Radar native belum diaktifkan: diperlukan izin integrasi RainViewer'});
  try{
  const j=await getJson('https://api.rainviewer.com/public/weather-maps.json',8000);
  if(j.host!=='https://tilecache.rainviewer.com')throw Error('unexpected host');
