@@ -136,10 +136,10 @@ async function fetchSatelliteImage(url:string,signal?:AbortSignal){
 const satURL=()=>'/api/globe-satellite?date='+encodeURIComponent(dateInput.value)+'&layer='+encodeURIComponent($<HTMLSelectElement>('globeSatProduct').value);
 function scheduleRegion(){
  window.clearTimeout(regionTimer);
- if(!satCb.checked||!globalReady)return;
+ if(map.mode==='2d'||!satCb.checked||!globalReady)return;
  if(map.zoom<1.65){cancelRegion();map.setRegional(null);return}
  regionTimer=window.setTimeout(async()=>{
- if(!satCb.checked||!globalReady||map.zoom<1.65)return;
+ if(map.mode==='2d'||!satCb.checked||!globalReady||map.zoom<1.65)return;
  // Snap requests to geographic cells to avoid a fetch on every movement.
  const lon=((map.lon+180)%360+360)%360-180,lat=map.lat;
  const span=map.zoom>=3?60:100,half=span/2,centerLon=Math.round(lon/10)*10,centerLat=Math.round(lat/10)*10;
@@ -154,18 +154,28 @@ function scheduleRegion(){
  },650);
 }
 map.onViewChange=scheduleRegion;
-async function loadSatellite(){const seq=++satSeq;cancelRegion();globalReady=false;map.setRaster(null);if(!satCb.checked)return;radarCb.checked=false;globeStatus('globeRadarStatus','Radar tidak dipilih');globeStatus('globeSatStatus','Memuat citra NASA GIBS…');
+async function loadSatellite(){const seq=++satSeq;cancelRegion();globalReady=false;map.setRaster(null);map.setMapSatellite(satCb.checked,dateInput.value,$<HTMLSelectElement>('globeSatProduct').value);if(!satCb.checked){globeStatus('globeSatStatus','Satelit tidak dipilih');return;}if(map.mode==='2d'){radarCb.checked=false;globeStatus('globeSatStatus','NASA GIBS · lihat status tile pada peta 2D');return;}radarCb.checked=false;globeStatus('globeRadarStatus','Radar tidak dipilih');globeStatus('globeSatStatus','Memuat citra NASA GIBS…');
  try{const data=await fetchSatelliteImage(satURL());if(seq!==satSeq||!satCb.checked)return;map.setRaster(data);globalReady=true;globeStatus('globeSatStatus','NASA GIBS · '+dateInput.value+' UTC · komposit harian, celah data mungkin ada');scheduleRegion()}catch{if(seq===satSeq)globeStatus('globeSatStatus','Citra tidak tersedia untuk tanggal ini')}}
 satCb.onchange=()=>{void loadSatellite()};dateInput.onchange=()=>{if(satCb.checked)void loadSatellite()};$('globeSatProduct').onchange=()=>{if(satCb.checked)void loadSatellite()};
-radarCb.onchange=async()=>{if(!radarCb.checked)return;const seq=++satSeq;cancelRegion();globalReady=false;satCb.checked=false;map.setRaster(null);globeStatus('globeSatStatus','Satelit tidak dipilih');globeStatus('globeRadarStatus','Memeriksa izin radar…');try{const r=await fetch('/api/environment-monitor?kind=radar',{signal:AbortSignal.timeout(12000)});const j=await r.json();if(seq!==satSeq)return;globeStatus('globeRadarStatus',r.ok?'Manifest tersedia · proyeksi radar belum diaktifkan':j.error||'Radar tidak tersedia');}catch{if(seq===satSeq)globeStatus('globeRadarStatus','Radar tidak tersedia')}finally{if(seq===satSeq)radarCb.checked=false}};
+radarCb.onchange=async()=>{if(!radarCb.checked)return;const seq=++satSeq;cancelRegion();globalReady=false;satCb.checked=false;map.setMapSatellite(false,dateInput.value,'terra');map.setRaster(null);globeStatus('globeSatStatus','Satelit tidak dipilih');globeStatus('globeRadarStatus','Memeriksa izin radar…');try{const r=await fetch('/api/environment-monitor?kind=radar',{signal:AbortSignal.timeout(12000)});const j=await r.json();if(seq!==satSeq)return;globeStatus('globeRadarStatus',r.ok?'Manifest tersedia · proyeksi radar belum diaktifkan':j.error||'Radar tidak tersedia');}catch{if(seq===satSeq)globeStatus('globeRadarStatus','Radar tidak tersedia')}finally{if(seq===satSeq)radarCb.checked=false}};
 $<HTMLInputElement>('globeOpacity').oninput=()=>{map.opacity=Number($<HTMLInputElement>('globeOpacity').value)/100;map.schedule()};
 $<HTMLInputElement>('lyGrid').onchange=()=>{map.grid=$<HTMLInputElement>('lyGrid').checked;map.schedule()};
 $<HTMLInputElement>('lyBoundary').onchange=()=>{map.boundaries=$<HTMLInputElement>('lyBoundary').checked;map.schedule()};
-$('globeZoomIn').onclick=()=>map.changeZoom(1.3);$('globeZoomOut').onclick=()=>map.changeZoom(1/1.3);$('globeDetailClose').onclick=()=>{$('globeDetail').hidden=true};
-let rotateTimer:number|undefined;$<HTMLInputElement>('globeRotate').onchange=()=>{if(rotateTimer)window.clearInterval(rotateTimer);rotateTimer=undefined;if($<HTMLInputElement>('globeRotate').checked)rotateTimer=window.setInterval(()=>{if(!document.hidden){map.lon=(map.lon+.35+540)%360-180;map.schedule()}},60)};
+$('globeZoomIn').onclick=()=>map.changeZoom(1.3);$('globeZoomOut').onclick=()=>map.changeZoom(1/1.3);$('globeDetailClose').onclick=()=>{$('globeDetail').hidden=true;map.tactical?.close()};
+let rotateTimer:number|undefined;$<HTMLInputElement>('globeRotate').onchange=()=>{if(rotateTimer)window.clearInterval(rotateTimer);rotateTimer=undefined;if($<HTMLInputElement>('globeRotate').checked)rotateTimer=window.setInterval(()=>{if(!document.hidden&&map.mode==='3d'){map.lon=(map.lon+.35+540)%360-180;map.schedule()}},60)};
 
 const hotCb = $<HTMLInputElement>('lyHot');
 hotCb.addEventListener('change', () => (hotCb.checked ? lyHot.addTo(map) : map.removeLayer(lyHot)));
+
+function chooseMapMode(mode:'2d'|'3d'){
+ map.setMode(mode);const detail=map.mode==='2d';
+ $('mode2d').setAttribute('aria-pressed',String(detail));$('mode3d').setAttribute('aria-pressed',String(!detail));
+ $('globeDetailClose').hidden=detail;
+ for(const id of ['lyGrid','lyBoundary','globeRotate']){$<HTMLInputElement>(id).disabled=detail;$(id).parentElement?.setAttribute('title',detail?'Khusus globe 3D':'')}
+ if(detail){$<HTMLInputElement>('globeRotate').checked=false;$('globeRotate').dispatchEvent(new Event('change'))}
+ void loadSatellite();
+}
+$('mode2d').onclick=()=>chooseMapMode('2d');$('mode3d').onclick=()=>chooseMapMode('3d');chooseMapMode('2d');
 
 // Persist only visual preferences, never credentials or historical observation dates.
 const prefIds=['lyInsiden','lyGempa','lyHot','lySipongi','hotSensor','sipongiConfidence','lyAir','lyGrid','lyBoundary','lySat','globeOpacity','globeSatProduct'];

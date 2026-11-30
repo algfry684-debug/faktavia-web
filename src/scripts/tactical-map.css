@@ -1,0 +1,18 @@
+/* Local tactical surface; do not filter satellite imagery or marker colors. */
+#tacticalMap {height:clamp(360px,62vh,690px);width:100%;background:#102b36;isolation:isolate;}
+#tacticalMap[hidden],#unifiedCanvas[hidden],#globeDetailClose[hidden],#tacticalTileStatus[hidden]{display:none!important}
+#tacticalMap .leaflet-tile-pane {filter:none!important}
+#tacticalMap .tactical-street-tiles{filter:invert(1) hue-rotate(180deg) saturate(.55) brightness(.76) contrast(1.08)}
+#tacticalMap canvas{max-height:none;object-fit:fill;cursor:inherit;touch-action:auto}
+#tacticalMap .leaflet-popup-content-wrapper,#tacticalMap .leaflet-popup-tip{background:#14232b;color:#ecf3f4}
+#tacticalMap .leaflet-popup-content a{color:#f5c969}
+#tacticalMap .leaflet-popup-content{line-height:1.5;overflow-wrap:anywhere}
+#tacticalMap .leaflet-control-attribution{background:#10212ce8;color:#c6d6df;font-size:10px}
+#tacticalMap .leaflet-control-attribution a{color:#d9e8f0}
+#tacticalTileStatus{margin:0;padding:8px 14px;color:#c1d3dc;background:#0b1923;font-size:.75rem;line-height:1.5}
+#unifiedSituationGlobe .tactical-modebar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:10px 14px;background:#111e27;color:#e7f0f4;border-bottom:1px solid #314650}
+#unifiedSituationGlobe .tactical-modebar button{padding:8px 13px;border:1px solid #526774;border-radius:6px;background:#1c303b;color:#e7f0f4;font-weight:650;cursor:pointer}
+#unifiedSituationGlobe .tactical-modebar button[aria-pressed=true]{background:#dcae57;color:#13212a;border-color:#dcae57}
+#unifiedSituationGlobe .tactical-modebar small{margin-left:auto;color:#a3b9c4;font-size:.72rem}
+#unifiedSituationGlobe:fullscreen #tacticalMap{height:calc(100dvh - 260px);min-height:320px}
+@media(max-width:600px){#tacticalMap{height:430px}#unifiedSituationGlobe .tactical-modebar small{margin-left:0;width:100%}}

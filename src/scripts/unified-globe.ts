@@ -1,4 +1,5 @@
-// Unified orthographic globe. Geographic markers use the same coordinates as the former map.
+// One shared layer model for detail map and orthographic globe.
+import { TacticalMap } from './tactical-map';
 type Point=[number,number];
 type MarkerStyle={radius:number;color?:string;fillColor?:string;fillOpacity?:number;weight?:number};
 type Raster={data:ImageData;kind:'geo'|'mercator'};
@@ -11,15 +12,16 @@ export class GlobeMarker{
  openPopup(){this.layer?.owner?.show(this)}
 }
 export class GlobeLayer{
- markers:GlobeMarker[]=[];owner:SituationGlobe|null=null;
+ markers:GlobeMarker[]=[];owner:SituationGlobe|null=null;revision=0;
  constructor(public key:string){}
- add(m:GlobeMarker){m.layer=this;this.markers.push(m);this.owner?.schedule()}
- clearLayers(){this.markers=[];this.owner?.schedule()}
+ add(m:GlobeMarker){m.layer=this;this.markers.push(m);this.revision++;this.owner?.schedule()}
+ clearLayers(){this.markers=[];this.revision++;this.owner?.schedule()}
  addTo(g:SituationGlobe){g.addLayer(this);return this}
 }
 const rad=Math.PI/180;
 export class SituationGlobe{
  lon=118;lat=-2.5;zoom=1;layers=new Set<GlobeLayer>();arcs:number[][][]=[];raster:Raster|null=null;opacity=.75;grid=true;boundaries=true;regional:RegionalRaster|null=null;onViewChange?:()=>void;private viewKey='';
+ mode:'2d'|'3d'='3d';tactical:TacticalMap|null=null;private detailZoom=5;private bordersRequested=false;private sat2d={enabled:false,date:'',product:'terra'};
  cv:HTMLCanvasElement;ctx:CanvasRenderingContext2D;detail:HTMLElement;status:HTMLElement;queued=false;hits:{x:number;y:number;r:number;m:GlobeMarker}[]=[];textureCanvas=document.createElement('canvas');
  constructor(public root:HTMLElement){
  this.cv=document.getElementById('unifiedCanvas') as HTMLCanvasElement;this.ctx=this.cv.getContext('2d')!;this.detail=document.getElementById('globeDetail')!;this.status=document.getElementById('globeSourceStatus')!;
@@ -30,18 +32,30 @@ export class SituationGlobe{
  for(const name of ['pointercancel','lostpointercapture'])this.cv.addEventListener(name,()=>drag=false);
  this.cv.addEventListener('keydown',e=>{const step=12/this.zoom;if(e.key==='ArrowLeft')this.lon-=step;else if(e.key==='ArrowRight')this.lon+=step;else if(e.key==='ArrowUp')this.lat=Math.min(85,this.lat+step);else if(e.key==='ArrowDown')this.lat=Math.max(-85,this.lat-step);else return;e.preventDefault();this.schedule()});
  this.cv.addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();this.changeZoom(e.deltaY<0?1.15:1/1.15)},{passive:false});
- if('ResizeObserver' in window)new ResizeObserver(()=>this.invalidateSize()).observe(root);this.invalidateSize();void this.loadBorders();
+ if('ResizeObserver' in window)new ResizeObserver(()=>this.invalidateSize()).observe(root);this.invalidateSize();
  }
- async loadBorders(){try{const r=await fetch('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-110m.json',{signal:AbortSignal.timeout(12000)});if(!r.ok)throw Error();const j=await r.json();const {scale,translate}=j.transform;this.arcs=j.arcs.map((a:number[][])=>{let x=0,y=0;return a.map(([dx,dy])=>{x+=dx;y+=dy;return[x*scale[0]+translate[0],y*scale[1]+translate[1]]})});this.status.textContent='Batas geografis Natural Earth tersedia';this.schedule()}catch{this.status.textContent='Batas geografis gagal dimuat · grid dan titik data tetap tersedia'}}
+ setMode(mode:'2d'|'3d'){
+ if(this.mode===mode)return;
+ const target=document.getElementById('tacticalMap')!,note=document.getElementById('tacticalTileStatus')!;
+ if(mode==='2d'){
+   this.mode='2d';target.hidden=false;note.hidden=false;this.cv.hidden=true;this.detail.hidden=true;
+   try{this.tactical=new TacticalMap(target,[this.lat,this.lon],this.detailZoom,(point,z)=>{this.lat=point[0];this.lon=point[1];this.detailZoom=z;this.zoom=z>=10?3.5:z>=8?2:1},msg=>this.status.textContent=msg);}
+   catch{this.mode='3d';target.hidden=true;note.hidden=true;this.cv.hidden=false;this.status.textContent='Peta 2D gagal dimulai · globe tersedia';}
+ }else{if(this.tactical){const p=this.tactical.center;this.lat=p[0];this.lon=p[1];this.detailZoom=this.tactical.zoom;this.tactical.destroy();this.tactical=null}this.mode='3d';target.hidden=true;note.hidden=true;this.cv.hidden=false;this.status.textContent=this.arcs.length?'Batas geografis Natural Earth tersedia':'Memuat batas geografis…'}
+ if(this.mode==='3d'&&!this.bordersRequested){this.bordersRequested=true;void this.loadBorders()}
+ this.invalidateSize();this.schedule();
+ }
+ setMapSatellite(enabled:boolean,date:string,product:string){this.sat2d={enabled,date,product};this.schedule()}
+ async loadBorders(){try{const r=await fetch('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-110m.json',{signal:AbortSignal.timeout(12000)});if(!r.ok)throw Error();const j=await r.json();const {scale,translate}=j.transform;this.arcs=j.arcs.map((a:number[][])=>{let x=0,y=0;return a.map(([dx,dy])=>{x+=dx;y+=dy;return[x*scale[0]+translate[0],y*scale[1]+translate[1]]})});if(this.mode==='3d')this.status.textContent='Batas geografis Natural Earth tersedia';this.schedule()}catch{if(this.mode==='3d')this.status.textContent='Batas geografis gagal dimuat · grid dan titik data tetap tersedia'}}
  addLayer(layer:GlobeLayer){layer.owner=this;this.layers.add(layer);this.schedule()}
  removeLayer(layer:GlobeLayer){this.layers.delete(layer);this.schedule()}
- setView([lat,lon]:Point,z=5){if(!Number.isFinite(lat)||!Number.isFinite(lon))return;this.lat=Math.max(-85,Math.min(85,lat));this.lon=lon;this.zoom=z>=10?3.5:z>=8?2:1;this.schedule()}
+ setView([lat,lon]:Point,z=5){if(!Number.isFinite(lat)||!Number.isFinite(lon))return;this.lat=Math.max(-85,Math.min(85,lat));this.lon=lon;this.detailZoom=z;this.zoom=z>=10?3.5:z>=8?2:1;if(this.tactical)this.tactical.setView([this.lat,lon],z);this.schedule()}
  flyTo(p:Point,z=5,_opts?:unknown){this.setView(p,z)}
- fitPoints(points:Point[]){const valid=points.filter(p=>p.every(Number.isFinite));if(!valid.length)return;const min=Math.min(...valid.map(p=>p[0])),max=Math.max(...valid.map(p=>p[0]));const a=Math.min(...valid.map(p=>p[1])),b=Math.max(...valid.map(p=>p[1]));this.setView([(min+max)/2,(a+b)/2],Math.max(max-min,b-a)<15?9:5)}
- changeZoom(f:number){this.zoom=Math.max(1,Math.min(4,this.zoom*f));this.schedule()}
- invalidateSize(){const w=Math.max(280,Math.min(1200,this.root.clientWidth||600));const height=Math.max(320,Math.min(740,Math.round(w*.70)));if(this.cv.width!==w||this.cv.height!==height){this.cv.width=w;this.cv.height=height;}this.schedule()}
- schedule(){if(this.queued)return;this.queued=true;requestAnimationFrame(()=>{this.queued=false;this.draw();const key=[this.lon,this.lat,this.zoom].map(n=>n.toFixed(2)).join(',');if(key!==this.viewKey){this.viewKey=key;this.onViewChange?.()}})}
- show(m:GlobeMarker){if(m.popup){this.detail.replaceChildren(m.popup.cloneNode(true));this.detail.hidden=false}}
+ fitPoints(points:Point[]){const valid=points.filter(p=>p.every(Number.isFinite));if(!valid.length)return;if(this.tactical){this.tactical.fitPoints(valid);return}const min=Math.min(...valid.map(p=>p[0])),max=Math.max(...valid.map(p=>p[0]));const a=Math.min(...valid.map(p=>p[1])),b=Math.max(...valid.map(p=>p[1]));this.setView([(min+max)/2,(a+b)/2],Math.max(max-min,b-a)<15?9:5)}
+ changeZoom(f:number){if(this.tactical){this.tactical.zoomBy(f>1?1:-1);return}this.zoom=Math.max(1,Math.min(4,this.zoom*f));this.schedule()}
+ invalidateSize(){if(this.tactical){this.tactical.resize();this.schedule();return}const w=Math.max(280,Math.min(1200,this.root.clientWidth||600));const height=Math.max(320,Math.min(740,Math.round(w*.70)));if(this.cv.width!==w||this.cv.height!==height){this.cv.width=w;this.cv.height=height;}this.schedule()}
+ schedule(){if(this.queued)return;this.queued=true;requestAnimationFrame(()=>{this.queued=false;if(this.tactical){this.tactical.sync(this.layers);this.tactical.setSatellite(this.sat2d.enabled,this.sat2d.date,this.sat2d.product,this.opacity);return}this.draw();const key=[this.lon,this.lat,this.zoom].map(n=>n.toFixed(2)).join(',');if(key!==this.viewKey){this.viewKey=key;this.onViewChange?.()}})}
+ show(m:GlobeMarker){if(this.tactical){this.tactical.show(m);return}if(m.popup){this.detail.replaceChildren(m.popup.cloneNode(true));this.detail.hidden=false}}
  project(lon:number,lat:number){const p=lat*rad,l=(lon-this.lon)*rad,b=this.lat*rad;const cos=Math.cos(p),r=this.radius();return [this.cv.width/2+r*cos*Math.sin(l),this.cv.height/2-r*(Math.cos(b)*Math.sin(p)-Math.sin(b)*cos*Math.cos(l)),Math.sin(b)*Math.sin(p)+Math.cos(b)*cos*Math.cos(l)]}
  radius(){return Math.min(this.cv.width,this.cv.height)*.46*this.zoom}
  line(points:number[][],color:string){let start=false;this.ctx.beginPath();for(const [x,y] of points){const[u,v,z]=this.project(x,y);if(z>=0){if(start)this.ctx.lineTo(u,v);else this.ctx.moveTo(u,v);start=true}else start=false}this.ctx.strokeStyle=color;this.ctx.stroke()}
