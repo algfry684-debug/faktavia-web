@@ -17,19 +17,20 @@ const enabled=process.env.VERCEL_ENV==='preview' && import.meta.env.PUBLIC_NEWSL
 {enabled && <script is:inline>
 (function(){
   var root=document.querySelector('.signup-live');if(!root)return;
-  var id=root.dataset.form,account=root.dataset.account;
-  var note=root.querySelector('.signup-fallback');
-  var rendered=false;
-  function unavailable(){if(!rendered)note.textContent='Formulir belum tersedia. Silakan coba lagi nanti.';}
-  window.faktaviaSenderReady=function(){
-    try{window.senderForms.render([id],{onRender:function(){rendered=true;note.hidden=true;}});}catch(e){unavailable();}
-  };
+  var field=root.querySelector('.sender-form-field'),note=root.querySelector('.signup-fallback');
+  function rendered(){return Boolean(field.querySelector('form, iframe, input[type=email]'));}
+  function refresh(){if(rendered())note.hidden=true;}
+  var observer=new MutationObserver(refresh);observer.observe(field,{childList:true,subtree:true});
+  function unavailable(){if(!rendered())note.textContent='Formulir belum tersedia. Silakan coba lagi nanti.';else refresh();}
   (function(s,e,n,d,er){
-    s.Sender=er;s[er]=s[er]||function(){(s[er].q=s[er].q||[]).push(arguments)};s[er].l=Date.now();
+    s['Sender']=er;
+    s[er]=s[er]||function(){(s[er].q=s[er].q||[]).push(arguments)};
+    s[er].l=1*new Date();
     s[er].on=function(event,callback){s[er].listeners=s[er].listeners||{};(s[er].listeners[event]=s[er].listeners[event]||[]).push(callback)};
-    var a=e.createElement(n);a.async=true;a.src=d;a.onerror=unavailable;e.head.appendChild(a);
-  })(window,document,'script','https://cdn.sender.net/accounts_resources/universal.js?explicit=true&onload=faktaviaSenderReady','sender');
-  window.sender(account);
+    var a=e.createElement(n),m=e.getElementsByTagName(n)[0];
+    a.async=1;a.src=d;a.onerror=unavailable;m.parentNode.insertBefore(a,m);
+  })(window,document,'script','https://cdn.sender.net/accounts_resources/universal.js','sender');
+  window.sender(root.dataset.account);
   setTimeout(unavailable,15000);
 })();
 </script>}
