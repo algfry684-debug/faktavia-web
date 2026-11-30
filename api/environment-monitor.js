@@ -1,4 +1,5 @@
 import {getJson,send} from './_lib.js';
+import {getWind} from './_wind.js';
 const cities=[['Jakarta',-6.2088,106.8456],['Bandung',-6.9175,107.6191],['Surabaya',-7.2575,112.7521],['Semarang',-6.9667,110.4167],['Medan',3.5952,98.6722],['Makassar',-5.1477,119.4327],['Denpasar',-8.65,115.2167],['Palembang',-2.9761,104.7754]];
 const finite=x=>typeof x==='number'&&Number.isFinite(x)&&x>=0;
 export default async function handler(req,res){
@@ -6,6 +7,10 @@ export default async function handler(req,res){
  if(req.method!=='GET')return send(res,405,{error:'Method not allowed'});
  if(env.VERCEL_ENV!=='preview')return send(res,403,{error:'Development evaluation only'});
  const kind=req.query?.kind;
+ if(kind==='wind'){
+  if(req.runtimeEnv)return send(res,403,{error:'Wind evaluation is Vercel preview only'});
+  try{return send(res,200,await getWind(),'public, s-maxage=3600, max-age=900')}catch{return send(res,503,{error:'Model angin belum tersedia · coba lagi nanti'})}
+ }
  if(kind==='air'){
  try{
  const u=new URL('https://air-quality-api.open-meteo.com/v1/air-quality');

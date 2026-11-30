@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {gridPoints,windVector,normalizeWind} from '../api/_wind.js';
+import {sampleWind,validWind} from '../src/scripts/wind-field.mjs';
+const now=Date.parse('2026-11-30T08:00:00Z');
+const rows=gridPoints().map(([latitude,longitude])=>({latitude,longitude,current_units:{wind_speed_10m:'km/h',wind_direction_10m:'°'},current:{time:'2026-11-30T08:00',wind_speed_10m:20,wind_direction_10m:90}}));
+assert.equal(rows.length,78);assert.ok(Math.abs(windVector(10,0)[1]+10)<.01);assert.ok(Math.abs(windVector(10,90)[0]+10)<.01);assert.equal(windVector(null,90),null);
+const g=normalizeWind(rows,now);assert.ok(validWind(g,now));assert.equal(sampleWind(g,-10,96)[0],-20);assert.equal(sampleWind(g,-20,100),null);assert.ok(!validWind(g,now+7300000));
+const missing={...g,vectors:[null,...g.vectors.slice(1)]};assert.equal(sampleWind(missing,-11,95),null);
+assert.throws(()=>normalizeWind(rows.slice(1),now));assert.throws(()=>normalizeWind(rows.map(r=>({...r,current:{...r.current,time:'2026-11-29T08:00'}})),now));
+console.log('Wind grid fixtures passed');

@@ -1,6 +1,7 @@
 import * as L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import './tactical-map.css';
+import { TacticalWind } from './tactical-wind';
 import type {GlobeLayer,GlobeMarker} from './unified-globe';
 
 type Point=[number,number];
@@ -16,6 +17,7 @@ export class TacticalMap {
  private canvas=L.canvas({padding:.2});
  private status:HTMLElement;
  private errors=0;
+ private wind:TacticalWind;
  constructor(root:HTMLElement,point:Point,zoom:number,private onMove:(point:Point,zoom:number)=>void,private onStatus:(s:string)=>void){
   this.status=document.getElementById('tacticalTileStatus')!;
   this.map=L.map(root,{zoomControl:false,attributionControl:true,preferCanvas:true,minZoom:3,maxZoom:18,worldCopyJump:true,scrollWheelZoom:false,zoomSnap:1}).setView(point,zoom);
@@ -26,6 +28,7 @@ export class TacticalMap {
   this.street.on('tileerror',()=>{this.status.textContent='Peta dasar sebagian gagal dimuat · titik tetap tersedia'});
   this.street.on('load',()=>{if(!this.satellite)this.status.textContent='Peta dasar · OpenStreetMap'});
   this.map.on('moveend',()=>{const c=this.map.getCenter();this.onMove([c.lat,c.lng],this.map.getZoom())});
+  this.wind=new TacticalWind(this.map,root);
   this.onStatus('Peta 2D · geser atau gunakan tombol zoom');
  }
  get center():Point {const c=this.map.getCenter();return [c.lat,c.lng]}
@@ -66,5 +69,6 @@ export class TacticalMap {
   layer.on('load',()=>{if(this.satellite===layer&&!this.errors)this.status.textContent='NASA GIBS · '+date+' UTC · komposit harian, bukan citra live'});
   layer.addTo(this.map);
  }
- destroy(){this.map.remove();this.layers.clear();this.satellite=null}
+ setWind(on:boolean){void this.wind.enable(on)}
+ destroy(){this.wind.destroy();this.map.remove();this.layers.clear();this.satellite=null}
 }

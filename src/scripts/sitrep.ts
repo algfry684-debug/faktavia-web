@@ -167,10 +167,14 @@ let rotateTimer:number|undefined;$<HTMLInputElement>('globeRotate').onchange=()=
 const hotCb = $<HTMLInputElement>('lyHot');
 hotCb.addEventListener('change', () => (hotCb.checked ? lyHot.addTo(map) : map.removeLayer(lyHot)));
 
+const windCb=$<HTMLInputElement>('lyWind');
+windCb.onchange=()=>map.tactical?.setWind(windCb.checked);
 function chooseMapMode(mode:'2d'|'3d'){
  map.setMode(mode);const detail=map.mode==='2d';
  $('mode2d').setAttribute('aria-pressed',String(detail));$('mode3d').setAttribute('aria-pressed',String(!detail));
  $('globeDetailClose').hidden=detail;
+ windCb.disabled=!detail;$('windReadout').hidden=!detail;
+ if(detail)map.tactical?.setWind(windCb.checked);else $('windStatus').textContent='Angin tersedia di peta 2D';
  for(const id of ['lyGrid','lyBoundary','globeRotate']){$<HTMLInputElement>(id).disabled=detail;$(id).parentElement?.setAttribute('title',detail?'Khusus globe 3D':'')}
  if(detail){$<HTMLInputElement>('globeRotate').checked=false;$('globeRotate').dispatchEvent(new Event('change'))}
  void loadSatellite();

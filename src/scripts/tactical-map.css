@@ -16,3 +16,5 @@
 #unifiedSituationGlobe .tactical-modebar small{margin-left:auto;color:#a3b9c4;font-size:.72rem}
 #unifiedSituationGlobe:fullscreen #tacticalMap{height:calc(100dvh - 260px);min-height:320px}
 @media(max-width:600px){#tacticalMap{height:430px}#unifiedSituationGlobe .tactical-modebar small{margin-left:0;width:100%}}
+
+#tacticalMap .tactical-wind{position:absolute;inset:0;width:100%;height:100%;z-index:450;pointer-events:none;max-height:none;object-fit:fill}#tacticalMap .tactical-wind[hidden]{display:none!important}#windReadout{background:#0b1923;color:#b8d5df;padding:8px 14px;font-size:.75rem;line-height:1.5}#windReadout p{margin:0}#windReadout a{color:#eacb83}#windReadout[hidden]{display:none!important}
