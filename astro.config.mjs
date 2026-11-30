@@ -1,5 +1,8 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+
+// Synthetic publication fixture: this branch must never build for production.
+if (process.env.VERCEL_ENV === 'production' || process.env.CF_PAGES === '1') throw new Error('QA publication fixture: preview only');
 import { validateVercelNewsroom } from './scripts/validate-vercel-newsroom.mjs';
 
 // Cloudflare has its own isolated development checks below.
