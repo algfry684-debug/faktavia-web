@@ -1,0 +1,14 @@
+import assert from 'node:assert/strict';
+import {clusterIncidents,validPoint} from '../src/scripts/tactical-disaster.mjs';
+const project=p=>({x:p[1]*10,y:p[0]*10});
+const a={point:[-6,106]},b={point:[-6.1,106.2]},c={point:[-2,118]},invalid={point:[NaN,120]};
+const groups=clusterIncidents([a,b,c,invalid],project,52);
+assert.equal(groups.length,2);
+assert.equal(groups.reduce((n,g)=>n+g.members.length,0),3);
+assert.equal(groups[0].members.length,2);
+assert.ok(Math.abs(groups[0].point[1]-106.1)<1e-8);
+assert.equal(validPoint([99,0]),false);
+assert.equal(validPoint([0,181]),false);
+assert.equal(clusterIncidents([],project).length,0);
+assert.equal(clusterIncidents([a,b,c],()=>({x:NaN,y:0})).length,0);
+console.log('Tactical disaster fixtures passed');

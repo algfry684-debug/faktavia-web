@@ -167,6 +167,9 @@ let rotateTimer:number|undefined;$<HTMLInputElement>('globeRotate').onchange=()=
 const hotCb = $<HTMLInputElement>('lyHot');
 hotCb.addEventListener('change', () => (hotCb.checked ? lyHot.addTo(map) : map.removeLayer(lyHot)));
 
+const clusterCb=$<HTMLInputElement>('lyCluster'),heatCb=$<HTMLInputElement>('lyHeat');
+const updateDisaster=()=>map.tactical?.setDisaster(clusterCb.checked,heatCb.checked);
+clusterCb.onchange=updateDisaster;heatCb.onchange=()=>{if(heatCb.checked){const inc=$<HTMLInputElement>('lyInsiden');if(!inc.checked){inc.checked=true;inc.dispatchEvent(new Event('change'))}}updateDisaster()};
 const windCb=$<HTMLInputElement>('lyWind');
 windCb.onchange=()=>map.tactical?.setWind(windCb.checked);
 function chooseMapMode(mode:'2d'|'3d'){
@@ -174,6 +177,7 @@ function chooseMapMode(mode:'2d'|'3d'){
  $('mode2d').setAttribute('aria-pressed',String(detail));$('mode3d').setAttribute('aria-pressed',String(!detail));
  $('globeDetailClose').hidden=detail;
  windCb.disabled=!detail;$('windReadout').hidden=!detail;
+ clusterCb.disabled=heatCb.disabled=!detail;$('tacticalDisasterStatus').hidden=!detail;if(detail)updateDisaster();
  if(detail)map.tactical?.setWind(windCb.checked);else $('windStatus').textContent='Angin tersedia di peta 2D';
  for(const id of ['lyGrid','lyBoundary','globeRotate']){$<HTMLInputElement>(id).disabled=detail;$(id).parentElement?.setAttribute('title',detail?'Khusus globe 3D':'')}
  if(detail){$<HTMLInputElement>('globeRotate').checked=false;$('globeRotate').dispatchEvent(new Event('change'))}
@@ -182,7 +186,7 @@ function chooseMapMode(mode:'2d'|'3d'){
 $('mode2d').onclick=()=>chooseMapMode('2d');$('mode3d').onclick=()=>chooseMapMode('3d');chooseMapMode('2d');
 
 // Persist only visual preferences, never credentials or historical observation dates.
-const prefIds=['lyInsiden','lyGempa','lyHot','lySipongi','hotSensor','sipongiConfidence','lyAir','lyGrid','lyBoundary','lySat','globeOpacity','globeSatProduct'];
+const prefIds=['lyInsiden','lyGempa','lyCluster','lyHeat','lyHot','lySipongi','hotSensor','sipongiConfidence','lyAir','lyGrid','lyBoundary','lySat','globeOpacity','globeSatProduct'];
 const prefKey='faktavia-sitrep-globe-v1';
 function saveGlobePrefs(){try{const prefs:Record<string,string|boolean>={};for(const id of prefIds){const e=$<HTMLInputElement|HTMLSelectElement>(id);if(e)prefs[id]=e instanceof HTMLInputElement&&e.type==='checkbox'?e.checked:e.value}localStorage.setItem(prefKey,JSON.stringify(prefs))}catch{}}
 const prefDefaults=new Map(prefIds.map(id=>{const e=$<HTMLInputElement|HTMLSelectElement>(id);return [id,e instanceof HTMLInputElement&&e.type==='checkbox'?e.checked:e.value] as const}));
@@ -196,6 +200,8 @@ function popupInsiden(i: Insiden) {
   d.append(h('strong', '', i.title), h('br'), h('span', '', `${i.type} · ${i.status} · ${fmt(i.t)}`), h('br'), h('span', '', i.place));
   if (i.description) { d.append(h('br'), h('span', '', i.description)); }
   if (i.article) { const a = h('a', '', 'Baca laporan Faktavia'); a.href = i.article; d.append(h('br'), a); }
+  if(i.sourceUrl)d.append(h('br'),link('Sumber: '+(i.sourceName||'tautan'),i.sourceUrl));
+  else if(i.sourceName)d.append(h('br'),h('small','',i.sourceName));
   return d;
 }
 const staticIncidents=[...cfg.insiden];
@@ -221,7 +227,7 @@ function renderInsiden() {
     btn.type = 'button';
     btn.style.textDecoration = 'none';
     btn.style.textAlign = 'left';
-    btn.title = 'Lihat di globe';
+    btn.title = 'Lihat di peta';
     btn.addEventListener('click', () => {
       $<HTMLInputElement>('lyInsiden').checked=true;lyInsiden.addTo(map);map.flyTo([i.lat, i.lng], 11, { duration: 0.8 });
       m.openPopup();
@@ -276,7 +282,7 @@ async function loadGempa() {
         radius: 3 + q.mag * 1.8, color: magColor(q.mag), weight: 1.5, fillColor: magColor(q.mag), fillOpacity: 0.3,
       });
       const pop = h('div');
-      pop.append(h('strong', '', `Gempa M ${q.mag.toFixed(1)}`), h('br'), h('span', '', q.wilayah), h('br'), h('span', '', fmt(q.t) + (q.depth != null ? ` · ${q.depth} km` : '')), h('br'), h('span', '', 'Sumber: BMKG'));
+      pop.append(h('strong', '', `Gempa M ${q.mag.toFixed(1)}`), h('br'), h('span', '', q.wilayah), h('br'), h('span', '', fmt(q.t) + (q.depth != null ? ` · ${q.depth} km` : '')), h('br'), h('span', '', 'Sumber: BMKG'),h('br'),h('small','','Lingkaran menunjukkan simbol episenter, bukan radius dampak.'),h('br'),link('Informasi resmi BMKG','https://www.bmkg.go.id/gempabumi'));
       c.bindPopup(pop).addTo(lyGempa);
     }
     alertQuakes=items.filter(q=>Number.isFinite(q.t)&&Number.isFinite(q.mag)&&Number.isFinite(q.lat)&&Number.isFinite(q.lon));alertQuakeStatus='BMKG '+clock();renderAlerts();
