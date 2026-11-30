@@ -72,3 +72,8 @@ Owner confirmed Pages deployment 49876779 / 7dbc6703 successful. Owner API check
 ## Vercel return — 30 November 2026
 
 Owner chose to retain Vercel. Preview bf8b4f8 https://faktavia-riutqzcv1-faktavia.vercel.app READY. HTTP smoke: homepage noindex, Newsroom, SITREP, partnerships, newsletter, RSS, sitemap, BMKG (29), FX (8), FIRMS (804 points), SiPongi (500 points) and social HTTP 200; Bluesky 30 source items, X unavailable/timeout 0. AI GET 405. No authenticated browser workflow acceptance claimed. Cloudflare parity is no longer a gate. Added Vercel public binding validation with synthetic fixture tests (run node scripts/test-vercel-newsroom-env.mjs); requires fresh preview build verification. No database writes, backup or restore performed. Release remains pending.
+
+
+## Newsroom publication preflight
+
+Portal static Markdown collection, article route, homepage and RSS inspected; DB status does not affect public pages. Added a reviewed manual export/import bridge (admin/editor, due published only, no private media, safe text-only Markdown, no overwrite). No live article exported or deployed during this change. Browser export, test fixture execution and actual article preview/channel/RSS/sitemap QA remain to be verified. No database policy changes or production writes.
