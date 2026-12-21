@@ -8,8 +8,11 @@ const posts = await getPosts();
 const news=posts.filter(p=>p.data.format==='Regular News'&&p.data.category!=='Opini'&&!p.id.startsWith('launch-'));
 const newest=news[0]?.data.date.valueOf()||0;
 const feature = news.find(p=>p.data.featured && newest-p.data.date.valueOf()<=3*86400000) ?? news[0] ?? posts[0];
-const popularFlagged = posts.filter((p) => p.data.popular && p !== feature);
-const trending = (popularFlagged.length ? popularFlagged : posts.filter((p) => p !== feature)).slice(0, 5);
+// Pilihan redaksi hanya berlaku tujuh hari; isi slot tersisa dari berita terbaru.
+const cutoff = Date.now() - 7 * 86400000;
+const recentNews = news.filter(p => p !== feature && p.data.date.valueOf() >= cutoff && p.data.date.valueOf() <= Date.now());
+const popularFlagged = recentNews.filter(p => p.data.popular);
+const trending = [...popularFlagged, ...recentNews.filter(p => !p.data.popular)].slice(0, 5);
 const latest = (news.length?news:posts).filter((p) => p !== feature).slice(0, 6);
 const secondary=latest.slice(0,2);
 const facts = posts.filter((p) => p.data.category === 'Cek Fakta').slice(0, 3);
@@ -42,8 +45,9 @@ const verdictClass = { HOAKS: 'v-hoaks', FAKTA: 'v-fakta', MENYESATKAN: 'v-sesat
       </a> : <p>Berita pertama segera tayang.</p>}
       {secondary.length>0&&<div class="hero-secondary" aria-label="Berita utama lainnya">{secondary.map(p=><a href={postUrl(p.id)}>{p.data.image&&<img src={p.data.image} alt="" loading="lazy"/>}<div><small>{p.data.category}</small><strong>{p.data.title}</strong></div></a>)}</div>}
     </div>
-    <aside class="editorial-side"><header class="editorial-heading"><span class="editorial-kicker">Pilihan redaksi</span><h2 class="sec">Lagi Rame</h2></header>
-      {trending.map((p,i)=><a href={postUrl(p.id)}><b>{String(i+1).padStart(2,'0')}</b> {p.data.title}</a>)}
+    <aside class="editorial-side" data-recent-news><header class="editorial-heading"><span class="editorial-kicker">Pilihan redaksi</span><h2 class="sec">Lagi Rame</h2></header>
+      {trending.map((p,i)=><a href={postUrl(p.id)} data-published={p.data.date.valueOf()}><b>{String(i+1).padStart(2,'0')}</b> {p.data.title}</a>)}
+      <p data-recent-empty hidden={trending.length > 0}>Belum ada pilihan redaksi dalam tujuh hari terakhir.</p>
     </aside>
   </section>
 
@@ -168,3 +172,23 @@ const verdictClass = { HOAKS: 'v-hoaks', FAKTA: 'v-fakta', MENYESATKAN: 'v-sesat
 @media(max-width:620px){.hero-secondary{grid-template-columns:1fr}}
 .newsletter-contact{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;padding:24px;border:1px solid var(--line);border-radius:16px;background:var(--surface)}.newsletter-contact h2{font-size:clamp(1.3rem,3vw,1.8rem);margin:6px 0}.newsletter-contact p{color:var(--muted);max-width:65ch;font-size:.9rem}
 </style>
+
+<script>
+  // Halaman statis juga harus berhenti menampilkan pilihan yang kedaluwarsa.
+  const panel = document.querySelector<HTMLElement>('[data-recent-news]');
+  if (panel) {
+    const cutoff = Date.now() - 7 * 86400000;
+    const links = [...panel.querySelectorAll<HTMLAnchorElement>('a[data-published]')];
+    const visible = links.filter(link => {
+      if (Number(link.dataset.published) >= cutoff) return true;
+      link.remove();
+      return false;
+    });
+    visible.forEach((link, index) => {
+      const rank = link.querySelector('b');
+      if (rank) rank.textContent = String(index + 1).padStart(2, '0');
+    });
+    const empty = panel.querySelector<HTMLElement>('[data-recent-empty]');
+    if (empty) empty.hidden = visible.length > 0;
+  }
+</script>
