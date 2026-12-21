@@ -4,8 +4,8 @@ description: "Korban penipuan transaksi keuangan dapat segera menghubungi penyed
 category: "Hukum & Kriminal"
 date: "2026-11-30T00:00:00+07:00"
 author: "Redaksi Faktavia"
-image: "/uploads/launch/lapor-penipuan-transfer.svg"
-imageCaption: "Ilustrasi editorial Faktavia."
+image: "/uploads/faktavia-arsip-2026-12-21/launch-lapor-penipuan-transfer.jpg"
+imageCaption: "Terminal pembayaran elektronik; foto konteks transaksi non-tunai, bukan dokumentasi kasus penipuan. Kredit: HLundgaard / Wikimedia Commons (CC BY-SA 3.0)."
 format: "Brief"
 whyItMatters: "Informasi praktis membantu pembaca memahami topik dan memeriksa sumber asli."
 draft: false
@@ -34,3 +34,5 @@ Pelaporan tidak berarti dana pasti kembali. Waspadai pihak yang menjanjikan pemu
 ## Sumber dan rujukan
 
 - [OJK — Indonesia Anti-Scam Centre](https://iasc.ojk.go.id/)
+
+**Kredit foto:** Terminal pembayaran elektronik; foto konteks transaksi non-tunai, bukan dokumentasi kasus penipuan. Kredit: HLundgaard / Wikimedia Commons (CC BY-SA 3.0). [Halaman sumber](https://commons.wikimedia.org/wiki/File:Mobile_payment_03.JPG) · [Lisensi foto](https://creativecommons.org/licenses/by-sa/3.0). Foto dioptimalkan untuk web (orientasi, resolusi, dan kompresi) tanpa merekayasa isi visual.

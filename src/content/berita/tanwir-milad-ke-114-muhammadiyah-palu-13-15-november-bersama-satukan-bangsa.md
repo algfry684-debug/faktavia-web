@@ -4,8 +4,8 @@ description: "PP Muhammadiyah menyiapkan enam pesan kebangsaan dalam Tanwir dan 
 category: Nasional
 date: 2026-11-14T07:30:00.000Z
 author: Redaksi Faktavia
-image: "/uploads/tanwir-muhammadiyah-palu.jpg"
-imageCaption: "Ilustrasi grafis: Faktavia.id (bukan foto peristiwa)"
+image: "/uploads/faktavia-arsip-2026-12-21/tanwir-milad-ke-114-muhammadiyah-palu-13-15-november-bersama-satukan-bangsa.jpg"
+imageCaption: "Foto arsip pertemuan Ketua Umum PP Muhammadiyah Haedar Nashir dengan Duta Besar AS; bukan dokumentasi agenda Tanwir Palu 2026. Kredit: U.S. Embassy Jakarta, Indonesia / Wikimedia Commons (Public domain)."
 ---
 Muhammadiyah menggelar Tanwir sekaligus Milad ke-114 di Kota Palu, Sulawesi Tengah, pada **13-15 November 2026**. Menurut Sekretaris PP Muhammadiyah Muhammad Sayuti dalam konferensi pers di Yogyakarta pada 9 November, acara bertema **"Bersama Satukan Bangsa"** itu akan membawa enam pesan kebangsaan.
 
@@ -24,3 +24,5 @@ Keenam pesan kebangsaan yang akan disampaikan belum kami dapatkan rinciannya dar
 ## Mengapa penting
 
 Muhammadiyah adalah salah satu organisasi kemasyarakatan Islam terbesar di Indonesia dan dikenal dengan amal usaha di bidang pendidikan dan kesehatan. Pesan yang dihasilkan forum ini kerap menjadi bahan pembicaraan publik dan politik, terlebih di tengah dinamika kursi wakil presiden.
+
+**Kredit foto:** Foto arsip pertemuan Ketua Umum PP Muhammadiyah Haedar Nashir dengan Duta Besar AS; bukan dokumentasi agenda Tanwir Palu 2026. Kredit: U.S. Embassy Jakarta, Indonesia / Wikimedia Commons (Public domain). [Halaman sumber](https://commons.wikimedia.org/wiki/File:-DubesKamala_Bertemu_Ketua_Umum_PP_Muhammadiyah,_Prof_Dr_Haedar_Nashir_(54210942707).jpg) · [Lisensi foto](https://commons.wikimedia.org/wiki/File:-DubesKamala_Bertemu_Ketua_Umum_PP_Muhammadiyah,_Prof_Dr_Haedar_Nashir_(54210942707).jpg). Foto dioptimalkan untuk web (orientasi, resolusi, dan kompresi) tanpa merekayasa isi visual.

@@ -4,8 +4,8 @@ description: "Hasil review indeks MSCI diumumkan 12 November dini hari WIB. BEI 
 category: Ekonomi
 date: 2026-11-11T04:10:00.000Z
 author: Redaksi Faktavia
-image: "/uploads/msci-review-nov-2026.jpg"
-imageCaption: "Ilustrasi grafis: Faktavia.id (bukan foto peristiwa)"
+image: "/uploads/faktavia-arsip-2026-12-21/msci-review-november-2026-diumumkan-dini-hari-kamis-bei-siapkan-tiga-langkah.jpg"
+imageCaption: "Foto arsip gedung Bursa Efek Indonesia; bukan dokumentasi pengumuman MSCI November 2026. Kredit: Iqro Rinaldi / Wikimedia Commons (CC BY-SA 4.0)."
 ---
 Pasar saham Indonesia sedang menunggu satu agenda besar: pengumuman **MSCI Index Review November 2026**. Menurut Katadata, MSCI akan mengumumkannya pada 11 November waktu Amerika Serikat, yang berarti dini hari Kamis (12/11/2026) waktu Indonesia.
 
@@ -36,3 +36,5 @@ Artikel ini bukan rekomendasi investasi.
 **Sumber:**
 
 - [Katadata: BEI siapkan 3 jurus jelang rebalancing MSCI 12 November](https://katadata.co.id/finansial/bursa/6aec90aa65a46/bei-siapkan-3-jurus-jelang-rebalancing-msci-12-november-apa-saja)
+
+**Kredit foto:** Foto arsip gedung Bursa Efek Indonesia; bukan dokumentasi pengumuman MSCI November 2026. Kredit: Iqro Rinaldi / Wikimedia Commons (CC BY-SA 4.0). [Halaman sumber](https://commons.wikimedia.org/wiki/File:IDX-building.jpg) · [Lisensi foto](https://creativecommons.org/licenses/by-sa/4.0). Foto dioptimalkan untuk web (orientasi, resolusi, dan kompresi) tanpa merekayasa isi visual.

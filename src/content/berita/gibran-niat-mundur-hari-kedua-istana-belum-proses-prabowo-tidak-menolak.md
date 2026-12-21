@@ -4,8 +4,8 @@ description: "Niat Wapres Gibran mundur masih sebatas pernyataan. Mensesneg melu
 category: Nasional
 date: 2026-11-11T05:50:00.000Z
 author: Redaksi Faktavia
-image: "/uploads/gibran-niat-mundur-hari-kedua.jpg"
-imageCaption: "Ilustrasi grafis: Faktavia.id (bukan foto peristiwa)"
+image: "/uploads/faktavia-arsip-2026-12-21/gibran-niat-mundur-hari-kedua-istana-belum-proses-prabowo-tidak-menolak.jpg"
+imageCaption: "Potret arsip Gibran Rakabuming Raka pada 2024; bukan dokumentasi pernyataan Istana dalam artikel. Kredit: Ministry of State Secretariat / Wikimedia Commons (Public domain)."
 featured: true
 popular: true
 ---
@@ -41,3 +41,5 @@ Faktavia akan memperbarui artikel ini jika ada pernyataan resmi baru dari Istana
 - [Tribunpadang: Gibran ajukan mundur, pengamat Unand sebut pilihan lebih terhormat](https://padang.tribunnews.com/news/180491/gibran-ajukan-mundur-dari-wapres-pengamat-unand-sebut-pilihan-lebih-terhormat)
 - [Journalarta: Bahlil minta saran Prabowo dihormati](https://journalarta.com/news/2026/11/11/gibran-ajukan-pengunduran-diri-bahlil-minta-saran-prabowo-dihormati/)
 - [Liputan6: Gibran bertemu Prabowo, ajukan niat pengunduran diri](https://www.liputan6.com/news/read/8332318/breaking-news-gibran-bertemu-prabowo-ajukan-niat-pengunduran-diri)
+
+**Kredit foto:** Potret arsip Gibran Rakabuming Raka pada 2024; bukan dokumentasi pernyataan Istana dalam artikel. Kredit: Ministry of State Secretariat / Wikimedia Commons (Public domain). [Halaman sumber](https://commons.wikimedia.org/wiki/File:Vice_President_Gibran_Rakabuming_in_2024_with_decorations.jpg) · [Lisensi foto](https://commons.wikimedia.org/wiki/File:Vice_President_Gibran_Rakabuming_in_2024_with_decorations.jpg). Foto dioptimalkan untuk web (orientasi, resolusi, dan kompresi) tanpa merekayasa isi visual.

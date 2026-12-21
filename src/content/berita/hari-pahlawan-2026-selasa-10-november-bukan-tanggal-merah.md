@@ -4,7 +4,8 @@ description: Kantor, sekolah, dan layanan publik tetap berjalan seperti biasa. I
 category: Nasional
 date: 2026-11-09T01:00:00.000Z
 author: Redaksi Faktavia
-image: /uploads/20231115_1700034099_9dac0ef08004e345ce82.jpg
+image: "/uploads/faktavia-arsip-2026-12-21/hari-pahlawan-2026-selasa-10-november-bukan-tanggal-merah.jpg"
+imageCaption: "Monumen Tugu Pahlawan di Surabaya; foto konteks Hari Pahlawan. Kredit: Desinta Mega / Wikimedia Commons (CC BY 4.0)."
 featured: false
 popular: false
 draft: false
@@ -35,3 +36,5 @@ Peringatan setiap 10 November merujuk pada pertempuran arek-arek Surabaya memper
 - [Bisnis.com: Pedoman Lengkap Upacara Hari Pahlawan 10 November Sesuai Edaran Kemensos (2025)](https://kabar24.bisnis.com/read/20251110/243/1927417/pedoman-lengkap-upacara-hari-pahlawan-10-november-sesuai-edaran-kemensos)
 - [ANTARA Jogja: Hari Pahlawan, Presiden Prabowo kenang sejarah Pertempuran Surabaya](https://jogja.antaranews.com/berita/781973/hari-pahlawan-presiden-prabowo-kenang-sejarah-pertempuran-surabaya)
 - [Marinews (Mahkamah Agung): 10 November, Menyalakan Kembali Api Kepahlawanan](https://marinews.mahkamahagung.go.id/artikel/10-november-menyalakan-kembali-api-kepahlawanan-di-zaman-08N)
+
+**Kredit foto:** Monumen Tugu Pahlawan di Surabaya; foto konteks Hari Pahlawan. Kredit: Desinta Mega / Wikimedia Commons (CC BY 4.0). [Halaman sumber](https://commons.wikimedia.org/wiki/File:Monumen_Tugu_Pahlawan_Surabaya.jpg) · [Lisensi foto](https://creativecommons.org/licenses/by/4.0). Foto dioptimalkan untuk web (orientasi, resolusi, dan kompresi) tanpa merekayasa isi visual.

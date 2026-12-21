@@ -4,8 +4,8 @@ description: "Kemenkeu akan mengambil alih 60 persen saham KCIC dari konsorsium 
 category: Ekonomi
 date: 2026-11-14T06:15:00.000Z
 author: Redaksi Faktavia
-image: "/uploads/whoosh-saham-desember.jpg"
-imageCaption: "Ilustrasi grafis: Faktavia.id (bukan foto peristiwa)"
+image: "/uploads/faktavia-arsip-2026-12-21/saham-whoosh-ke-pemerintah-target-desember-2026-molor-berulang.jpg"
+imageCaption: "Kereta Whoosh berangkat dari Padalarang menuju Tegalluar; foto arsip, bukan dokumentasi pengalihan saham. Kredit: NFarras / Wikimedia Commons (CC BY-SA 4.0)."
 ---
 Pengalihan saham kereta cepat Whoosh ke pemerintah belum juga tuntas. Liputan6 pada Sabtu (14/11/2026) melaporkan bahwa proses pengalihan saham itu kini **ditargetkan rampung pada Desember 2026**. Kami baru membaca judul dan ringkasan laporan tersebut, sehingga rinciannya perlu dicek ke sumber aslinya.
 
@@ -34,3 +34,5 @@ Ekonom mengingatkan bahwa pengalihan belum otomatis menyelesaikan persoalan. IDX
 - Terbitnya Perpres yang menjadi landasan hukum pengalihan.
 - Penjelasan skema pengelolaan utang setelah saham berpindah.
 - Apakah target Desember benar-benar terpenuhi.
+
+**Kredit foto:** Kereta Whoosh berangkat dari Padalarang menuju Tegalluar; foto arsip, bukan dokumentasi pengalihan saham. Kredit: NFarras / Wikimedia Commons (CC BY-SA 4.0). [Halaman sumber](https://commons.wikimedia.org/wiki/File:Whoosh_High-speed_Train_Departing_Padalarang_for_Tegalluar_(aft).jpg) · [Lisensi foto](https://creativecommons.org/licenses/by-sa/4.0). Foto dioptimalkan untuk web (orientasi, resolusi, dan kompresi) tanpa merekayasa isi visual.

@@ -4,8 +4,8 @@ description: "Marc Marquez memimpin klasemen 431 poin, unggul 60 poin dari Marti
 category: Olahraga
 date: 2026-11-11T05:05:00.000Z
 author: Redaksi Faktavia
-image: "/uploads/motogp-portimao-2026.jpg"
-imageCaption: "Ilustrasi grafis: Faktavia.id (bukan foto peristiwa)"
+image: "/uploads/faktavia-arsip-2026-12-21/motogp-portugal-2026-portimao-marquez-bisa-juara-dunia-jadwal-race.jpg"
+imageCaption: "Sirkuit Algarve di Portimão, Portugal; foto arsip, bukan balapan MotoGP November 2026. Kredit: Vitor Oliveira from Torres Vedras, PORTUGAL / Wikimedia Commons (CC BY-SA 2.0)."
 ---
 Perburuan gelar juara dunia MotoGP 2026 mendekati akhir. Seri **MotoGP Portugal** di Autódromo Internacional do Algarve, Portimão, digelar Jumat 20 hingga Minggu 22 November 2026, dan Marc Marquez berpeluang mengunci gelar di sana, menurut Quotidiano Motori.
 
@@ -34,3 +34,5 @@ Portimão memiliki panjang 4,592 km dengan 15 tikungan (sembilan ke kanan, enam 
 **Sumber:**
 
 - [Quotidiano Motori: MotoGP Portogallo 2026, orari TV8 e Sky, Portimão](https://www.quotidianomotori.com/motogp/motogp-portogallo-2026-orari-tv8-sky-portimao/)
+
+**Kredit foto:** Sirkuit Algarve di Portimão, Portugal; foto arsip, bukan balapan MotoGP November 2026. Kredit: Vitor Oliveira from Torres Vedras, PORTUGAL / Wikimedia Commons (CC BY-SA 2.0). [Halaman sumber](https://commons.wikimedia.org/wiki/File:Aut%C3%B3dromo_Internacional_do_Algarve_-_Portim%C3%A3o_-_Portugal_%F0%9F%87%B5%F0%9F%87%B9_(53656876708).jpg) · [Lisensi foto](https://creativecommons.org/licenses/by-sa/2.0). Foto dioptimalkan untuk web (orientasi, resolusi, dan kompresi) tanpa merekayasa isi visual.

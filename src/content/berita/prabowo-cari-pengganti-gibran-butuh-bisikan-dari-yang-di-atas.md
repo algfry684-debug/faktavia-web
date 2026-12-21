@@ -4,8 +4,8 @@ description: "Dalam pembukaan Tanwir dan Milad ke-114 Muhammadiyah di Palu, Pres
 category: Nasional
 date: 2026-11-14T10:05:00.000Z
 author: Redaksi Faktavia
-image: "/uploads/prabowo-cari-pengganti-gibran.jpg"
-imageCaption: "Ilustrasi grafis: Faktavia.id (bukan foto peristiwa)"
+image: "/uploads/faktavia-arsip-2026-12-21/prabowo-cari-pengganti-gibran-butuh-bisikan-dari-yang-di-atas.jpg"
+imageCaption: "Potret resmi Presiden Prabowo Subianto pada 2024; foto arsip, bukan konferensi pers terkait pengganti wakil presiden. Kredit: Ministry of State Secretariat / Wikimedia Commons (Public domain)."
 featured: true
 popular: true
 ---
@@ -36,3 +36,5 @@ Menurut Pasal 8 ayat (2) UUD 1945, Presiden mengajukan dua calon dan MPR memilih
 - Belum jelas apakah rapat gabungan MPR sudah digelar.
 
 Faktavia.id akan memperbarui laporan ini bila ada pengumuman resmi.
+
+**Kredit foto:** Potret resmi Presiden Prabowo Subianto pada 2024; foto arsip, bukan konferensi pers terkait pengganti wakil presiden. Kredit: Ministry of State Secretariat / Wikimedia Commons (Public domain). [Halaman sumber](https://commons.wikimedia.org/wiki/File:President_Prabowo_Subianto_in_2024_with_decorations.jpg) · [Lisensi foto](https://commons.wikimedia.org/wiki/File:President_Prabowo_Subianto_in_2024_with_decorations.jpg). Foto dioptimalkan untuk web (orientasi, resolusi, dan kompresi) tanpa merekayasa isi visual.

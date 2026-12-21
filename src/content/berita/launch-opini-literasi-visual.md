@@ -4,8 +4,8 @@ description: "Visual dapat memperjelas persoalan yang rumit. Catatan opini ini m
 category: "Opini"
 date: "2026-11-30T00:00:00+07:00"
 author: "Redaksi Faktavia"
-image: "/uploads/launch/opini-literasi-visual.svg"
-imageCaption: "Ilustrasi editorial Faktavia."
+image: "/uploads/faktavia-arsip-2026-12-21/launch-opini-literasi-visual.jpg"
+imageCaption: "Fotografer pers pada konferensi tahun 2016; foto konteks kerja visual jurnalistik, bukan peristiwa Faktavia. Kredit: Rwendland / Wikimedia Commons (CC BY-SA 4.0)."
 format: "Regular News"
 whyItMatters: "Tulisan ini merupakan pandangan editorial yang dapat ditinjau dan didiskusikan."
 draft: false
@@ -34,3 +34,5 @@ Kami mengusulkan agar kualitas visual dinilai dari kejelasan dan ketepatan infor
 ## Sumber dan rujukan
 
 - [Referensi konteks — BPS, portal statistik](https://www.bps.go.id/)
+
+**Kredit foto:** Fotografer pers pada konferensi tahun 2016; foto konteks kerja visual jurnalistik, bukan peristiwa Faktavia. Kredit: Rwendland / Wikimedia Commons (CC BY-SA 4.0). [Halaman sumber](https://commons.wikimedia.org/wiki/File:Press_photographers,_2016_Labour_Party_Conference.jpg) · [Lisensi foto](https://creativecommons.org/licenses/by-sa/4.0). Foto dioptimalkan untuk web (orientasi, resolusi, dan kompresi) tanpa merekayasa isi visual.

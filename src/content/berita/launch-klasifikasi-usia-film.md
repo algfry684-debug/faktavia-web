@@ -4,8 +4,8 @@ description: "Klasifikasi usia film membantu penonton memilih tontonan sesuai us
 category: "Entertainment"
 date: "2026-11-30T00:00:00+07:00"
 author: "Redaksi Faktavia"
-image: "/uploads/launch/klasifikasi-usia-film.svg"
-imageCaption: "Ilustrasi editorial Faktavia."
+image: "/uploads/faktavia-arsip-2026-12-21/launch-klasifikasi-usia-film.jpg"
+imageCaption: "Bioskop di La Piazza, Kelapa Gading, Jakarta; foto arsip sebagai konteks klasifikasi tontonan. Kredit: Midori / Wikimedia Commons (CC BY 3.0)."
 format: "Explainer"
 whyItMatters: "Informasi praktis membantu pembaca memahami topik dan memeriksa sumber asli."
 draft: false
@@ -35,3 +35,5 @@ Platform internasional bisa menggunakan sistem klasifikasi yang berbeda. Perhati
 
 - [LSF — Penggolongan usia](https://lsf.go.id/penggolongan-usia/)
 - [LSF — daftar film](https://lsf.go.id/film)
+
+**Kredit foto:** Bioskop di La Piazza, Kelapa Gading, Jakarta; foto arsip sebagai konteks klasifikasi tontonan. Kredit: Midori / Wikimedia Commons (CC BY 3.0). [Halaman sumber](https://commons.wikimedia.org/wiki/File:La_Piazza_21_Kelapa_Gading_Jakarta.JPG) · [Lisensi foto](https://creativecommons.org/licenses/by/3.0). Foto dioptimalkan untuk web (orientasi, resolusi, dan kompresi) tanpa merekayasa isi visual.

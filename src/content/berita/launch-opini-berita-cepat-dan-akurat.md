@@ -4,8 +4,8 @@ description: "Catatan editorial ini mengusulkan pendekatan pemberitaan yang meng
 category: "Opini"
 date: "2026-11-30T00:00:00+07:00"
 author: "Redaksi Faktavia"
-image: "/uploads/launch/opini-berita-cepat-dan-akurat.svg"
-imageCaption: "Ilustrasi editorial Faktavia."
+image: "/uploads/faktavia-arsip-2026-12-21/launch-opini-berita-cepat-dan-akurat.jpg"
+imageCaption: "Foto arsip ruang redaksi stasiun televisi; konteks kerja jurnalistik. Kredit: Originally uploaded by Jirodrig / Wikimedia Commons (Public domain)."
 format: "Regular News"
 whyItMatters: "Tulisan ini merupakan pandangan editorial yang dapat ditinjau dan didiskusikan."
 draft: false
@@ -34,3 +34,5 @@ Kami mengusulkan penyajian yang ringkas, transparan mengenai ketidakpastian dan 
 ## Sumber dan rujukan
 
 - [Referensi konteks — Meta, pemeringkatan konten](https://about.fb.com/news/2023/06/how-ai-ranks-content-on-facebook-and-instagram/)
+
+**Kredit foto:** Foto arsip ruang redaksi stasiun televisi; konteks kerja jurnalistik. Kredit: Originally uploaded by Jirodrig / Wikimedia Commons (Public domain). [Halaman sumber](https://commons.wikimedia.org/wiki/File:WTVJ_WSCV_004.jpg) · [Lisensi foto](https://commons.wikimedia.org/wiki/File:WTVJ_WSCV_004.jpg). Foto dioptimalkan untuk web (orientasi, resolusi, dan kompresi) tanpa merekayasa isi visual.

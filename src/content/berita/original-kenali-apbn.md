@@ -4,8 +4,8 @@ description: "APBN adalah rencana keuangan negara untuk satu tahun anggaran. Mem
 category: "Nasional"
 date: "2026-11-30T06:30:00+07:00"
 author: "Redaksi Faktavia"
-image: "/uploads/originals/kenali-apbn.svg"
-imageCaption: "Ilustrasi editorial Faktavia Originals."
+image: "/uploads/faktavia-arsip-2026-12-21/original-kenali-apbn.jpg"
+imageCaption: "Gedung Kementerian Keuangan Republik Indonesia; foto arsip sebagai konteks pembahasan APBN. Kredit: Seeharee / Wikimedia Commons (CC0)."
 format: "Brief"
 whyItMatters: "Keputusan anggaran berkaitan dengan layanan publik yang kita gunakan."
 draft: false
@@ -34,3 +34,5 @@ Bandingkan target dengan realisasi pada periode yang sama. Jangan menyamakan ang
 ## Sumber dan rujukan
 
 - [Kementerian Keuangan — APBN KiTa November 2026](https://www.kemenkeu.go.id/APBNKITANovember2026)
+
+**Kredit foto:** Gedung Kementerian Keuangan Republik Indonesia; foto arsip sebagai konteks pembahasan APBN. Kredit: Seeharee / Wikimedia Commons (CC0). [Halaman sumber](https://commons.wikimedia.org/wiki/File:Gedung_Kementerian_Keuangan_Republik_Indonesia.jpg) · [Lisensi foto](http://creativecommons.org/publicdomain/zero/1.0/deed.en). Foto dioptimalkan untuk web (orientasi, resolusi, dan kompresi) tanpa merekayasa isi visual.

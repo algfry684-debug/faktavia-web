@@ -4,8 +4,8 @@ description: "BPOM mengajak masyarakat melakukan Cek KLIK sebelum membeli produk
 category: "Travel & Kuliner"
 date: "2026-11-30T00:00:00+07:00"
 author: "Redaksi Faktavia"
-image: "/uploads/launch/cek-klik-kuliner.svg"
-imageCaption: "Ilustrasi editorial Faktavia."
+image: "/uploads/faktavia-arsip-2026-12-21/launch-cek-klik-kuliner.jpg"
+imageCaption: "Produk oleh-oleh makanan ringan dan minuman jahe kemasan khas Danau Ranau; foto contoh produk kemasan, bukan penilaian keamanan merek. Kredit: Clysmic / Wikimedia Commons (CC BY 4.0)."
 format: "Brief"
 whyItMatters: "Informasi praktis membantu pembaca memahami topik dan memeriksa sumber asli."
 draft: false
@@ -34,3 +34,5 @@ Periksa tanggal pada kemasan dan simpan produk sesuai petunjuk. Jangan mengandal
 ## Sumber dan rujukan
 
 - [BPOM — Cek KLIK](https://www.pom.go.id/katabpom/cek-klik)
+
+**Kredit foto:** Produk oleh-oleh makanan ringan dan minuman jahe kemasan khas Danau Ranau; foto contoh produk kemasan, bukan penilaian keamanan merek. Kredit: Clysmic / Wikimedia Commons (CC BY 4.0). [Halaman sumber](https://commons.wikimedia.org/wiki/File:Oleh-oleh_Khas_Danau_Ranau.jpg) · [Lisensi foto](https://creativecommons.org/licenses/by/4.0). Foto dioptimalkan untuk web (orientasi, resolusi, dan kompresi) tanpa merekayasa isi visual.

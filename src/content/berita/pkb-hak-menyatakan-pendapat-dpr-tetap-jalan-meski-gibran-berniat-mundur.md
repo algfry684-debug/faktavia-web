@@ -4,8 +4,8 @@ description: "Ketua F-PKB Komisi II DPR Muhammad Khozin menyebut niat mundur Gib
 category: Nasional
 date: 2026-11-11T04:30:00.000Z
 author: Redaksi Faktavia
-image: "/uploads/hmp-dpr-tetap-jalan.jpg"
-imageCaption: "Ilustrasi grafis: Faktavia.id (bukan foto peristiwa)"
+image: "/uploads/faktavia-arsip-2026-12-21/pkb-hak-menyatakan-pendapat-dpr-tetap-jalan-meski-gibran-berniat-mundur.jpg"
+imageCaption: "Gedung parlemen DPR, MPR dan DPD; foto arsip sebagai konteks pembahasan hak menyatakan pendapat. Kredit: Davidelit / Wikimedia Commons (Public domain)."
 popular: true
 ---
 Niat Wakil Presiden Gibran Rakabuming Raka untuk mundur tidak otomatis menghentikan proses hak menyatakan pendapat (HMP) di DPR. Pernyataan itu disampaikan Ketua Fraksi PKB di Komisi II DPR, Muhammad Khozin, seperti dilaporkan JawaPos pada Rabu (11/11/2026).
@@ -34,3 +34,5 @@ Pandangan ini adalah sikap satu partai dan belum tentu mewakili posisi partai-pa
 
 - [JawaPos: PKB, hak menyatakan pendapat DPR tetap jalan](https://www.jawapos.com/politik/2611110128/gibran-disebut-berniat-mundur-pkb-hak-menyatakan-pendapat-dpr-tetap-jalan)
 - [Suara.com: Gugatan ke PTUN dinilai tak relevan, Gibran diminta legowo mundur](https://www.suara.com/news/2026/11/11/110415/gugatan-ke-ptun-dinilai-tak-relevan-gibran-diminta-legowo-mundur)
+
+**Kredit foto:** Gedung parlemen DPR, MPR dan DPD; foto arsip sebagai konteks pembahasan hak menyatakan pendapat. Kredit: Davidelit / Wikimedia Commons (Public domain). [Halaman sumber](https://commons.wikimedia.org/wiki/File:MPRDPRDPDBuilding.jpg) · [Lisensi foto](https://commons.wikimedia.org/wiki/File:MPRDPRDPDBuilding.jpg). Foto dioptimalkan untuk web (orientasi, resolusi, dan kompresi) tanpa merekayasa isi visual.

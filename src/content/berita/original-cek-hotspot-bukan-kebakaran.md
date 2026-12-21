@@ -4,8 +4,8 @@ description: "Klaim tersebut menyesatkan. Deteksi anomali termal dapat berasal d
 category: "Cek Fakta"
 date: "2026-11-30T06:30:00+07:00"
 author: "Redaksi Faktavia"
-image: "/uploads/originals/cek-hotspot-bukan-kebakaran.svg"
-imageCaption: "Ilustrasi editorial Faktavia Originals."
+image: "/uploads/faktavia-arsip-2026-12-21/original-cek-hotspot-bukan-kebakaran.jpg"
+imageCaption: "Citra satelit Landsat 8 (warna semu) yang merekam asap kebakaran di Jambi pada September 2015; contoh pengamatan satelit, bukan kondisi terkini. Kredit: NASA Earth Observatory image by Joshua Stevens / Wikimedia Commons (Public domain)."
 format: "Check"
 whyItMatters: "Peta hotspot perlu dibaca bersama keterangan sensor dan verifikasi lapangan."
 draft: false
@@ -32,3 +32,5 @@ Menyesatkan. Titik panas merupakan petunjuk untuk investigasi lebih lanjut, buka
 
 - [NASA FIRMS — catatan peta](https://firms.modaps.eosdis.nasa.gov/map2/)
 - [NASA — MODIS fire hotspots](https://firms.modaps.eosdis.nasa.gov/content/descriptions/FIRMS_MODIS_Firehotspots.html)
+
+**Kredit foto:** Citra satelit Landsat 8 (warna semu) yang merekam asap kebakaran di Jambi pada September 2015; contoh pengamatan satelit, bukan kondisi terkini. Kredit: NASA Earth Observatory image by Joshua Stevens / Wikimedia Commons (Public domain). [Halaman sumber](https://commons.wikimedia.org/wiki/File:Satellite_image_of_2015_Southeast_Asian_haze_-_20150905.jpg) · [Lisensi foto](https://commons.wikimedia.org/wiki/File:Satellite_image_of_2015_Southeast_Asian_haze_-_20150905.jpg). Foto dioptimalkan untuk web (orientasi, resolusi, dan kompresi) tanpa merekayasa isi visual.

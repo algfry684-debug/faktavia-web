@@ -4,8 +4,8 @@ description: "Ponsel dengan baterai di atas 6.000 mAh kini lazim, bahkan ada yan
 category: Teknologi
 date: 2026-11-15T04:45:00.000Z
 author: Redaksi Faktavia
-image: "/uploads/hp-baterai-2026.jpg"
-imageCaption: "Ilustrasi grafis: Faktavia.id (bukan foto peristiwa)"
+image: "/uploads/faktavia-arsip-2026-12-21/tren-hp-2026-baterai-raksasa-dari-10-000-mah-sampai-rp3-jutaan.jpg"
+imageCaption: "Ponsel Samsung Galaxy S4 dan powerbank; foto konteks daya baterai, bukan perangkat atau spesifikasi tahun 2026. Kredit: Japanexperterna / Wikimedia Commons (CC BY-SA 3.0)."
 popular: true
 ---
 Kalau ponsel Anda sering kehabisan daya sebelum malam, tahun ini ada kabar baik: produsen berlomba memasang baterai besar. Tirto mencatat bocoran spesifikasi menunjukkan RAM hingga 12 GB dan baterai di atas **6.000 mAh** menjadi standar baru HP 2026.
@@ -29,3 +29,5 @@ Hipwee menyarankan beberapa hal yang masih relevan:
 3. Baterai besar tidak selalu berarti awet. Cek juga kecepatan pengisian dan bobot ponsel.
 
 Harga di atas diambil dari berbagai media dan bisa berubah sewaktu-waktu, jadi cek ulang di toko resmi.
+
+**Kredit foto:** Ponsel Samsung Galaxy S4 dan powerbank; foto konteks daya baterai, bukan perangkat atau spesifikasi tahun 2026. Kredit: Japanexperterna / Wikimedia Commons (CC BY-SA 3.0). [Halaman sumber](https://commons.wikimedia.org/wiki/File:Cheero_powerbank_%26_Samsung_Galaxy_S4_20140910.jpg) · [Lisensi foto](https://creativecommons.org/licenses/by-sa/3.0). Foto dioptimalkan untuk web (orientasi, resolusi, dan kompresi) tanpa merekayasa isi visual.

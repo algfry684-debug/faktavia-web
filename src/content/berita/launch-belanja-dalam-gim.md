@@ -4,8 +4,8 @@ description: "Sebagian gim menyediakan pembelian item digital dengan uang nyata 
 category: "Gaming & Esports"
 date: "2026-11-30T00:00:00+07:00"
 author: "Redaksi Faktavia"
-image: "/uploads/launch/belanja-dalam-gim.svg"
-imageCaption: "Ilustrasi editorial Faktavia."
+image: "/uploads/faktavia-arsip-2026-12-21/launch-belanja-dalam-gim.jpg"
+imageCaption: "Pengunjung memainkan gim di Gamescom 2015; foto konteks industri gim, bukan transaksi loot box tertentu. Kredit: Sergey Galyonkin from Raleigh, USA / Wikimedia Commons (CC BY-SA 2.0)."
 format: "Brief"
 whyItMatters: "Informasi praktis membantu pembaca memahami topik dan memeriksa sumber asli."
 draft: false
@@ -35,3 +35,5 @@ Gunakan pengaturan pembelian dan autentikasi pada perangkat. Bagi keluarga, disk
 
 - [ESRB — ratings guide](https://www.esrb.org/ratings-guide/)
 - [ESRB — penjelasan pembelian dan loot box](https://www.esrb.org/blog/what-parents-need-to-know-about-loot-boxes-and-other-in-game-purchases/)
+
+**Kredit foto:** Pengunjung memainkan gim di Gamescom 2015; foto konteks industri gim, bukan transaksi loot box tertentu. Kredit: Sergey Galyonkin from Raleigh, USA / Wikimedia Commons (CC BY-SA 2.0). [Halaman sumber](https://commons.wikimedia.org/wiki/File:Gamers_at_Nintendo_booth_at_Gamescom_2015_(19806635354).jpg) · [Lisensi foto](https://creativecommons.org/licenses/by-sa/2.0). Foto dioptimalkan untuk web (orientasi, resolusi, dan kompresi) tanpa merekayasa isi visual.

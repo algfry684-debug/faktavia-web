@@ -4,8 +4,8 @@ description: "QRIS merupakan standar kode QR pembayaran di Indonesia. Standardis
 category: "Explainer"
 date: "2026-11-30T00:00:00+07:00"
 author: "Redaksi Faktavia"
-image: "/uploads/launch/cara-kerja-qris.svg"
-imageCaption: "Ilustrasi editorial Faktavia."
+image: "/uploads/faktavia-arsip-2026-12-21/launch-cara-kerja-qris.jpg"
+imageCaption: "Terminal pembayaran Ingenico menampilkan kode QRIS pada April 2026. Kredit: VulcanSphere / Wikimedia Commons (CC BY 4.0)."
 format: "Explainer"
 whyItMatters: "Informasi praktis membantu pembaca memahami topik dan memeriksa sumber asli."
 draft: false
@@ -34,3 +34,5 @@ Ketentuan dapat bergantung pada jenis transaksi dan penyedia. Periksa informasi 
 ## Sumber dan rujukan
 
 - [Bank Indonesia — QRIS](https://www.bi.go.id/id/fungsi-utama/sistem-pembayaran/ritel/kanal-layanan/qris/default.aspx)
+
+**Kredit foto:** Terminal pembayaran Ingenico menampilkan kode QRIS pada April 2026. Kredit: VulcanSphere / Wikimedia Commons (CC BY 4.0). [Halaman sumber](https://commons.wikimedia.org/wiki/File:Ingenico_Move_2500_payment_terminal_showing_QRIS_QR_code_for_payment_(2026-04-05).jpg) · [Lisensi foto](https://creativecommons.org/licenses/by/4.0). Foto dioptimalkan untuk web (orientasi, resolusi, dan kompresi) tanpa merekayasa isi visual.

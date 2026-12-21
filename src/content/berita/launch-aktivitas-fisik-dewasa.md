@@ -4,8 +4,8 @@ description: "Aktivitas fisik tidak harus selalu berupa olahraga berat. WHO memb
 category: "Kesehatan"
 date: "2026-11-30T00:00:00+07:00"
 author: "Redaksi Faktavia"
-image: "/uploads/launch/aktivitas-fisik-dewasa.svg"
-imageCaption: "Ilustrasi editorial Faktavia."
+image: "/uploads/faktavia-arsip-2026-12-21/launch-aktivitas-fisik-dewasa.jpg"
+imageCaption: "Aktivitas joging di Pantai Morro Strand; foto contoh aktivitas fisik. Kredit: Mike Baird from Morro Bay, USA / Wikimedia Commons (CC BY 2.0)."
 format: "Brief"
 whyItMatters: "Informasi praktis membantu pembaca memahami topik dan memeriksa sumber asli."
 draft: false
@@ -35,3 +35,5 @@ Sisipkan kesempatan bergerak saat belajar atau bekerja. Konsistensi lebih pentin
 
 - [WHO — Physical activity](https://www.who.int/health-topics/noncommunicable-diseases/physical-activity)
 - [WHO — guidelines](https://www.who.int/europe/publications/i/item/9789240014886)
+
+**Kredit foto:** Aktivitas joging di Pantai Morro Strand; foto contoh aktivitas fisik. Kredit: Mike Baird from Morro Bay, USA / Wikimedia Commons (CC BY 2.0). [Halaman sumber](https://commons.wikimedia.org/wiki/File:Girls_jog_along_Morro_Strand_State_Beach.jpg) · [Lisensi foto](https://creativecommons.org/licenses/by/2.0). Foto dioptimalkan untuk web (orientasi, resolusi, dan kompresi) tanpa merekayasa isi visual.

@@ -4,7 +4,8 @@ description: Komdigi mencatat belasan ribu hoaks dalam delapan tahun terakhir. H
 category: Cek Fakta
 date: 2026-11-08T12:00:00.000Z
 author: Redaksi Faktavia
-image: /uploads/pngtree-red-simple-hoax-sign-with-stamp-effect-for-misinformation-fake-news-png-image_20706049.png
+image: "/uploads/faktavia-arsip-2026-12-21/16999-hoaks-sejak-2018-penipuan-terbanyak-cara-mengecek.jpg"
+imageCaption: "Seseorang menggunakan ponsel di dekat laptop; foto konteks penggunaan media digital, bukan korban atau pelaku hoaks. Kredit: Shixart1985 / Wikimedia Commons (CC BY 2.0)."
 featured: false
 popular: false
 draft: false
@@ -44,3 +45,5 @@ Dalam sejumlah klarifikasi Komdigi, gambar yang dipakai penyebar hoaks terdeteks
 - [Diskominfo Jawa Tengah: Rekap Isu Hoaks dan Disinformasi Tahun 2026](https://ppid.diskomdigi.jatengprov.go.id/rekap-isu-hoaks-disinformasi-tahun-2026/)
 - [Komdigi: Ini HOAKS! Bantuan Magic Com dan Kompor 2026](https://www.komdigi.go.id/berita/berita-komdigi/detail/ini-hoaks-bantuan-magic-com-dan-kompor-2026)
 - [Komdigi: Ini HOAKS! Dana Bantuan untuk Lunasi Utang dan Bangun Rumah](https://www.komdigi.go.id/berita/berita-komdigi/detail/ini-hoaks-dana-bantuan-untuk-lunasi-utang-dan-bangun-rumah)
+
+**Kredit foto:** Seseorang menggunakan ponsel di dekat laptop; foto konteks penggunaan media digital, bukan korban atau pelaku hoaks. Kredit: Shixart1985 / Wikimedia Commons (CC BY 2.0). [Halaman sumber](https://commons.wikimedia.org/wiki/File:A_person_is_focused_on_their_smartphone.jpg) · [Lisensi foto](https://creativecommons.org/licenses/by/2.0). Foto dioptimalkan untuk web (orientasi, resolusi, dan kompresi) tanpa merekayasa isi visual.

@@ -4,8 +4,8 @@ description: "IHSG naik 0,26% saat pembukaan perdagangan 11 November 2026. Inves
 category: Ekonomi
 date: 2026-11-11T02:35:00.000Z
 author: Redaksi Faktavia
-image: "/uploads/ihsg-buka-11-nov.jpg"
-imageCaption: "Ilustrasi grafis: Faktavia.id (bukan foto peristiwa)"
+image: "/uploads/faktavia-arsip-2026-12-21/ihsg-dibuka-menguat-5139-rabu-11-november-2026-jelang-pengumuman-msci.jpg"
+imageCaption: "Foto arsip gedung Bursa Efek Indonesia; bukan dokumentasi pergerakan IHSG pada 11 November 2026. Kredit: Bursa Efek Indonesia / Wikimedia Commons (CC BY-SA 4.0)."
 ---
 Indeks Harga Saham Gabungan (IHSG) dibuka menguat pada perdagangan Rabu (11/11/2026). Menurut laporan Media Indonesia, IHSG dibuka di level 5.139,09, naik 0,26%, sementara indeks LQ45 berada di 528,91.
 
@@ -32,3 +32,5 @@ Bisnis.com pada awal pekan mengutip proyeksi bahwa IHSG masih bergerak dalam ren
 - [Kabar Bursa: IHSG tembus 5.073, rupiah ikut menguat ke Rp18.085](https://www.kabarbursa.com/market-hari-ini/ihsg-tembus-5073-rupiah-ikut-menguat-ke-rp18085)
 - [Bisnis.com: IHSG dibuka menguat, saham BBCA, BMRI hingga AMMN melaju](https://market.bisnis.com/read/20261109/7/2019565/ihsg-dibuka-menguat-084-ke-5092-saham-bbca-bmri-hingga-ammn-melaju)
 - [Katadata: BEI siapkan 3 jurus jelang rebalancing MSCI 12 November](https://katadata.co.id/finansial/bursa/6aec90aa65a46/bei-siapkan-3-jurus-jelang-rebalancing-msci-12-november-apa-saja)
+
+**Kredit foto:** Foto arsip gedung Bursa Efek Indonesia; bukan dokumentasi pergerakan IHSG pada 11 November 2026. Kredit: Bursa Efek Indonesia / Wikimedia Commons (CC BY-SA 4.0). [Halaman sumber](https://commons.wikimedia.org/wiki/File:Gedung-bursa-efek-1_(1).jpg) · [Lisensi foto](https://creativecommons.org/licenses/by-sa/4.0). Foto dioptimalkan untuk web (orientasi, resolusi, dan kompresi) tanpa merekayasa isi visual.

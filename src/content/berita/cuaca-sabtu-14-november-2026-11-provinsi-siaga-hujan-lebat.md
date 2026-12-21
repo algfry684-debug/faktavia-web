@@ -4,8 +4,8 @@ description: "BMKG memprakirakan hujan ringan di sebagian besar wilayah. Peringa
 category: Nasional
 date: 2026-11-14T01:10:00.000Z
 author: Redaksi Faktavia
-image: "/uploads/cuaca-14-nov.jpg"
-imageCaption: "Ilustrasi grafis: Faktavia.id (bukan foto peristiwa)"
+image: "/uploads/faktavia-arsip-2026-12-21/cuaca-sabtu-14-november-2026-11-provinsi-siaga-hujan-lebat.jpg"
+imageCaption: "Foto arsip hujan di Jalan Sudirman, Jakarta, tahun 2021; bukan kondisi cuaca 14 November 2026. Kredit: adnan ali / Wikimedia Commons (CC BY-SA 2.0)."
 ---
 Akhir pekan dibuka dengan langit mendung di banyak daerah. Prakirawan BMKG Miftah Ali menyebut hujan ringan berpotensi turun di sebagian besar wilayah Indonesia pada Sabtu (14/11/2026), menurut JPNN.
 
@@ -30,3 +30,5 @@ BMKG memprakirakan seluruh wilayah Jakarta berpotensi hujan ringan. Hujan disert
 ## Tips singkat
 
 Bawa jas hujan bila bepergian siang atau sore, hindari berteduh di bawah pohon saat petir, dan pantau kondisi sungai bila tinggal di bantaran. Prakiraan bisa berubah cepat, jadi lihat pembaruan BMKG sebelum berangkat.
+
+**Kredit foto:** Foto arsip hujan di Jalan Sudirman, Jakarta, tahun 2021; bukan kondisi cuaca 14 November 2026. Kredit: adnan ali / Wikimedia Commons (CC BY-SA 2.0). [Halaman sumber](https://commons.wikimedia.org/wiki/File:Rainy_Jakarta.jpg) · [Lisensi foto](https://creativecommons.org/licenses/by-sa/2.0). Foto dioptimalkan untuk web (orientasi, resolusi, dan kompresi) tanpa merekayasa isi visual.

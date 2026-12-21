@@ -4,8 +4,8 @@ description: "Kurs adalah harga satu mata uang dalam mata uang lain. Perubahanny
 category: "Finansial"
 date: "2026-11-30T06:30:00+07:00"
 author: "Redaksi Faktavia"
-image: "/uploads/originals/kenapa-kurs-rupiah-penting.svg"
-imageCaption: "Ilustrasi editorial Faktavia Originals."
+image: "/uploads/faktavia-arsip-2026-12-21/original-kenapa-kurs-rupiah-penting.jpg"
+imageCaption: "Uang rupiah; foto konteks mata uang, bukan kurs pada tanggal tertentu. Kredit: Jonny-mt / Wikimedia Commons (CC BY 3.0)."
 format: "Explainer"
 whyItMatters: "Kurs bukan sekadar angka di layar; dampaknya bergantung pada jenis transaksi dan struktur biaya."
 draft: false
@@ -34,3 +34,5 @@ Kurs yang berubah tidak sendirian menjelaskan kesehatan ekonomi. Lihat juga infl
 ## Sumber dan rujukan
 
 - [Bank Indonesia — inflasi dan nilai tukar](https://www.bi.go.id/id/fungsi-utama/moneter/inflasi/Default.aspx)
+
+**Kredit foto:** Uang rupiah; foto konteks mata uang, bukan kurs pada tanggal tertentu. Kredit: Jonny-mt / Wikimedia Commons (CC BY 3.0). [Halaman sumber](https://commons.wikimedia.org/wiki/File:Rupiah_swath.jpg) · [Lisensi foto](https://creativecommons.org/licenses/by/3.0). Foto dioptimalkan untuk web (orientasi, resolusi, dan kompresi) tanpa merekayasa isi visual.

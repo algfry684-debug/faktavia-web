@@ -4,8 +4,8 @@ description: "Rilis model baru, chip TPU generasi terbaru, dan kabar debut Anthr
 category: Teknologi
 date: 2026-11-15T06:50:00.000Z
 author: Redaksi Faktavia
-image: "/uploads/pekan-ai-nov.jpg"
-imageCaption: "Ilustrasi grafis: Faktavia.id (bukan foto peristiwa)"
+image: "/uploads/faktavia-arsip-2026-12-21/pekan-ai-ipo-anthropic-nvidia-17-november-google-ai-plus.jpg"
+imageCaption: "Kantor NVIDIA; foto arsip sebagai konteks perkembangan industri AI, bukan dokumentasi laporan keuangan November 2026. Kredit: Coolcaesar / Wikimedia Commons (CC BY-SA 4.0)."
 popular: true
 ---
 Dunia kecerdasan buatan sedang bergerak cepat, dan pekan depan tampak padat. Rangkuman Industry.co.id hingga 10 November 2026 memuat tiga arah besar: model makin kuat, penegakan hukum mulai menyusul, dan pasar makin gugup.
@@ -29,3 +29,5 @@ Anthropic belum mengumumkan tanggal perdagangan perdana, jadi jadwal ini masih b
 ## Mengapa ini penting bagi pembaca Indonesia
 
 Harga langganan, ketersediaan fitur, dan arah regulasi AI di negara-negara besar biasanya ikut memengaruhi layanan yang dipakai pengguna di sini. Faktavia.id akan memperbarui bila ada pengumuman resmi.
+
+**Kredit foto:** Kantor NVIDIA; foto arsip sebagai konteks perkembangan industri AI, bukan dokumentasi laporan keuangan November 2026. Kredit: Coolcaesar / Wikimedia Commons (CC BY-SA 4.0). [Halaman sumber](https://commons.wikimedia.org/wiki/File:NVIDIA_Headquarters.jpg) · [Lisensi foto](https://creativecommons.org/licenses/by-sa/4.0). Foto dioptimalkan untuk web (orientasi, resolusi, dan kompresi) tanpa merekayasa isi visual.

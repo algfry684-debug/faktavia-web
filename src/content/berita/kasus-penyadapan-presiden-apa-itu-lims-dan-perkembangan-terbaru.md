@@ -4,8 +4,8 @@ description: "Bareskrim menetapkan empat tersangka dugaan penyadapan ilegal terh
 category: Nasional
 date: 2026-11-15T08:10:00.000Z
 author: Redaksi Faktavia
-image: "/uploads/penyadapan-lims.jpg"
-imageCaption: "Ilustrasi grafis: Faktavia.id (bukan foto peristiwa)"
+image: "/uploads/faktavia-arsip-2026-12-21/kasus-penyadapan-presiden-apa-itu-lims-dan-perkembangan-terbaru.jpg"
+imageCaption: "Proses pemeriksaan media penyimpanan dalam forensik digital; foto ilustrasi faktual, bukan barang bukti atau peralatan dalam kasus. Kredit: Privateinvestigatorgreensboro / Wikimedia Commons (CC BY-SA 4.0)."
 featured: true
 popular: true
 ---
@@ -31,3 +31,5 @@ Pakar keamanan siber Pratama Persadha menilai kasus ini memperlihatkan lemahnya 
 ## Yang belum jelas
 
 Siapa pihak yang memakai hasil sadapan dan seperti apa dasar tuduhan makar belum diumumkan rinci. Kami belum membaca keterangan terbaru di luar 11 November, jadi pantau rilis resmi Polri dan Istana.
+
+**Kredit foto:** Proses pemeriksaan media penyimpanan dalam forensik digital; foto ilustrasi faktual, bukan barang bukti atau peralatan dalam kasus. Kredit: Privateinvestigatorgreensboro / Wikimedia Commons (CC BY-SA 4.0). [Halaman sumber](https://commons.wikimedia.org/wiki/File:Digital_Forensics_-_Imaging_a_hard_drive_in_the_field.jpg) · [Lisensi foto](https://creativecommons.org/licenses/by-sa/4.0). Foto dioptimalkan untuk web (orientasi, resolusi, dan kompresi) tanpa merekayasa isi visual.

@@ -4,8 +4,8 @@ description: "Peringatan dini BMKG berlaku untuk hujan lebat disertai petir di b
 category: Nasional
 date: 2026-11-13T01:30:00.000Z
 author: Redaksi Faktavia
-image: "/uploads/bmkg-13-nov.jpg"
-imageCaption: "Ilustrasi grafis: Faktavia.id (bukan foto peristiwa)"
+image: "/uploads/faktavia-arsip-2026-12-21/bmkg-jumat-13-november-2026-aceh-sumut-siaga-hujan-sangat-lebat.jpg"
+imageCaption: "Foto arsip banjir di Kabupaten Aceh Tenggara akibat hujan deras pada November 2025; bukan kejadian 13 November 2026. Kredit: Indonesian National Board for Disaster Management / Wikimedia Commons (Public domain)."
 ---
 BMKG mengeluarkan peringatan dini cuaca untuk Jumat (13/11/2026). Menurut TribunWow, **Aceh dan Sumatera Utara** berstatus **Siaga** karena berpotensi mengalami hujan lebat hingga sangat lebat, sementara **23 provinsi** lain berstatus **Waspada** untuk hujan sedang hingga lebat.
 
@@ -28,3 +28,5 @@ Ibu kota diprakirakan berawan hingga berawan tebal. Menurut Tribunnews, hujan ri
 ## Imbauan
 
 Warga di daerah Siaga diminta menjauhi lereng rawan longsor dan bantaran sungai, dan memantau informasi resmi BMKG. Prakiraan cuaca bisa berubah dalam hitungan jam.
+
+**Kredit foto:** Foto arsip banjir di Kabupaten Aceh Tenggara akibat hujan deras pada November 2025; bukan kejadian 13 November 2026. Kredit: Indonesian National Board for Disaster Management / Wikimedia Commons (Public domain). [Halaman sumber](https://commons.wikimedia.org/wiki/File:Flood_in_Southeast_Aceh_Regency,_Sumatra.jpg) · [Lisensi foto](https://commons.wikimedia.org/wiki/File:Flood_in_Southeast_Aceh_Regency,_Sumatra.jpg). Foto dioptimalkan untuk web (orientasi, resolusi, dan kompresi) tanpa merekayasa isi visual.

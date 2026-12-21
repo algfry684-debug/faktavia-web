@@ -4,8 +4,8 @@ description: "MPR mengumumkan pada Selasa (24/11/2026) bahwa pemeriksaan faktual
 category: Nasional
 date: 2026-11-24T11:00:00.000Z
 author: Redaksi Faktavia
-image: "/images/berita/mpr-verifikasi-cawapres-25-26-november-2026.jpg"
-imageCaption: "Ilustrasi grafis redaksi Faktavia, bukan foto peristiwa."
+image: "/uploads/faktavia-arsip-2026-12-21/mpr-verifikasi-cawapres-25-26-november-2026.jpg"
+imageCaption: "Foto arsip ruang sidang MPR RI; bukan dokumentasi verifikasi calon wakil presiden 2026. Kredit: U.S. Department of State's Flickr account / Wikimedia Commons (Public domain)."
 featured: true
 ---
 
@@ -18,3 +18,5 @@ Pemeriksaan dibagi menjadi tiga bidang: identitas dan pendidikan; dokumen hukum 
 ## Catatan
 
 Hasil pemeriksaan belum tersedia. Jadwal bukan keputusan kelulusan calon.
+
+**Kredit foto:** Foto arsip ruang sidang MPR RI; bukan dokumentasi verifikasi calon wakil presiden 2026. Kredit: U.S. Department of State's Flickr account / Wikimedia Commons (Public domain). [Halaman sumber](https://commons.wikimedia.org/wiki/File:Ruang_MPR.jpg) · [Lisensi foto](https://commons.wikimedia.org/wiki/File:Ruang_MPR.jpg). Foto dioptimalkan untuk web (orientasi, resolusi, dan kompresi) tanpa merekayasa isi visual.

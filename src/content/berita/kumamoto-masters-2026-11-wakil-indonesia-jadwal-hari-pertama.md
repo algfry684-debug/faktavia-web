@@ -4,8 +4,8 @@ description: "Indonesia mengirim 11 pemain dan pasangan ke BWF World Tour Super 
 category: Olahraga
 date: 2026-11-11T00:50:00.000Z
 author: Redaksi Faktavia
-image: "/uploads/kumamoto-masters-2026.jpg"
-imageCaption: "Ilustrasi grafis: Faktavia.id (bukan foto peristiwa)"
+image: "/uploads/faktavia-arsip-2026-12-21/kumamoto-masters-2026-11-wakil-indonesia-jadwal-hari-pertama.jpg"
+imageCaption: "Foto arsip pertandingan bulu tangkis pada US Open 2011; bukan pertandingan Kumamoto Masters 2026. Kredit: Sunny Wan / Wikimedia Commons (CC BY 2.0)."
 ---
 Turnamen bulu tangkis **Kumamoto Masters 2026** (BWF World Tour Super 500) berlangsung di Kumamoto Prefectural Gymnasium, Jepang, pada 10 hingga 15 November 2026. Indonesia mengirim 11 pemain dan pasangan dari lima sektor, menurut Journalarta.
 
@@ -42,3 +42,5 @@ Kumamoto Masters adalah salah satu dari sejumlah turnamen BWF yang tersisa di pe
 
 - [Journalarta: Jadwal Kumamoto Masters 2026, wakil Indonesia](https://journalarta.com/news/2026/11/10/jadwal-kumamoto-masters-2026-wakil-indonesia/)
 - [Bola.com: Daftar 5 turnamen bulu tangkis BWF yang tersisa di 2026](https://www.bola.com/ragam/read/8324323/menatap-akhir-tahun-2026-berikut-daftar-5-turnamen-bulutangkis-bwf-yang-tersisa)
+
+**Kredit foto:** Foto arsip pertandingan bulu tangkis pada US Open 2011; bukan pertandingan Kumamoto Masters 2026. Kredit: Sunny Wan / Wikimedia Commons (CC BY 2.0). [Halaman sumber](https://commons.wikimedia.org/wiki/File:2011_US_Open_Badminton_2672.jpg) · [Lisensi foto](https://creativecommons.org/licenses/by/2.0). Foto dioptimalkan untuk web (orientasi, resolusi, dan kompresi) tanpa merekayasa isi visual.

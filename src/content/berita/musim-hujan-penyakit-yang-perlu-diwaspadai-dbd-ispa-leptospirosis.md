@@ -4,8 +4,8 @@ description: "Peralihan ke musim hujan membuat DBD, ISPA, dan leptospirosis meni
 category: Gaya Hidup
 date: 2026-11-15T02:15:00.000Z
 author: Redaksi Faktavia
-image: "/uploads/musim-hujan-sehat.jpg"
-imageCaption: "Ilustrasi grafis: Faktavia.id (bukan foto peristiwa)"
+image: "/uploads/faktavia-arsip-2026-12-21/musim-hujan-penyakit-yang-perlu-diwaspadai-dbd-ispa-leptospirosis.jpg"
+imageCaption: "Nyamuk Aedes aegypti; foto konteks salah satu vektor penularan dengue. Kredit: James Gathany / Wikimedia Commons (Public domain)."
 ---
 Hujan makin sering turun, dan banyak daerah sudah masuk peringatan dini. BMKG Kalimantan Barat, misalnya, menyebut wilayahnya mulai memasuki musim hujan pada November 2026, menurut Tribun Pontianak. Bagi kesehatan, masa peralihan ini punya risikonya sendiri.
 
@@ -29,3 +29,5 @@ Metro TV (4/11/2026) juga mengingatkan keluarga yang punya anak kecil agar lebih
 ## Kapan perlu ke dokter
 
 Demam tinggi yang tidak turun setelah dua hari, nyeri perut hebat, sesak napas, atau luka yang terkena air banjir lalu memerah sebaiknya diperiksakan. Artikel ini informasi umum dan tidak menggantikan saran tenaga kesehatan.
+
+**Kredit foto:** Nyamuk Aedes aegypti; foto konteks salah satu vektor penularan dengue. Kredit: James Gathany / Wikimedia Commons (Public domain). [Halaman sumber](https://commons.wikimedia.org/wiki/File:Aedes_aegypti_CDC-Gathany.jpg) · [Lisensi foto](https://commons.wikimedia.org/wiki/File:Aedes_aegypti_CDC-Gathany.jpg). Foto dioptimalkan untuk web (orientasi, resolusi, dan kompresi) tanpa merekayasa isi visual.

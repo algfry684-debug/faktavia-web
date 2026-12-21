@@ -4,7 +4,8 @@ description: Setelah tertekan sepanjang sesi pertama, IHSG ditutup naik 0,40 per
 category: Ekonomi
 date: 2026-11-06T11:30:00.000Z
 author: Redaksi Faktavia
-image: /uploads/l1xcecmflzfvwv7c53g_Untitled design - 2022-04-13T160032.739.webp
+image: "/uploads/faktavia-arsip-2026-12-21/ihsg-ditutup-5050-akhir-pekan-6-november-2026.jpg"
+imageCaption: "Kawasan Hutan Kota GBK dan gedung-gedung perkantoran di sekitarnya, Jakarta, Februari 2024; foto konteks pasar modal, bukan dokumentasi IHSG. Kredit: Baqotun0023 / Wikimedia Commons (CC BY-SA 4.0)."
 featured: false
 popular: false
 draft: false
@@ -41,3 +42,5 @@ Di kawasan, mayoritas bursa Asia ditutup melemah pada hari yang sama, sehingga I
 - [Kontan: IHSG Menguat Jelang Akhir Pekan, Jumat (6/11)](https://pusatdata.kontan.co.id/news/ihsg-menguat-jelang-akhir-pekan-meski-mayoritas-indeks-sektoral-turun-jumat-611)
 - [Bloomberg Technoz: Penyebab IHSG Menguat di Akhir Perdagangan](https://www.bloombergtechnoz.com/detail-news/127001/penyebab-ihsg-menguat-di-akhir-perdagangan-juara-bursa-asia)
 - [Kabar Bursa: IHSG Terjun ke Level 4.900 di Pembukaan](https://www.kabarbursa.com/market-hari-ini/ihsg-terjun-ke-level-4900-diseret-sektor-energi-dan-keuangan)
+
+**Kredit foto:** Kawasan Hutan Kota GBK dan gedung-gedung perkantoran di sekitarnya, Jakarta, Februari 2024; foto konteks pasar modal, bukan dokumentasi IHSG. Kredit: Baqotun0023 / Wikimedia Commons (CC BY-SA 4.0). [Halaman sumber](https://commons.wikimedia.org/wiki/File:Hutan_Kota_GBK_(02-02-2024).jpg) · [Lisensi foto](https://creativecommons.org/licenses/by-sa/4.0). Foto dioptimalkan untuk web (orientasi, resolusi, dan kompresi) tanpa merekayasa isi visual.

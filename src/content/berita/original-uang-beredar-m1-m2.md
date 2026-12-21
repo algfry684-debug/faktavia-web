@@ -4,8 +4,8 @@ description: "Uang beredar tidak hanya berarti uang tunai. Statistik moneter mem
 category: "Finansial"
 date: "2026-11-30T06:30:00+07:00"
 author: "Redaksi Faktavia"
-image: "/uploads/originals/uang-beredar-m1-m2.svg"
-imageCaption: "Infografis Faktavia berdasarkan sumber pada artikel."
+image: "/uploads/faktavia-arsip-2026-12-21/original-uang-beredar-m1-m2.jpg"
+imageCaption: "Foto arsip koin rupiah hingga tahun 2013; konteks konsep uang beredar, bukan besaran M1 atau M2. Kredit: Coins by Bank of Indonesia, photographs by self / Wikimedia Commons (Public domain)."
 format: "Visual"
 whyItMatters: "Memahami ukuran ini membantu membaca berita mengenai likuiditas ekonomi."
 draft: false
@@ -30,3 +30,5 @@ Kenaikan M2 tidak otomatis menunjukkan harga semua barang akan naik dengan perse
 ## Sumber dan rujukan
 
 - [Bank Indonesia — perkembangan uang beredar](https://www.bi.go.id/id/publikasi/laporan/default.aspx?kategori=perkembangan+uang+beredar&periode=bulanan)
+
+**Kredit foto:** Foto arsip koin rupiah hingga tahun 2013; konteks konsep uang beredar, bukan besaran M1 atau M2. Kredit: Coins by Bank of Indonesia, photographs by self / Wikimedia Commons (Public domain). [Halaman sumber](https://commons.wikimedia.org/wiki/File:Coins_of_the_Rupiah_(as_of_2013).jpg) · [Lisensi foto](https://commons.wikimedia.org/wiki/File:Coins_of_the_Rupiah_(as_of_2013).jpg). Foto dioptimalkan untuk web (orientasi, resolusi, dan kompresi) tanpa merekayasa isi visual.

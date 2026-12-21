@@ -4,8 +4,8 @@ description: "Calon mahasiswa yang berminat pada KIP Kuliah perlu memeriksa pers
 category: "Pendidikan"
 date: "2026-11-30T00:00:00+07:00"
 author: "Redaksi Faktavia"
-image: "/uploads/launch/persiapan-kip-kuliah.svg"
-imageCaption: "Ilustrasi editorial Faktavia."
+image: "/uploads/faktavia-arsip-2026-12-21/launch-persiapan-kip-kuliah.jpg"
+imageCaption: "Ruang kelas Fakultas Ilmu Pengetahuan Budaya Universitas Indonesia; foto arsip lingkungan perkuliahan, bukan seleksi KIP Kuliah. Kredit: Rantemario / Wikimedia Commons (CC BY-SA 4.0)."
 format: "Brief"
 whyItMatters: "Informasi praktis membantu pembaca memahami topik dan memeriksa sumber asli."
 draft: false
@@ -35,3 +35,5 @@ Hindari mengirimkan dokumen pribadi ke nomor tidak dikenal atau membayar pihak y
 
 - [Portal resmi KIP Kuliah](https://kip-kuliah.kemdiktisaintek.go.id/)
 - [Pengumuman KIP Kuliah](https://kip-kuliah.kemdiktisaintek.go.id/informasi)
+
+**Kredit foto:** Ruang kelas Fakultas Ilmu Pengetahuan Budaya Universitas Indonesia; foto arsip lingkungan perkuliahan, bukan seleksi KIP Kuliah. Kredit: Rantemario / Wikimedia Commons (CC BY-SA 4.0). [Halaman sumber](https://commons.wikimedia.org/wiki/File:Sebuah_Kelas_di_FIB_UI.jpg) · [Lisensi foto](https://creativecommons.org/licenses/by-sa/4.0). Foto dioptimalkan untuk web (orientasi, resolusi, dan kompresi) tanpa merekayasa isi visual.

@@ -4,8 +4,8 @@ description: "Pedoman Isi Piringku dari Kementerian Kesehatan membantu masyaraka
 category: "Kesehatan"
 date: "2026-11-30T00:00:00+07:00"
 author: "Redaksi Faktavia"
-image: "/uploads/launch/isi-piringku.svg"
-imageCaption: "Ilustrasi editorial Faktavia."
+image: "/uploads/faktavia-arsip-2026-12-21/launch-isi-piringku.jpg"
+imageCaption: "Contoh hidangan nasi campur; foto konteks pangan, bukan contoh menu resmi Isi Piringku. Kredit: Fei Tan / Wikimedia Commons (CC BY 2.0)."
 format: "Explainer"
 whyItMatters: "Informasi praktis membantu pembaca memahami topik dan memeriksa sumber asli."
 draft: false
@@ -34,3 +34,5 @@ Kebutuhan setiap orang berbeda. Kondisi medis, kehamilan atau alergi dapat memer
 ## Sumber dan rujukan
 
 - [Kementerian Kesehatan — Isi Piringku](https://ayosehat.kemkes.go.id/isi-piringku-kebutuhan-gizi-harian-seimbang)
+
+**Kredit foto:** Contoh hidangan nasi campur; foto konteks pangan, bukan contoh menu resmi Isi Piringku. Kredit: Fei Tan / Wikimedia Commons (CC BY 2.0). [Halaman sumber](https://commons.wikimedia.org/wiki/File:Nasi_Campur.jpg) · [Lisensi foto](https://creativecommons.org/licenses/by/2.0). Foto dioptimalkan untuk web (orientasi, resolusi, dan kompresi) tanpa merekayasa isi visual.

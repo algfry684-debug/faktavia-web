@@ -4,8 +4,8 @@ description: "Feed media sosial bukan daftar seluruh unggahan. Sistem rekomendas
 category: "Teknologi"
 date: "2026-11-30T06:30:00+07:00"
 author: "Redaksi Faktavia"
-image: "/uploads/originals/algoritma-media-sosial.svg"
-imageCaption: "Ilustrasi editorial Faktavia Originals."
+image: "/uploads/faktavia-arsip-2026-12-21/original-algoritma-media-sosial.jpg"
+imageCaption: "Sejumlah orang menggunakan gawai; foto konteks konsumsi media digital, bukan bukti cara kerja algoritma tertentu. Kredit: Rawpixel.com / Wikimedia Commons (CC0)."
 format: "Explainer"
 whyItMatters: "Dengan memahami cara kerja rekomendasi, pembaca dapat lebih sadar memilih sumber informasi."
 draft: false
@@ -35,3 +35,5 @@ Ikuti sumber beragam, gunakan pilihan umpan balik yang tersedia, dan periksa sum
 
 - [Meta — bagaimana AI memeringkat konten](https://about.fb.com/news/2023/06/how-ai-ranks-content-on-facebook-and-instagram/?device=c)
 - [Meta AI — sistem rekomendasi](https://ai.meta.com/blog/ai-unconnected-content-recommendations-facebook-instagram/)
+
+**Kredit foto:** Sejumlah orang menggunakan gawai; foto konteks konsumsi media digital, bukan bukti cara kerja algoritma tertentu. Kredit: Rawpixel.com / Wikimedia Commons (CC0). [Halaman sumber](https://commons.wikimedia.org/wiki/File:Digital_media_use.jpg) · [Lisensi foto](http://creativecommons.org/publicdomain/zero/1.0/deed.en). Foto dioptimalkan untuk web (orientasi, resolusi, dan kompresi) tanpa merekayasa isi visual.

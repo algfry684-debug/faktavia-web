@@ -4,7 +4,8 @@ description: BPS mencatat pertumbuhan tahunan 5,47 persen. Industri pengolahan j
 category: Ekonomi
 date: 2026-11-06T02:00:00.000Z
 author: Redaksi Faktavia
-image: /uploads/ekonomi-1.jpg
+image: "/uploads/faktavia-arsip-2026-12-21/ekonomi-indonesia-tumbuh-547-persen-kuartal-iii-2026.jpg"
+imageCaption: "Kawasan bisnis Jalan Gatot Subroto, Jakarta; foto konteks ekonomi perkotaan, bukan angka pertumbuhan ekonomi. Kredit: RasyaAbhirama13 / Wikimedia Commons (CC BY-SA 3.0)."
 featured: false
 popular: true
 draft: false
@@ -41,3 +42,5 @@ Angka ini mendekati proyeksi Menteri Keuangan Suahasil Nazara sebesar 5,5 persen
 - [Katadata: Pertumbuhan Ekonomi RI Kuartal III Capai 5,47%, Mendekati Ramalan Suahasil](https://katadata.co.id/finansial/makro/6aec078501c47/pertumbuhan-ekonomi-ri-kuartal-iii-capai-5-47-mendekati-ramalan-suahasil)
 - [Bloomberg Technoz: Ekonomi RI Tumbuh 5,47% di Q3 2026](https://www.bloombergtechnoz.com/detail-news/126832/ekonomi-ri-tumbuh-5-47-q3-2026-jauh-melebihi-estimasi-konsensus/2)
 - [Kontan: BPS Catat Pertumbuhan Ekonomi RI Kuartal III 2026 Mencapai 5,47%](https://nasional.kontan.co.id/news/bps-catat-pertumbuhan-ekonomi-ri-kuartal-iii-2026-mencapai-547)
+
+**Kredit foto:** Kawasan bisnis Jalan Gatot Subroto, Jakarta; foto konteks ekonomi perkotaan, bukan angka pertumbuhan ekonomi. Kredit: RasyaAbhirama13 / Wikimedia Commons (CC BY-SA 3.0). [Halaman sumber](https://commons.wikimedia.org/wiki/File:The_Gatot_Subroto_Avenue_within_the_Jakarta_Inner_Ring_Road_(cropped).jpg) · [Lisensi foto](https://creativecommons.org/licenses/by-sa/3.0). Foto dioptimalkan untuk web (orientasi, resolusi, dan kompresi) tanpa merekayasa isi visual.

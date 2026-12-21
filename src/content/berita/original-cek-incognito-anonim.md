@@ -4,8 +4,8 @@ description: "Mode Incognito membatasi jejak yang disimpan browser pada perangka
 category: "Cek Fakta"
 date: "2026-11-30T06:30:00+07:00"
 author: "Redaksi Faktavia"
-image: "/uploads/originals/cek-incognito-anonim.svg"
-imageCaption: "Ilustrasi editorial Faktavia Originals."
+image: "/uploads/faktavia-arsip-2026-12-21/original-cek-incognito-anonim.jpg"
+imageCaption: "Komputer laptop; foto konteks penggunaan peramban, bukan bukti anonimitas mode Incognito. Kredit: Arnaud 25 / Wikimedia Commons (CC BY-SA 3.0)."
 format: "Check"
 whyItMatters: "Pemahaman batas privasi membantu pengguna membuat pilihan keamanan yang tepat."
 draft: false
@@ -31,3 +31,5 @@ Menyesatkan. Incognito berguna untuk membatasi riwayat lokal dalam sesi tertentu
 ## Sumber dan rujukan
 
 - [Google Chrome Help — Browse in Incognito mode](https://support.google.com/chrome/answer/95464?co=&hl=en)
+
+**Kredit foto:** Komputer laptop; foto konteks penggunaan peramban, bukan bukti anonimitas mode Incognito. Kredit: Arnaud 25 / Wikimedia Commons (CC BY-SA 3.0). [Halaman sumber](https://commons.wikimedia.org/wiki/File:Alienware.JPG) · [Lisensi foto](https://creativecommons.org/licenses/by-sa/3.0). Foto dioptimalkan untuk web (orientasi, resolusi, dan kompresi) tanpa merekayasa isi visual.

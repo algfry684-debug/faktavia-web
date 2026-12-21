@@ -4,8 +4,8 @@ description: "Presiden Prabowo dijadwalkan ke Manila lalu Shenzhen. Di APEC ia a
 category: Nasional
 date: 2026-11-14T09:20:00.000Z
 author: Redaksi Faktavia
-image: "/uploads/agenda-asean-apec.jpg"
-imageCaption: "Ilustrasi grafis: Faktavia.id (bukan foto peristiwa)"
+image: "/uploads/faktavia-arsip-2026-12-21/agenda-prabowo-ktt-asean-manila-dan-apec-shenzhen-15-19-november.jpg"
+imageCaption: "Foto arsip para pemimpin di pertemuan APEC Peru 2024; bukan dokumentasi agenda November 2026. Kredit: The White House / Wikimedia Commons (Public domain)."
 popular: true
 ---
 Pekan depan akan padat bagi diplomasi Indonesia. Presiden Prabowo Subianto menyebut dirinya akan menuju Manila untuk KTT ASEAN, lalu ke Shenzhen, Tiongkok, menurut Liputan6 (14/11/2026). Berikut jadwal besar yang bisa dicatat dari sumber yang tersedia.
@@ -29,3 +29,5 @@ Kepergian Presiden bersamaan dengan proses pengisian kursi wakil presiden. Setel
 ## Catatan
 
 Tanggal keberangkatan dan kepulangan Presiden belum diumumkan dalam laporan yang kami baca. Jadwal bisa berubah, jadi pantau rilis resmi Sekretariat Presiden dan Kementerian Luar Negeri.
+
+**Kredit foto:** Foto arsip para pemimpin di pertemuan APEC Peru 2024; bukan dokumentasi agenda November 2026. Kredit: The White House / Wikimedia Commons (Public domain). [Halaman sumber](https://commons.wikimedia.org/wiki/File:APEC_Peru_2024_family_photo.jpg) · [Lisensi foto](https://commons.wikimedia.org/wiki/File:APEC_Peru_2024_family_photo.jpg). Foto dioptimalkan untuk web (orientasi, resolusi, dan kompresi) tanpa merekayasa isi visual.

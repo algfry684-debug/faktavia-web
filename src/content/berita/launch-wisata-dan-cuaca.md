@@ -4,8 +4,8 @@ description: "Perjalanan yang nyaman membutuhkan informasi kondisi tujuan dan ru
 category: "Travel & Kuliner"
 date: "2026-11-30T00:00:00+07:00"
 author: "Redaksi Faktavia"
-image: "/uploads/launch/wisata-dan-cuaca.svg"
-imageCaption: "Ilustrasi editorial Faktavia."
+image: "/uploads/faktavia-arsip-2026-12-21/launch-wisata-dan-cuaca.jpg"
+imageCaption: "Kereta api Taksaka; foto arsip sebagai konteks perencanaan perjalanan. Kredit: TyewongX ( talk · contribs ) / Wikimedia Commons (CC BY-SA 4.0)."
 format: "Brief"
 whyItMatters: "Informasi praktis membantu pembaca memahami topik dan memeriksa sumber asli."
 draft: false
@@ -34,3 +34,5 @@ Bawa kembali sampah, hormati aturan kawasan dan jangan memasuki lokasi terlarang
 ## Sumber dan rujukan
 
 - [BMKG — peringatan dini](https://www.bmkg.go.id/peringatan-dini)
+
+**Kredit foto:** Kereta api Taksaka; foto arsip sebagai konteks perencanaan perjalanan. Kredit: TyewongX ( talk · contribs ) / Wikimedia Commons (CC BY-SA 4.0). [Halaman sumber](https://commons.wikimedia.org/wiki/File:Kereta_api_Taksaka_New_Generation.jpg) · [Lisensi foto](https://creativecommons.org/licenses/by-sa/4.0). Foto dioptimalkan untuk web (orientasi, resolusi, dan kompresi) tanpa merekayasa isi visual.

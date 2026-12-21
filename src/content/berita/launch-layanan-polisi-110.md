@@ -4,8 +4,8 @@ description: "Polri menyediakan layanan Contact Center 110 untuk informasi, pela
 category: "Hukum & Kriminal"
 date: "2026-11-30T00:00:00+07:00"
 author: "Redaksi Faktavia"
-image: "/uploads/launch/layanan-polisi-110.svg"
-imageCaption: "Ilustrasi editorial Faktavia."
+image: "/uploads/faktavia-arsip-2026-12-21/launch-layanan-polisi-110.jpg"
+imageCaption: "Mobil patroli Polri; foto arsip untuk konteks layanan kepolisian. Kredit: AWG97 / Wikimedia Commons (CC BY-SA 4.0)."
 format: "Brief"
 whyItMatters: "Informasi praktis membantu pembaca memahami topik dan memeriksa sumber asli."
 draft: false
@@ -34,3 +34,5 @@ Jangan membuat panggilan iseng atau laporan palsu. Kejelasan informasi membantu 
 ## Sumber dan rujukan
 
 - [Polri — Contact Center 110](https://polri.go.id/kontak/call-center-110)
+
+**Kredit foto:** Mobil patroli Polri; foto arsip untuk konteks layanan kepolisian. Kredit: AWG97 / Wikimedia Commons (CC BY-SA 4.0). [Halaman sumber](https://commons.wikimedia.org/wiki/File:Indonesian_police_patrol_car.jpg) · [Lisensi foto](https://creativecommons.org/licenses/by-sa/4.0). Foto dioptimalkan untuk web (orientasi, resolusi, dan kompresi) tanpa merekayasa isi visual.

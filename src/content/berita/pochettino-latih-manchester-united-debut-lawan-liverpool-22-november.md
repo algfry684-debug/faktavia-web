@@ -4,8 +4,8 @@ description: "Setelah kesepakatan awal dilaporkan pada 11 November, Pochettino d
 category: Olahraga
 date: 2026-11-14T08:10:00.000Z
 author: Redaksi Faktavia
-image: "/uploads/pochettino-mu.jpg"
-imageCaption: "Ilustrasi grafis: Faktavia.id (bukan foto peristiwa)"
+image: "/uploads/faktavia-arsip-2026-12-21/pochettino-latih-manchester-united-debut-lawan-liverpool-22-november.jpg"
+imageCaption: "Mauricio Pochettino pada laga Amerika Serikat melawan Belgia, Maret 2026; bukan dokumentasi pelatihan Manchester United. Kredit: Bryan Berlin / Wikimedia Commons (CC BY-SA 4.0)."
 ---
 Manchester United dikabarkan telah menunjuk Mauricio Pochettino sebagai pelatih baru. Liputan6 pada Sabtu (14/11/2026) mencantumkan judul bahwa Pochettino **resmi melatih Manchester United**, tetapi tidak langsung ke Old Trafford. Kami belum membaca pengumuman resmi klub, jadi detail kontrak belum bisa dikonfirmasi.
 
@@ -27,3 +27,5 @@ Pochettino masih berstatus pelatih tim nasional Amerika Serikat. Langkah berikut
 ## Catatan
 
 Sebagian rincian, seperti nilai kompensasi kepada federasi AS, hanya muncul di satu sumber asing dan belum kami muat. Tunggu pernyataan resmi klub.
+
+**Kredit foto:** Mauricio Pochettino pada laga Amerika Serikat melawan Belgia, Maret 2026; bukan dokumentasi pelatihan Manchester United. Kredit: Bryan Berlin / Wikimedia Commons (CC BY-SA 4.0). [Halaman sumber](https://commons.wikimedia.org/wiki/File:Mauricio_Pochettino_USMNT_v_Belgium_Mar_28_2026-55.jpg) · [Lisensi foto](https://creativecommons.org/licenses/by-sa/4.0). Foto dioptimalkan untuk web (orientasi, resolusi, dan kompresi) tanpa merekayasa isi visual.

@@ -4,8 +4,8 @@ description: "BNPB dan PVMBG meminta warga mematuhi radius bahaya di sekitar tig
 category: Nasional
 date: 2026-11-14T05:20:00.000Z
 author: Redaksi Faktavia
-image: "/uploads/gunung-api-siaga.jpg"
-imageCaption: "Ilustrasi grafis: Faktavia.id (bukan foto peristiwa)"
+image: "/uploads/faktavia-arsip-2026-12-21/tiga-gunung-api-masih-siaga-semeru-merapi-anak-krakatau.jpg"
+imageCaption: "Erupsi Gunung Semeru pada 19 November 2025; foto arsip salah satu gunung api yang dibahas, bukan erupsi November 2026. Kredit: Indonesian National Board for Disaster Management / Wikimedia Commons (Public domain)."
 ---
 Tiga gunung api di Indonesia masih berada pada Level III atau Siaga. BNPB melaporkan, berdasarkan data PVMBG per Rabu (11/11/2026), gunung yang dimaksud adalah **Anak Krakatau** di Selat Sunda, **Merapi** di perbatasan Yogyakarta dan Jawa Tengah, serta **Semeru** di Jawa Timur. Liputan6 pada Sabtu (14/11) kembali mengangkat soal jarak aman ketiganya.
 
@@ -30,3 +30,5 @@ BNPB juga mengingatkan potensi hujan sangat lebat di kawasan gunung pada 9-11 No
 ## Arti Level III
 
 Siaga adalah tingkat kedua tertinggi dalam empat level status gunung api PVMBG, satu tingkat di bawah Awas. Pada level ini, aktivitas vulkanik meningkat dan masyarakat harus siap bila status dinaikkan.
+
+**Kredit foto:** Erupsi Gunung Semeru pada 19 November 2025; foto arsip salah satu gunung api yang dibahas, bukan erupsi November 2026. Kredit: Indonesian National Board for Disaster Management / Wikimedia Commons (Public domain). [Halaman sumber](https://commons.wikimedia.org/wiki/File:Mount_Semeru_eruption_view_on_November_19,_2025.jpg) · [Lisensi foto](https://commons.wikimedia.org/wiki/File:Mount_Semeru_eruption_view_on_November_19,_2025.jpg). Foto dioptimalkan untuk web (orientasi, resolusi, dan kompresi) tanpa merekayasa isi visual.

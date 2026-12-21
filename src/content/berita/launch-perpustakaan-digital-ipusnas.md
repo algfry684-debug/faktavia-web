@@ -4,8 +4,8 @@ description: "Perpustakaan digital dapat menjadi alternatif untuk menemukan baha
 category: "Pendidikan"
 date: "2026-11-30T00:00:00+07:00"
 author: "Redaksi Faktavia"
-image: "/uploads/launch/perpustakaan-digital-ipusnas.svg"
-imageCaption: "Ilustrasi editorial Faktavia."
+image: "/uploads/faktavia-arsip-2026-12-21/launch-perpustakaan-digital-ipusnas.jpg"
+imageCaption: "Ruang baca Perpustakaan Nasional Indonesia; foto konteks akses bacaan, bukan tampilan aplikasi iPusnas. Kredit: Davidelit / Wikimedia Commons (CC BY-SA 4.0)."
 format: "Brief"
 whyItMatters: "Informasi praktis membantu pembaca memahami topik dan memeriksa sumber asli."
 draft: false
@@ -34,3 +34,5 @@ Gunakan fasilitas peminjaman yang tersedia dan jangan membagikan salinan buku ta
 ## Sumber dan rujukan
 
 - [Perpustakaan Nasional — panduan iPusnas](https://landing-ipusnas.perpusnas.go.id/howto.html)
+
+**Kredit foto:** Ruang baca Perpustakaan Nasional Indonesia; foto konteks akses bacaan, bukan tampilan aplikasi iPusnas. Kredit: Davidelit / Wikimedia Commons (CC BY-SA 4.0). [Halaman sumber](https://commons.wikimedia.org/wiki/File:Reading_section_in_the_National_Library_of_Indonesia.jpg) · [Lisensi foto](https://creativecommons.org/licenses/by-sa/4.0). Foto dioptimalkan untuk web (orientasi, resolusi, dan kompresi) tanpa merekayasa isi visual.

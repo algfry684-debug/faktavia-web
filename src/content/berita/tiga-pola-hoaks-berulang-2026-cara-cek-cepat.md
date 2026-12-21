@@ -4,8 +4,8 @@ description: "Mencatut tokoh, voucer gratis, dan kabar pajak baru adalah pola kl
 category: Cek Fakta
 date: 2026-11-15T03:30:00.000Z
 author: Redaksi Faktavia
-image: "/uploads/pola-hoaks-2026.jpg"
-imageCaption: "Ilustrasi grafis: Faktavia.id (bukan foto peristiwa)"
+image: "/uploads/faktavia-arsip-2026-12-21/tiga-pola-hoaks-berulang-2026-cara-cek-cepat.jpg"
+imageCaption: "Seseorang membaca daftar artikel lewat ponsel; foto konteks verifikasi informasi, bukan unggahan hoaks tertentu. Kredit: Japanexperterna.se / Wikimedia Commons (CC BY-SA 2.0)."
 ---
 Setiap hari ada saja pesan yang meminta kita menekan tautan atau meneruskan kabar mengejutkan. Pada 10 November 2026, Kementerian Komunikasi dan Digital menegaskan bahwa literasi digital berkaitan dengan kemampuan orang membedakan berita benar dan palsu. Komdigi mendorong prinsip **stop, think, verify, share**, menurut laporan Metro TV. Pemprov DKI juga memperluas edukasi pencegahan hoaks lewat lurah, pengurus RT/RW, hingga posyandu, menurut laporan yang sama.
 
@@ -32,3 +32,5 @@ Kabar bahwa Komdigi menetapkan pajak baru untuk influencer dan kreator konten di
 5. **Jangan forward** bila belum yakin. Memberi tahu kerabat bahwa kabar itu meragukan juga membantu.
 
 Punya pesan mencurigakan yang ingin kami periksa? Kirim lewat kontak redaksi Faktavia.id.
+
+**Kredit foto:** Seseorang membaca daftar artikel lewat ponsel; foto konteks verifikasi informasi, bukan unggahan hoaks tertentu. Kredit: Japanexperterna.se / Wikimedia Commons (CC BY-SA 2.0). [Halaman sumber](https://commons.wikimedia.org/wiki/File:Scrolling_on_phone.jpg) · [Lisensi foto](https://creativecommons.org/licenses/by-sa/2.0). Foto dioptimalkan untuk web (orientasi, resolusi, dan kompresi) tanpa merekayasa isi visual.

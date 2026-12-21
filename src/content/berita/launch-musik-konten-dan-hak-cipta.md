@@ -4,8 +4,8 @@ description: "Musik yang tersedia di internet belum tentu bebas dipakai ulang. K
 category: "Entertainment"
 date: "2026-11-30T00:00:00+07:00"
 author: "Redaksi Faktavia"
-image: "/uploads/launch/musik-konten-dan-hak-cipta.svg"
-imageCaption: "Ilustrasi editorial Faktavia."
+image: "/uploads/faktavia-arsip-2026-12-21/launch-musik-konten-dan-hak-cipta.jpg"
+imageCaption: "Ruang kontrol studio rekaman; foto konteks produksi musik, bukan dokumentasi sengketa hak cipta. Kredit: DavidABalch / Wikimedia Commons (CC BY-SA 3.0)."
 format: "Brief"
 whyItMatters: "Informasi praktis membantu pembaca memahami topik dan memeriksa sumber asli."
 draft: false
@@ -35,3 +35,5 @@ Catat sumber musik, nama trek, syarat lisensi dan tanggal pengunduhan. Dokumenta
 
 - [YouTube Help — tips mencari musik yang aman](https://support.google.com/youtube/answer/15577610?hl=en)
 - [YouTube Help — Audio Library](https://support.google.com/youtube/answer/3376882?hl=en)
+
+**Kredit foto:** Ruang kontrol studio rekaman; foto konteks produksi musik, bukan dokumentasi sengketa hak cipta. Kredit: DavidABalch / Wikimedia Commons (CC BY-SA 3.0). [Halaman sumber](https://commons.wikimedia.org/wiki/File:Control-room2.jpg) · [Lisensi foto](http://creativecommons.org/licenses/by-sa/3.0/). Foto dioptimalkan untuk web (orientasi, resolusi, dan kompresi) tanpa merekayasa isi visual.

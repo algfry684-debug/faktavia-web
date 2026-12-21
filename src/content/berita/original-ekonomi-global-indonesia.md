@@ -4,8 +4,8 @@ description: "Perubahan ekonomi di luar negeri dapat memengaruhi Indonesia melal
 category: "Internasional"
 date: "2026-11-30T06:30:00+07:00"
 author: "Redaksi Faktavia"
-image: "/uploads/originals/ekonomi-global-indonesia.svg"
-imageCaption: "Ilustrasi editorial Faktavia Originals."
+image: "/uploads/faktavia-arsip-2026-12-21/original-ekonomi-global-indonesia.jpg"
+imageCaption: "Terminal peti kemas Tanjung Priok pada 2006; foto arsip sebagai konteks perdagangan dan logistik Indonesia. Kredit: Niels Johannes / Wikimedia Commons (CC BY-SA 4.0)."
 format: "Brief"
 whyItMatters: "Dampak perkembangan global tidak selalu sama untuk setiap sektor atau rumah tangga."
 draft: false
@@ -35,3 +35,5 @@ Periksa indikator perdagangan BPS dan penjelasan moneter Bank Indonesia. Bedakan
 
 - [Bank Indonesia — faktor inflasi](https://www.bi.go.id/id/fungsi-utama/moneter/inflasi/Default.aspx)
 - [BPS — PDB sisi pengeluaran](https://sirusa.web.bps.go.id/metadata/indikator/a6017e5d-8e63-992d-3bb8-55d65947468a)
+
+**Kredit foto:** Terminal peti kemas Tanjung Priok pada 2006; foto arsip sebagai konteks perdagangan dan logistik Indonesia. Kredit: Niels Johannes / Wikimedia Commons (CC BY-SA 4.0). [Halaman sumber](https://commons.wikimedia.org/wiki/File:Tanjung_Priok_container_terminal_2006.jpg) · [Lisensi foto](https://creativecommons.org/licenses/by-sa/4.0). Foto dioptimalkan untuk web (orientasi, resolusi, dan kompresi) tanpa merekayasa isi visual.

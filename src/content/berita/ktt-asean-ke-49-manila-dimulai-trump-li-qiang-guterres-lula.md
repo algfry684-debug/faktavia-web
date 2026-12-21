@@ -4,8 +4,8 @@ description: "Pertemuan puncak 15-17 November digelar di PICC, Pasay City. Trump
 category: Nasional
 date: 2026-11-15T09:00:00.000Z
 author: Redaksi Faktavia
-image: "/uploads/ktt-asean-49.jpg"
-imageCaption: "Ilustrasi grafis: Faktavia.id (bukan foto peristiwa)"
+image: "/uploads/faktavia-arsip-2026-12-21/ktt-asean-ke-49-manila-dimulai-trump-li-qiang-guterres-lula.jpg"
+imageCaption: "Foto keluarga para pemimpin KTT ASEAN pada 15 November 2026; dokumentasi forum, bukan bukti kehadiran setiap tokoh yang dibahas. Kredit: Presidential Communications Office / Wikimedia Commons (Public domain)."
 popular: true
 ---
 Para pemimpin Asia Tenggara berkumpul di Manila untuk KTT ASEAN ke-49 pada **15-17 November 2026**. Presiden Filipina Ferdinand Marcos Jr melakukan tinjauan terakhir di Philippine International Convention Center (PICC), Pasay City, pada 10 November, menurut The Star.
@@ -28,3 +28,5 @@ Pertemuan ASEAN tahun-tahun belakangan rutin membahas hubungan dagang dengan Tio
 ## Catatan
 
 Susunan acara dan daftar peserta bisa berubah. Kami belum menemukan laporan langsung dari upacara pembukaan, jadi artikel ini disusun dari informasi persiapan.
+
+**Kredit foto:** Foto keluarga para pemimpin KTT ASEAN pada 15 November 2026; dokumentasi forum, bukan bukti kehadiran setiap tokoh yang dibahas. Kredit: Presidential Communications Office / Wikimedia Commons (Public domain). [Halaman sumber](https://commons.wikimedia.org/wiki/File:2026-11-15_%E2%80%93_ASEAN_family_photo_(3).jpg) · [Lisensi foto](https://commons.wikimedia.org/wiki/File:2026-11-15_%E2%80%93_ASEAN_family_photo_(3).jpg). Foto dioptimalkan untuk web (orientasi, resolusi, dan kompresi) tanpa merekayasa isi visual.

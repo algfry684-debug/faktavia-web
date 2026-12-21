@@ -4,8 +4,8 @@ description: "Klasifikasi gim membantu pemain dan keluarga mengetahui kesesuaian
 category: "Gaming & Esports"
 date: "2026-11-30T00:00:00+07:00"
 author: "Redaksi Faktavia"
-image: "/uploads/launch/rating-usia-gim.svg"
-imageCaption: "Ilustrasi editorial Faktavia."
+image: "/uploads/faktavia-arsip-2026-12-21/launch-rating-usia-gim.jpg"
+imageCaption: "Konsol Nintendo Switch; foto konteks penggunaan gim, bukan label rating usia tertentu. Kredit: Evan-Amos / Wikimedia Commons (Public domain)."
 format: "Explainer"
 whyItMatters: "Informasi praktis membantu pembaca memahami topik dan memeriksa sumber asli."
 draft: false
@@ -35,3 +35,5 @@ Selain rating, perhatikan interaksi dengan pemain lain, pembelian di dalam gim d
 
 - [JDIH Komdigi — Permen Kominfo 2/2024](https://jdih.komdigi.go.id/produk_hukum/view/id/890/t/peraturan%20menteri%20komunikasi%20dan%20informatika%20nomor%202%20tahun%202024)
 - [ESRB — ratings guide](https://www.esrb.org/ratings-guide/)
+
+**Kredit foto:** Konsol Nintendo Switch; foto konteks penggunaan gim, bukan label rating usia tertentu. Kredit: Evan-Amos / Wikimedia Commons (Public domain). [Halaman sumber](https://commons.wikimedia.org/wiki/File:Nintendo-Switch-Console-Docked-wJoyConRB.jpg) · [Lisensi foto](https://commons.wikimedia.org/wiki/File:Nintendo-Switch-Console-Docked-wJoyConRB.jpg). Foto dioptimalkan untuk web (orientasi, resolusi, dan kompresi) tanpa merekayasa isi visual.

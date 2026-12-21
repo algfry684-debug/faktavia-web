@@ -4,8 +4,8 @@ description: "Laga melawan Yordania di Amman pada 13 November dibatalkan PSSI ka
 category: Olahraga
 date: 2026-11-11T03:40:00.000Z
 author: Redaksi Faktavia
-image: "/uploads/timnas-tc-bali.jpg"
-imageCaption: "Ilustrasi grafis: Faktavia.id (bukan foto peristiwa)"
+image: "/uploads/faktavia-arsip-2026-12-21/timnas-indonesia-tc-bali-9-17-november-laga-yordania-batal-herdman.jpg"
+imageCaption: "Timnas senior Indonesia dalam kualifikasi Piala Dunia melawan Vietnam pada 2024; foto arsip, bukan pemusatan latihan Bali 2026. Kredit: Timnas Indonesia / Wikimedia Commons (CC BY 3.0)."
 ---
 Timnas Indonesia tidak tampil pada FIFA Matchday November 2026, tetapi tetap bekerja. Skuad asuhan pelatih John Herdman menjalani pemusatan latihan (TC) di Bali selama sepekan, 9 hingga 17 November 2026, sebagai persiapan menuju Kualifikasi Piala Dunia 2030, menurut laporan AFU.id yang terbit 9 November.
 
@@ -30,3 +30,5 @@ Okezone pada 7 November mengulas apa saja kerugian bagi Timnas karena tidak berm
 
 - [AFU.id: Timnas Indonesia batal hadapi Yordania, Herdman langsung siapkan TC di Bali](https://afu.id/olahraga/timnas-indonesia-batal-hadapi-yordania-herdman-langsung-siapkan-tc-di-bali-taisei-marukawa-dan-shayne-pattynama-dapat-panggilan)
 - [Okezone via RCTI+: Kerugian Timnas Indonesia usai absen di FIFA Matchday November 2026](https://rctiplus.com/news/detail/okezone/5511584/kerugian-timnas-indonesia-usai-absen-di-fifa-matchday-november-2026)
+
+**Kredit foto:** Timnas senior Indonesia dalam kualifikasi Piala Dunia melawan Vietnam pada 2024; foto arsip, bukan pemusatan latihan Bali 2026. Kredit: Timnas Indonesia / Wikimedia Commons (CC BY 3.0). [Halaman sumber](https://commons.wikimedia.org/wiki/File:Vietnam_v_Indonesia_WCQ_2024_(Indonesia_XI).jpg) · [Lisensi foto](https://creativecommons.org/licenses/by/3.0). Foto dioptimalkan untuk web (orientasi, resolusi, dan kompresi) tanpa merekayasa isi visual.

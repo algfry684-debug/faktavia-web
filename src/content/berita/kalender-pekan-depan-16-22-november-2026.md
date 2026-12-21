@@ -4,8 +4,8 @@ description: "Dari diplomasi di Manila dan Shenzhen sampai balapan di Portimao d
 category: Nasional
 date: 2026-11-15T11:20:00.000Z
 author: Redaksi Faktavia
-image: "/uploads/kalender-pekan-depan.jpg"
-imageCaption: "Ilustrasi grafis: Faktavia.id (bukan foto peristiwa)"
+image: "/uploads/faktavia-arsip-2026-12-21/kalender-pekan-depan-16-22-november-2026.jpg"
+imageCaption: "Foto keluarga para pemimpin KTT ASEAN ke-46 pada Mei 2025, bukan dokumentasi agenda 16–22 November 2026. Kredit: Presidential Communications Office / Wikimedia Commons (Public domain)."
 featured: true
 popular: true
 ---
@@ -37,3 +37,5 @@ Di tengah semua itu, [kursi wakil presiden](/berita/dilema-memilih-pengganti-gib
 ## Catatan
 
 Hasil Timnas U-17 melawan Kamboja pada 14 November belum kami temukan di sumber yang terverifikasi, jadi cek situs PSSI atau AFC untuk kondisi terbaru klasemen.
+
+**Kredit foto:** Foto keluarga para pemimpin KTT ASEAN ke-46 pada Mei 2025, bukan dokumentasi agenda 16–22 November 2026. Kredit: Presidential Communications Office / Wikimedia Commons (Public domain). [Halaman sumber](https://commons.wikimedia.org/wiki/File:46th_ASEAN_Summit_family_photo.jpg) · [Lisensi foto](https://commons.wikimedia.org/wiki/File:46th_ASEAN_Summit_family_photo.jpg). Foto dioptimalkan untuk web (orientasi, resolusi, dan kompresi) tanpa merekayasa isi visual.

@@ -4,7 +4,8 @@ description: Komdigi menilai pendekatan aturan ketat belum tepat untuk AI yang m
 category: Teknologi
 date: 2026-11-06T04:00:00.000Z
 author: Redaksi Faktavia
-image: /uploads/images (3).jpeg
+image: "/uploads/faktavia-arsip-2026-12-21/pemerintah-pilih-jalur-etika-ai-pemda-didorong-adaptasi.jpg"
+imageCaption: "Potret arsip Wakil Menteri Komunikasi dan Digital Nezar Patria pada 2024; bukan dokumentasi pernyataan November 2026. Kredit: Kementerian Komunikasi dan Digital Republik Indonesia / Wikimedia Commons (Public domain)."
 featured: false
 popular: false
 draft: false
@@ -36,3 +37,5 @@ Awal tahun ini, Menkomdigi Meutya Hafid menyebut regulasi AI sebagai prioritas 2
 - [ANTARA: Kemkomdigi dorong pemda mulai adaptasi perkembangan teknologi AI](https://www.antaranews.com/berita/5834747/kemkomdigi-dorong-pemda-mulai-adaptasi-perkembangan-teknologi-ai)
 - [JournalArta: Wamen Komdigi, Indonesia Harus Jadi Pemain Utama AI Global](https://journalarta.com/news/2026/07/07/wamen-komdigi-strategi-ekosistem-ai-nasional-2026/)
 - [Indonesia Business Post: Indonesia prioritizes AI regulation in 2026](https://indonesiabusinesspost.com/5992/cyber-and-espionage/indonesia-prioritizes-ai-regulation-in-2026-says-communications-minister)
+
+**Kredit foto:** Potret arsip Wakil Menteri Komunikasi dan Digital Nezar Patria pada 2024; bukan dokumentasi pernyataan November 2026. Kredit: Kementerian Komunikasi dan Digital Republik Indonesia / Wikimedia Commons (Public domain). [Halaman sumber](https://commons.wikimedia.org/wiki/File:Wakil_Menteri_Komunikasi_dan_Digital_Indonesia_Nezar_Patria.jpg) · [Lisensi foto](https://commons.wikimedia.org/wiki/File:Wakil_Menteri_Komunikasi_dan_Digital_Indonesia_Nezar_Patria.jpg). Foto dioptimalkan untuk web (orientasi, resolusi, dan kompresi) tanpa merekayasa isi visual.

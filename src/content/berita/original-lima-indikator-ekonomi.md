@@ -4,8 +4,8 @@ description: "Satu angka pertumbuhan ekonomi tidak cukup untuk menggambarkan kon
 category: "Ekonomi"
 date: "2026-11-30T06:30:00+07:00"
 author: "Redaksi Faktavia"
-image: "/uploads/originals/lima-indikator-ekonomi.svg"
-imageCaption: "Ilustrasi editorial Faktavia Originals."
+image: "/uploads/faktavia-arsip-2026-12-21/original-lima-indikator-ekonomi.jpg"
+imageCaption: "Kawasan industri; foto konteks kegiatan ekonomi, bukan data pertumbuhan suatu periode. Kredit: musnahterinjak / Wikimedia Commons (CC BY-SA 3.0)."
 format: "Brief"
 whyItMatters: "Membaca beberapa indikator sekaligus membantu menghindari kesimpulan yang terlalu sederhana."
 draft: false
@@ -40,3 +40,5 @@ Ekspor dan impor memperlihatkan hubungan ekonomi dengan pasar luar negeri. Janga
 - [BPS — laju pertumbuhan PDB](https://sirusa.web.bps.go.id/metadata/indikator/e499f126-69ab-0909-492e-835173f4c439)
 - [Bank Indonesia — inflasi](https://www.bi.go.id/id/fungsi-utama/moneter/inflasi/Default.aspx)
 - [BPS — portal statistik](https://www.bps.go.id/)
+
+**Kredit foto:** Kawasan industri; foto konteks kegiatan ekonomi, bukan data pertumbuhan suatu periode. Kredit: musnahterinjak / Wikimedia Commons (CC BY-SA 3.0). [Halaman sumber](https://commons.wikimedia.org/wiki/File:Industry_area_-_panoramio.jpg) · [Lisensi foto](https://creativecommons.org/licenses/by-sa/3.0). Foto dioptimalkan untuk web (orientasi, resolusi, dan kompresi) tanpa merekayasa isi visual.

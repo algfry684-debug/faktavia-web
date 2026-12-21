@@ -4,8 +4,8 @@ description: "BMKG mengeluarkan peringatan dini untuk 31 wilayah berstatus Waspa
 category: Nasional
 date: 2026-11-11T01:15:00.000Z
 author: Redaksi Faktavia
-image: "/uploads/cuaca-bmkg-11-nov.jpg"
-imageCaption: "Ilustrasi grafis: Faktavia.id (bukan foto peristiwa)"
+image: "/uploads/faktavia-arsip-2026-12-21/peringatan-dini-cuaca-bmkg-rabu-11-november-2026-31-wilayah-waspada.jpg"
+imageCaption: "Awan konvektif yang menjulang; foto konteks cuaca, bukan pengamatan BMKG pada tanggal berita. Kredit: Jessie Eastland / Wikimedia Commons (CC BY-SA 4.0)."
 ---
 Badan Meteorologi, Klimatologi, dan Geofisika (BMKG) mengeluarkan peringatan dini cuaca untuk Rabu (11/11/2026). Menurut rangkuman Tribunnews yang diterbitkan Selasa (10/11/2026) malam, peringatan itu mencakup hujan dan angin kencang di sejumlah provinsi.
 
@@ -33,3 +33,5 @@ Judul dan deskripsi di sumber tersebut menyebut Jambi sebagai wilayah Waspada, s
 
 - [Tribunnews: Peringatan dini hujan di Indonesia Rabu 11 November 2026](https://www.tribunnews.com/pendidikan/7909625/peringatan-dini-hujan-di-indonesia-rabu-11-november-2026-jambi-dan-sulawesi-barat-waspada)
 - [Tribunnews: Peringatan dini cuaca daerah di Indonesia Rabu 11 November 2026](https://www.tribunnews.com/regional/7909426/peringatan-dini-cuaca-daerah-di-indonesia-rabu-11-november-2026-hujan-di-sejumlah-provinsi)
+
+**Kredit foto:** Awan konvektif yang menjulang; foto konteks cuaca, bukan pengamatan BMKG pada tanggal berita. Kredit: Jessie Eastland / Wikimedia Commons (CC BY-SA 4.0). [Halaman sumber](https://commons.wikimedia.org/wiki/File:Towering_Verticle_Thunderhead.jpg) · [Lisensi foto](https://creativecommons.org/licenses/by-sa/4.0). Foto dioptimalkan untuk web (orientasi, resolusi, dan kompresi) tanpa merekayasa isi visual.

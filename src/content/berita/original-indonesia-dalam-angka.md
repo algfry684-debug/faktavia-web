@@ -4,8 +4,8 @@ description: "Tabel BPS memperlihatkan perubahan jumlah penduduk nasional dalam 
 category: "Daerah"
 date: "2026-11-30T06:30:00+07:00"
 author: "Redaksi Faktavia"
-image: "/uploads/originals/indonesia-dalam-angka.svg"
-imageCaption: "Infografis Faktavia berdasarkan sumber pada artikel."
+image: "/uploads/faktavia-arsip-2026-12-21/original-indonesia-dalam-angka.jpg"
+imageCaption: "Bundaran Hotel Indonesia di Jakarta pada 2025; foto konteks lingkungan perkotaan, bukan penyajian statistik penduduk. Kredit: Medelam / Wikimedia Commons (CC BY 4.0)."
 format: "Visual"
 whyItMatters: "Jumlah penduduk dan kepadatan adalah ukuran berbeda untuk memahami wilayah."
 draft: false
@@ -33,3 +33,5 @@ Gunakan tabel per provinsi bersama peta dasar resmi BIG. Kepadatan penduduk adal
 - [BPS — tabel 2025](https://www.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw%3D%3D/penduduk-laju-pertumbuhan-penduduk-distribusi-persentase-penduduk-kepadatan-penduduk-rasio-jenis-kelamin-penduduk-menurut-provinsi.html?year=2025)
 - [BPS — tabel 2026](https://www.bps.go.id/id/statistics-table/3/V1ZSbFRUY3lTbFpEYTNsVWNGcDZjek53YkhsNFFUMDkjMw%3D%3D/penduduk--laju-pertumbuhan-penduduk--distribusi-persentase-penduduk--kepadatan-penduduk--rasio-jenis-kelamin-penduduk-menurut-provinsi--2023.html)
 - [BIG — indeks peta dasar](https://geoportal.big.go.id/indekspetarbi/)
+
+**Kredit foto:** Bundaran Hotel Indonesia di Jakarta pada 2025; foto konteks lingkungan perkotaan, bukan penyajian statistik penduduk. Kredit: Medelam / Wikimedia Commons (CC BY 4.0). [Halaman sumber](https://commons.wikimedia.org/wiki/File:Bundaran_Hotel_Indonesia_(2025)_(cropped).jpg) · [Lisensi foto](https://creativecommons.org/licenses/by/4.0). Foto dioptimalkan untuk web (orientasi, resolusi, dan kompresi) tanpa merekayasa isi visual.
