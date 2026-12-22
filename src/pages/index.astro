@@ -10,7 +10,10 @@ const newest=news[0]?.data.date.valueOf()||0;
 const feature = news.find(p=>p.data.featured && newest-p.data.date.valueOf()<=3*86400000) ?? news[0] ?? posts[0];
 // Pilihan redaksi hanya berlaku tujuh hari; isi slot tersisa dari berita terbaru.
 const cutoff = Date.now() - 7 * 86400000;
-const recentNews = news.filter(p => p !== feature && p.data.date.valueOf() >= cutoff && p.data.date.valueOf() <= Date.now());
+const recentNews = posts.filter(p =>
+  (p.data.format === 'Regular News' || p.data.format === 'Check') &&
+  p.data.category !== 'Opini' && !p.id.startsWith('launch-') &&
+  p !== feature && p.data.date.valueOf() >= cutoff && p.data.date.valueOf() <= Date.now());
 const popularFlagged = recentNews.filter(p => p.data.popular);
 const trending = [...popularFlagged, ...recentNews.filter(p => !p.data.popular)].slice(0, 5);
 const latest = (news.length?news:posts).filter((p) => p !== feature).slice(0, 6);
