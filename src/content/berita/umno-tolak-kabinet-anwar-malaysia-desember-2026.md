@@ -12,6 +12,8 @@ popular: false
 draft: false
 ---
 
+**Pembaruan 23 Desember 2026:** Anwar Ibrahim menyatakan telah mendapat jaminan dukungan 126 dari 218 anggota parlemen dan tidak berencana membubarkan parlemen lebih awal. [Baca perkembangan terbaru](/berita/anwar-ibrahim-tolak-pemilu-dini-126-dukungan-parlemen-malaysia/).
+
 Peta politik Malaysia kembali mengalami perubahan setelah Organisasi Nasional Melayu Bersatu (UMNO) menyatakan menolak jabatan dalam kabinet pemerintahan Perdana Menteri Anwar Ibrahim. Keputusan tersebut disampaikan Presiden UMNO Ahmad Zahid Hamidi setelah rapat Majelis Kerja Tertinggi partai pada Senin malam (21/12/2026).
 
 Kantor berita Malaysia Bernama melaporkan keputusan itu mencakup penolakan posisi wakil perdana menteri, sekaligus penegasan bahwa partai tetap pada sikap menarik dukungan dari pemerintahan persatuan. Pemberitaan ini menjadi salah satu perkembangan politik regional pada Selasa.

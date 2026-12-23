@@ -12,6 +12,8 @@ popular: false
 draft: false
 ---
 
+**Pembaruan 23 Desember 2026:** Pemprov menyebut 2.400 peserta dari 70 kelompok paduan suara hadir pada puncak acara. [Baca laporan pelaksanaan dan tanggapan Gubernur Pramono](/berita/pramono-minta-maaf-christmas-carol-bundaran-hi-23-desember-2026/). Angka 3.000 pada laporan awal berikut merupakan perkiraan sebelum pelaksanaan.
+
 Pusat kota Jakarta dijadwalkan menjadi lokasi penutup rangkaian pertunjukan Christmas Carol Colossal pada Selasa, 22 Desember 2026. Pemerintah Provinsi DKI Jakarta menyebut puncak kegiatan itu dipersiapkan di kawasan Bundaran Hotel Indonesia (HI) dengan perkiraan keterlibatan sekitar 3.000 peserta.
 
 Wakil Gubernur DKI Jakarta Rano Karno sebelumnya menjelaskan penyelenggaraan agenda paduan suara tersebut sebagai bagian dari ruang bagi warga untuk merayakan hari besar keagamaan. Karena acara masih dijadwalkan berlangsung, angka peserta dalam rencana tidak sama dengan jumlah kehadiran yang nantinya terealisasi.

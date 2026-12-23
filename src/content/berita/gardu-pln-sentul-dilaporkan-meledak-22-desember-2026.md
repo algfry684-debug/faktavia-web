@@ -1,6 +1,6 @@
 ---
 title: "Gardu PLN di Sentul Dilaporkan Meledak, Warga Keluhkan Listrik Padam: Ini yang Diketahui"
-description: "Unggahan warga menyebut adanya ledakan dan kebakaran gardu PLN di Sentul pada Selasa malam. Informasi mengenai penyebab, korban, serta cakupan pemadaman belum dikonfirmasi secara resmi."
+description: "Laporan awal kebakaran gardu PLN Sentul 22 Desember. Pembaruan 23 Desember: PLN menyatakan pasokan sudah pulih 100 persen; penyebab masih ditelusuri."
 category: "Daerah"
 date: "2026-12-22T21:14:38+07:00"
 author: "Redaksi Faktavia"
@@ -8,9 +8,11 @@ image: "/uploads/faktavia-2026-12-22/gardu-pln-sentul-dilaporkan-meledak-22-dese
 imageCaption: "Foto arsip gardu induk PLN di Gombong, Kebumen, Jawa Tengah (6 Agustus 2022), bukan lokasi atau dokumentasi ledakan di Sentul. Kredit: SATELITBM / Wikimedia Commons (CC BY-SA 4.0)."
 format: "Regular News"
 featured: false
-popular: true
+popular: false
 draft: false
 ---
+
+**Pembaruan — Rabu pagi, 23 Desember 2026:** PLN telah menyatakan seluruh pelanggan terdampak kembali mendapat pasokan listrik pada pukul 22.26 WIB Selasa. Petugas Damkar juga menyebut tidak ada korban jiwa; penyebab gangguan masih ditelusuri. [Baca laporan perkembangan terbaru](/berita/listrik-bogor-pulih-gardu-sentul-23-desember-2026/). Laporan awal di bawah dipertahankan sebagai arsip perkembangan informasi.
 
 **Laporan awal — Selasa malam, 22 Desember 2026.** Kabar mengenai dugaan ledakan dan kebakaran fasilitas kelistrikan beredar dari kawasan Sentul, Kabupaten Bogor, Jawa Barat. Sejumlah warga disebut mengalami pemadaman listrik setelah kejadian tersebut. Informasi ini masih bersumber dari unggahan media sosial dan belum memperoleh konfirmasi resmi yang dapat diverifikasi oleh Faktavia.
 
